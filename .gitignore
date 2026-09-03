@@ -1,0 +1,8 @@
+# build tools
+sdk/
+tools/
+build/
+CmakeLists.txt
+
+# macos dir cache
+.DS_Store
