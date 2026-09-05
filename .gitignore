@@ -1,8 +1,11 @@
-# build tools
-sdk/
-tools/
+# build stuff
+Makefile
 build/
-CmakeLists.txt
+output/
+*.o
 
-# macos dir cache
+#vscode config
+.vscode/
+
+# macos system files
 .DS_Store
