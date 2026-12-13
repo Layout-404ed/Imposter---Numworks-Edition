@@ -1,0 +1,6 @@
+build/
+.DS_Store
+*.nwa
+*.elf
+*.bin
+*.o
