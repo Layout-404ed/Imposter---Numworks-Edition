@@ -20,14 +20,21 @@ A pass-and-play social deduction party game for the **NumWorks N0120** calculato
 
 ## Installing on Your Calculator
 **Option A — Browser (No setup required):**
-1. Open [my.numworks.com/apps](https://my.numworks.com/apps) in Chrome or Edge.
-2. Connect your NumWorks N0120 via USB and upload `build/imposter.nwa`.
+1. Download the `imposter.nwa` from releases
+2. Open [my.numworks.com/apps](https://my.numworks.com/apps) in Chrome or Edge.
+3. Connect your NumWorks N0120 via USB and upload `imposter.nwa`.
 
 **Option B — Command Line (`nwlink`):**
-1. Connect your NumWorks N0120 via USB.
-2. Run:
+1. Download the `imposter.nwa` from releases or the source code
+2. Connect your NumWorks N0120 via USB.
+3. Run:
+  (source code)
    ```bash
    nwlink install-nwa build/imposter.nwa
+   ```
+   (release)
+   ```bash
+   nwlink install-nwa [path to release]/imposter.nwa
    ```
    *(Or `make run` if building from source.)*
 
