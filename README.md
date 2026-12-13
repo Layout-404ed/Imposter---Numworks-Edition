@@ -1,8 +1,8 @@
 # Imposter — NumWorks Edition
 
-A pass-and-play social deduction party game for the **NumWorks N0120** calculator (built for **Epsilon 23.2.6**).
+A pass-and-play social deduction party game for the **NumWorks N0120** calculator (Verified works on N0120, Epsilon 23.2.6 and 26.4.2, should work on other versions as well).
 
-> **Note:** This project was created with AI assistance. This repository will probably not be receiving updates as this was a one-time project—if you need anything, feel free to reach out to me via email.
+> **Note:** This project was created with some help from AI. This repository will probably not be receiving updates as this was a one-time project—if you need anything, feel free to reach out to me.
 
 ## How to Play
 1. **Setup**: Choose the number of players (**3–12**), number of imposters (**1–3**, bounded by player count), a category (or **All (Random)**), whether **Imposter Hints** are enabled, whether multiple imposters **Know Each Other**, and optionally customize player names.
