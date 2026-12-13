@@ -92,11 +92,30 @@ uint16_t drawWrappedCenteredText(const char* text, uint16_t centerX,
                                  uint8_t maxLines = 3);
 
 // Input helpers
+enum class NavKey {
+  None,
+  Up,
+  Down,
+  Left,
+  Right,
+  Ok,
+  Exe,
+  Back,
+  Clear,
+  Home,
+};
+
+// Reliable hardware-matrix keypad polling (rising-edge + arrow auto-repeat)
+NavKey waitForNavKey();
+void syncKeyboardState();
+bool isConfirmKey(NavKey key);
+
+// Event-based input (used for Alpha/Shift text entry in Name Editor)
 eadk_event_t waitForEvent();
 bool isConfirmEvent(eadk_event_t ev);
 char eventToChar(eadk_event_t ev);
 
-// Confirmation modal overlay (returns true on OK/EXE, false on Back)
+// Confirmation modal overlay (returns true on OK/EXE, false on Back/Home)
 bool showConfirmModal(const char* title, const char* line1,
                       const char* line2 = nullptr,
                       eadk_color_t accentColor = Color::kAccentBlue);

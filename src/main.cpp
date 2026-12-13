@@ -223,28 +223,36 @@ void runEditSingleNameModal(GameSettings& s, uint8_t playerIdx) {
   const uint16_t boxH = 142;
   const uint16_t boxX = (UI::kScreenW - boxW) / 2;
   const uint16_t boxY = (UI::kScreenH - boxH) / 2;
+  const uint16_t fieldX = static_cast<uint16_t>(boxX + 18);
+  const uint16_t fieldY = static_cast<uint16_t>(boxY + 46);
+  const uint16_t fieldW = static_cast<uint16_t>(boxW - 36);
+  const uint16_t fieldH = 30;
 
   char title[32];
   title[0] = '\0';
   appendStr(title, sizeof(title), "Rename Player ");
   appendUInt(title, sizeof(title), static_cast<uint32_t>(playerIdx + 1));
 
-  while (true) {
-    UI::drawCard(boxX, boxY, boxW, boxH, UI::Color::kHeaderBg,
-                 UI::Color::kAccentBlue);
-    UI::drawRectOutline(boxX, boxY, boxW, boxH, UI::Color::kAccentBlue, 2);
+  // Draw modal frame once
+  eadk_display_wait_for_vblank();
+  UI::drawCard(boxX, boxY, boxW, boxH, UI::Color::kHeaderBg,
+               UI::Color::kAccentBlue);
+  UI::drawRectOutline(boxX, boxY, boxW, boxH, UI::Color::kAccentBlue, 2);
+  UI::drawCenteredText(title, static_cast<uint16_t>(boxY + 12), true,
+                       UI::Color::kTextPrimary, UI::Color::kHeaderBg);
+  UI::drawCenteredText("Press Alpha for letters, Del to erase",
+                       static_cast<uint16_t>(boxY + 88), false,
+                       UI::Color::kTextSecondary, UI::Color::kHeaderBg);
+  UI::drawCenteredText("Leave blank for default name",
+                       static_cast<uint16_t>(boxY + 104), false,
+                       UI::Color::kTextMuted, UI::Color::kHeaderBg);
+  UI::drawCenteredText("OK/EXE: Save   Back: Cancel",
+                       static_cast<uint16_t>(boxY + 122), false,
+                       UI::Color::kAccentCyan, UI::Color::kHeaderBg);
 
-    UI::drawCenteredText(title, static_cast<uint16_t>(boxY + 12), true,
-                         UI::Color::kTextPrimary, UI::Color::kHeaderBg);
-
-    // Input field
-    const uint16_t fieldX = static_cast<uint16_t>(boxX + 18);
-    const uint16_t fieldY = static_cast<uint16_t>(boxY + 46);
-    const uint16_t fieldW = static_cast<uint16_t>(boxW - 36);
-    const uint16_t fieldH = 30;
+  auto drawInputField = [&]() {
     UI::drawCard(fieldX, fieldY, fieldW, fieldH, UI::Color::kBg,
                  UI::Color::kAccentCyan);
-
     char displayBuf[kMaxNameLen + 3];
     copyStr(displayBuf, sizeof(displayBuf), buf);
     if (len < kMaxNameLen) {
@@ -253,20 +261,13 @@ void runEditSingleNameModal(GameSettings& s, uint8_t playerIdx) {
     UI::drawText(displayBuf, static_cast<uint16_t>(fieldX + 10),
                  static_cast<uint16_t>(fieldY + 6), true,
                  UI::Color::kTextPrimary, UI::Color::kBg);
+  };
 
-    UI::drawCenteredText("Press Alpha for letters, Del to erase",
-                         static_cast<uint16_t>(boxY + 88), false,
-                         UI::Color::kTextSecondary, UI::Color::kHeaderBg);
-    UI::drawCenteredText("Leave blank for default name",
-                         static_cast<uint16_t>(boxY + 104), false,
-                         UI::Color::kTextMuted, UI::Color::kHeaderBg);
-    UI::drawCenteredText("OK/EXE: Save   Back: Cancel",
-                         static_cast<uint16_t>(boxY + 122), false,
-                         UI::Color::kAccentCyan, UI::Color::kHeaderBg);
+  drawInputField();
 
+  while (true) {
     eadk_event_t ev = UI::waitForEvent();
     if (UI::isConfirmEvent(ev)) {
-      // Trim trailing spaces
       while (len > 0 && buf[len - 1] == ' ') {
         buf[--len] = '\0';
       }
@@ -276,23 +277,29 @@ void runEditSingleNameModal(GameSettings& s, uint8_t playerIdx) {
         copyStr(s.playerNames[playerIdx], kMaxNameLen + 1, buf);
         s.hasCustomName[playerIdx] = true;
       }
+      UI::syncKeyboardState();
       return;
     } else if (ev == eadk_event_back) {
+      UI::syncKeyboardState();
       return;
     } else if (ev == eadk_event_backspace) {
       if (len > 0) {
         buf[--len] = '\0';
+        drawInputField();
       }
     } else if (ev == eadk_event_clear) {
-      len = 0;
-      buf[0] = '\0';
+      if (len > 0) {
+        len = 0;
+        buf[0] = '\0';
+        drawInputField();
+      }
     } else {
       char ch = UI::eventToChar(ev);
       if (ch != '\0' && len < kMaxNameLen) {
-        // Avoid leading spaces
         if (!(len == 0 && ch == ' ')) {
           buf[len++] = ch;
           buf[len] = '\0';
+          drawInputField();
         }
       }
     }
@@ -301,18 +308,67 @@ void runEditSingleNameModal(GameSettings& s, uint8_t playerIdx) {
 
 // ============================================================================
 // Screen: Player Names List
+// Returns false if Home was pressed (exit app).
 // ============================================================================
-void runPlayerNamesScreen(GameSettings& s) {
+bool runPlayerNamesScreen(GameSettings& s) {
   uint8_t selected = 0;
   uint8_t scrollTop = 0;
   static constexpr uint8_t kVisibleRows = 6;
+  const uint16_t rowH = 26;
+  const uint16_t startY = 40;
+  const uint16_t listW = (s.playerCount > kVisibleRows) ? 290 : 296;
 
-  while (true) {
-    if (selected < scrollTop) scrollTop = selected;
-    if (selected >= scrollTop + kVisibleRows) {
-      scrollTop = static_cast<uint8_t>(selected - kVisibleRows + 1);
+  auto drawRow = [&](uint8_t visIdx) {
+    uint8_t idx = static_cast<uint8_t>(scrollTop + visIdx);
+    if (idx >= s.playerCount) return;
+
+    uint16_t y = static_cast<uint16_t>(startY + visIdx * rowH);
+    bool isSel = (idx == selected);
+    eadk_color_t rowBg = isSel ? UI::Color::kSelectedBg : UI::Color::kCardBg;
+    eadk_color_t border =
+        isSel ? UI::Color::kAccentBlue : UI::Color::kCardBorder;
+
+    UI::drawCard(12, y, listW, static_cast<uint16_t>(rowH - 3), rowBg, border);
+    if (isSel) {
+      UI::fillRect(12, y, 4, static_cast<uint16_t>(rowH - 3),
+                   UI::Color::kAccentBlue);
     }
 
+    char numBuf[8];
+    numBuf[0] = '\0';
+    appendStr(numBuf, sizeof(numBuf), "#");
+    appendUInt(numBuf, sizeof(numBuf), static_cast<uint32_t>(idx + 1));
+
+    UI::drawText(numBuf, 22, static_cast<uint16_t>(y + 5), false,
+                 UI::Color::kTextMuted, rowBg);
+    UI::drawText(s.playerNames[idx], 52, static_cast<uint16_t>(y + 5), false,
+                 UI::Color::kTextPrimary, rowBg);
+
+    const char* tag = s.hasCustomName[idx] ? "Custom" : "Default";
+    eadk_color_t tagColor =
+        s.hasCustomName[idx] ? UI::Color::kAccentCyan : UI::Color::kTextMuted;
+    UI::drawRightText(tag, static_cast<uint16_t>(12 + listW - 10),
+                      static_cast<uint16_t>(y + 5), false, tagColor, rowBg);
+  };
+
+  auto drawScrollbar = [&]() {
+    if (s.playerCount <= kVisibleRows) return;
+    const uint16_t trackX = 307;
+    const uint16_t trackY = startY;
+    const uint16_t trackH = static_cast<uint16_t>(kVisibleRows * rowH - 3);
+    UI::fillRect(trackX, trackY, 4, trackH, UI::Color::kCardBg);
+
+    uint16_t thumbH =
+        static_cast<uint16_t>((trackH * kVisibleRows) / s.playerCount);
+    if (thumbH < 18) thumbH = 18;
+    uint16_t maxScroll = static_cast<uint8_t>(s.playerCount - kVisibleRows);
+    uint16_t thumbY = static_cast<uint16_t>(
+        trackY + ((trackH - thumbH) * scrollTop) / maxScroll);
+    UI::fillRect(trackX, thumbY, 4, thumbH, UI::Color::kAccentBlue);
+  };
+
+  auto drawFullScreen = [&]() {
+    eadk_display_wait_for_vblank();
     UI::fillScreen();
     char badge[16];
     badge[0] = '\0';
@@ -320,72 +376,44 @@ void runPlayerNamesScreen(GameSettings& s) {
     appendStr(badge, sizeof(badge), " Players");
     UI::drawHeader("PLAYER NAMES", badge, UI::Color::kAccentBlue);
 
-    const uint16_t rowH = 26;
-    const uint16_t startY = 40;
-    const uint16_t listW = (s.playerCount > kVisibleRows) ? 290 : 296;
-
     for (uint8_t i = 0; i < kVisibleRows; i++) {
-      uint8_t idx = static_cast<uint8_t>(scrollTop + i);
-      if (idx >= s.playerCount) break;
-
-      uint16_t y = static_cast<uint16_t>(startY + i * rowH);
-      bool isSel = (idx == selected);
-      eadk_color_t rowBg = isSel ? UI::Color::kSelectedBg : UI::Color::kCardBg;
-      eadk_color_t border =
-          isSel ? UI::Color::kAccentBlue : UI::Color::kCardBorder;
-
-      UI::drawCard(12, y, listW, static_cast<uint16_t>(rowH - 3), rowBg, border);
-      if (isSel) {
-        UI::fillRect(12, y, 4, static_cast<uint16_t>(rowH - 3),
-                     UI::Color::kAccentBlue);
-      }
-
-      char numBuf[8];
-      numBuf[0] = '\0';
-      appendStr(numBuf, sizeof(numBuf), "#");
-      appendUInt(numBuf, sizeof(numBuf), static_cast<uint32_t>(idx + 1));
-
-      UI::drawText(numBuf, 22, static_cast<uint16_t>(y + 5), false,
-                   UI::Color::kTextMuted, rowBg);
-      UI::drawText(s.playerNames[idx], 52, static_cast<uint16_t>(y + 5), false,
-                   UI::Color::kTextPrimary, rowBg);
-
-      const char* tag = s.hasCustomName[idx] ? "Custom" : "Default";
-      eadk_color_t tagColor =
-          s.hasCustomName[idx] ? UI::Color::kAccentCyan : UI::Color::kTextMuted;
-      UI::drawRightText(tag, static_cast<uint16_t>(12 + listW - 10),
-                        static_cast<uint16_t>(y + 5), false, tagColor, rowBg);
+      drawRow(i);
     }
-
-    // Scrollbar if more than kVisibleRows players
-    if (s.playerCount > kVisibleRows) {
-      const uint16_t trackX = 307;
-      const uint16_t trackY = startY;
-      const uint16_t trackH = static_cast<uint16_t>(kVisibleRows * rowH - 3);
-      UI::fillRect(trackX, trackY, 4, trackH, UI::Color::kCardBg);
-
-      uint16_t thumbH = static_cast<uint16_t>(
-          (trackH * kVisibleRows) / s.playerCount);
-      if (thumbH < 18) thumbH = 18;
-      uint16_t maxScroll = static_cast<uint8_t>(s.playerCount - kVisibleRows);
-      uint16_t thumbY = static_cast<uint16_t>(
-          trackY + ((trackH - thumbH) * scrollTop) / maxScroll);
-      UI::fillRect(trackX, thumbY, 4, thumbH, UI::Color::kAccentBlue);
-    }
-
-    UI::drawCenteredText("Clear: Reset all names to default", 200, false,
+    drawScrollbar();
+    UI::drawCenteredText("Backspace: Reset all names to default", 200, false,
                          UI::Color::kTextMuted, UI::Color::kBg);
     UI::drawFooter("Up/Down: Pick  OK: Edit  Back: Done");
+  };
 
-    eadk_event_t ev = UI::waitForEvent();
-    if (ev == eadk_event_up) {
-      selected = (selected == 0) ? static_cast<uint8_t>(s.playerCount - 1)
-                                 : static_cast<uint8_t>(selected - 1);
-    } else if (ev == eadk_event_down) {
-      selected = static_cast<uint8_t>((selected + 1) % s.playerCount);
-    } else if (UI::isConfirmEvent(ev)) {
+  drawFullScreen();
+
+  while (true) {
+    UI::NavKey key = UI::waitForNavKey();
+    if (key == UI::NavKey::Up || key == UI::NavKey::Down) {
+      uint8_t prevSel = selected;
+      uint8_t prevScroll = scrollTop;
+      if (key == UI::NavKey::Up) {
+        selected = (selected == 0) ? static_cast<uint8_t>(s.playerCount - 1)
+                                   : static_cast<uint8_t>(selected - 1);
+      } else {
+        selected = static_cast<uint8_t>((selected + 1) % s.playerCount);
+      }
+      if (selected < scrollTop) scrollTop = selected;
+      if (selected >= scrollTop + kVisibleRows) {
+        scrollTop = static_cast<uint8_t>(selected - kVisibleRows + 1);
+      }
+
+      if (scrollTop != prevScroll) {
+        for (uint8_t i = 0; i < kVisibleRows; i++) drawRow(i);
+        drawScrollbar();
+      } else {
+        drawRow(static_cast<uint8_t>(prevSel - scrollTop));
+        drawRow(static_cast<uint8_t>(selected - scrollTop));
+      }
+    } else if (UI::isConfirmKey(key)) {
       runEditSingleNameModal(s, selected);
-    } else if (ev == eadk_event_clear) {
+      drawFullScreen();
+    } else if (key == UI::NavKey::Clear) {
       if (UI::showConfirmModal("Reset Names?", "Reset all players to",
                                "Player 1, Player 2, ...?",
                                UI::Color::kAmber)) {
@@ -393,8 +421,11 @@ void runPlayerNamesScreen(GameSettings& s) {
           setDefaultPlayerName(s, i);
         }
       }
-    } else if (ev == eadk_event_back) {
-      return;
+      drawFullScreen();
+    } else if (key == UI::NavKey::Back) {
+      return true;
+    } else if (key == UI::NavKey::Home) {
+      return false;
     }
   }
 }
@@ -413,22 +444,22 @@ bool runSetupScreen(GameSettings& s) {
   static constexpr uint8_t kRowStart = 6;
   static constexpr uint8_t kNumRows = 7;
 
+  const uint16_t startY = 40;
+  const uint16_t rowH = 23;
   uint8_t selected = kRowStart;
 
-  while (true) {
-    // Keep imposter count bounded by player count
+  auto drawRow = [&](uint8_t rowIdx) {
     uint8_t maxImp = maxImpostersFor(s.playerCount);
     if (s.imposterCount > maxImp) s.imposterCount = maxImp;
 
-    UI::fillScreen();
-    UI::drawHeader("IMPOSTER", "Setup", UI::Color::kAccentBlue);
+    if (rowIdx == kRowStart) {
+      UI::drawButton(46, 184, 228, 28, "START GAME", selected == kRowStart,
+                     UI::Color::kAccentBlue, UI::Color::kCardBg);
+      return;
+    }
 
-    const uint16_t startY = 40;
-    const uint16_t rowH = 23;
-
-    auto drawSettingRow = [&](uint8_t rowIdx, const char* label,
-                              const char* value, eadk_color_t valColor,
-                              bool showArrows) {
+    auto drawSettingRow = [&](const char* label, const char* value,
+                              eadk_color_t valColor, bool showArrows) {
       uint16_t y = static_cast<uint16_t>(startY + rowIdx * rowH);
       bool isSel = (selected == rowIdx);
       eadk_color_t bg = isSel ? UI::Color::kSelectedBg : UI::Color::kCardBg;
@@ -455,122 +486,138 @@ bool runSetupScreen(GameSettings& s) {
                         valColor, bg);
     };
 
-    // Row 0: Players
-    char playersVal[8];
-    playersVal[0] = '\0';
-    appendUInt(playersVal, sizeof(playersVal), s.playerCount);
-    drawSettingRow(kRowPlayers, "Players", playersVal, UI::Color::kTextPrimary,
-                   true);
-
-    // Row 1: Imposters
-    char impVal[16];
-    impVal[0] = '\0';
-    appendUInt(impVal, sizeof(impVal), s.imposterCount);
-    if (maxImp > 1) {
-      appendStr(impVal, sizeof(impVal), " (max ");
-      appendUInt(impVal, sizeof(impVal), maxImp);
-      appendStr(impVal, sizeof(impVal), ")");
-    }
-    drawSettingRow(kRowImposters, "Imposters", impVal, UI::Color::kImposter,
-                   maxImp > 1);
-
-    // Row 2: Category
-    const char* catName =
-        (s.categoryIndex < 0)
-            ? "All (Random)"
-            : GameData::kCategories[s.categoryIndex].name;
-    drawSettingRow(kRowCategory, "Category", catName, UI::Color::kAccentCyan,
-                   true);
-
-    // Row 3: Imposter Hints
-    drawSettingRow(kRowHints, "Imposter Hints", s.imposterHints ? "ON" : "OFF",
-                   s.imposterHints ? UI::Color::kCrewmate
-                                   : UI::Color::kTextMuted,
-                   true);
-
-    // Row 4: Imposters Know Each Other
-    const char* knowStr = "N/A (1 imp)";
-    eadk_color_t knowColor = UI::Color::kTextMuted;
-    if (s.imposterCount >= 2) {
-      knowStr = s.impostersKnowEachOther ? "ON" : "OFF";
-      knowColor = s.impostersKnowEachOther ? UI::Color::kAmber
-                                           : UI::Color::kTextSecondary;
-    }
-    drawSettingRow(kRowKnowEachOther, "Imposters Know", knowStr, knowColor,
-                   s.imposterCount >= 2);
-
-    // Row 5: Player Names
-    char namesVal[20];
-    namesVal[0] = '\0';
-    uint8_t customCnt = countCustomNames(s);
-    if (customCnt == 0) {
-      appendStr(namesVal, sizeof(namesVal), "Default >");
-    } else {
-      appendUInt(namesVal, sizeof(namesVal), customCnt);
-      appendStr(namesVal, sizeof(namesVal), " custom >");
-    }
-    drawSettingRow(kRowNames, "Player Names", namesVal,
-                   customCnt > 0 ? UI::Color::kAccentCyan
-                                 : UI::Color::kTextSecondary,
-                   false);
-
-    // Row 6: Start Game button
-    UI::drawButton(46, 184, 228, 28, "START GAME", selected == kRowStart,
-                   UI::Color::kAccentBlue, UI::Color::kCardBg);
-
-    UI::drawFooter("Arrows: Change  OK: Select  Back: Exit");
-
-    eadk_event_t ev = UI::waitForEvent();
-    if (ev == eadk_event_up) {
-      selected = (selected == 0) ? static_cast<uint8_t>(kNumRows - 1)
-                                 : static_cast<uint8_t>(selected - 1);
-    } else if (ev == eadk_event_down) {
-      selected = static_cast<uint8_t>((selected + 1) % kNumRows);
-    } else if (ev == eadk_event_left || ev == eadk_event_right) {
-      int delta = (ev == eadk_event_right) ? 1 : -1;
-      if (selected == kRowPlayers) {
-        int next = static_cast<int>(s.playerCount) + delta;
-        if (next < kMinPlayers) next = kMaxPlayers;
-        if (next > kMaxPlayers) next = kMinPlayers;
-        s.playerCount = static_cast<uint8_t>(next);
-      } else if (selected == kRowImposters && maxImp > 1) {
-        int next = static_cast<int>(s.imposterCount) + delta;
-        if (next < 1) next = maxImp;
-        if (next > maxImp) next = 1;
-        s.imposterCount = static_cast<uint8_t>(next);
-      } else if (selected == kRowCategory) {
-        int next = static_cast<int>(s.categoryIndex) + delta;
-        int maxCat = static_cast<int>(GameData::kCategoryCount) - 1;
-        if (next < -1) next = maxCat;
-        if (next > maxCat) next = -1;
-        s.categoryIndex = static_cast<int16_t>(next);
-      } else if (selected == kRowHints) {
-        s.imposterHints = !s.imposterHints;
-      } else if (selected == kRowKnowEachOther && s.imposterCount >= 2) {
-        s.impostersKnowEachOther = !s.impostersKnowEachOther;
+    if (rowIdx == kRowPlayers) {
+      char playersVal[8];
+      playersVal[0] = '\0';
+      appendUInt(playersVal, sizeof(playersVal), s.playerCount);
+      drawSettingRow("Players", playersVal, UI::Color::kTextPrimary, true);
+    } else if (rowIdx == kRowImposters) {
+      char impVal[16];
+      impVal[0] = '\0';
+      appendUInt(impVal, sizeof(impVal), s.imposterCount);
+      if (maxImp > 1) {
+        appendStr(impVal, sizeof(impVal), " (max ");
+        appendUInt(impVal, sizeof(impVal), maxImp);
+        appendStr(impVal, sizeof(impVal), ")");
       }
-    } else if (ev == eadk_event_exe) {
-      // Quick-start from anywhere with EXE (unless on Edit Names)
+      drawSettingRow("Imposters", impVal, UI::Color::kImposter, maxImp > 1);
+    } else if (rowIdx == kRowCategory) {
+      const char* catName =
+          (s.categoryIndex < 0)
+              ? "All (Random)"
+              : GameData::kCategories[s.categoryIndex].name;
+      drawSettingRow("Category", catName, UI::Color::kAccentCyan, true);
+    } else if (rowIdx == kRowHints) {
+      drawSettingRow("Imposter Hints", s.imposterHints ? "ON" : "OFF",
+                     s.imposterHints ? UI::Color::kCrewmate
+                                     : UI::Color::kTextMuted,
+                     true);
+    } else if (rowIdx == kRowKnowEachOther) {
+      const char* knowStr = "N/A (1 imp)";
+      eadk_color_t knowColor = UI::Color::kTextMuted;
+      if (s.imposterCount >= 2) {
+        knowStr = s.impostersKnowEachOther ? "ON" : "OFF";
+        knowColor = s.impostersKnowEachOther ? UI::Color::kAmber
+                                             : UI::Color::kTextSecondary;
+      }
+      drawSettingRow("Imposters Know", knowStr, knowColor,
+                     s.imposterCount >= 2);
+    } else if (rowIdx == kRowNames) {
+      char namesVal[20];
+      namesVal[0] = '\0';
+      uint8_t customCnt = countCustomNames(s);
+      if (customCnt == 0) {
+        appendStr(namesVal, sizeof(namesVal), "Default >");
+      } else {
+        appendUInt(namesVal, sizeof(namesVal), customCnt);
+        appendStr(namesVal, sizeof(namesVal), " custom >");
+      }
+      drawSettingRow("Player Names", namesVal,
+                     customCnt > 0 ? UI::Color::kAccentCyan
+                                   : UI::Color::kTextSecondary,
+                     false);
+    }
+  };
+
+  auto drawFullScreen = [&]() {
+    eadk_display_wait_for_vblank();
+    UI::fillScreen();
+    UI::drawHeader("IMPOSTER", "Setup", UI::Color::kAccentBlue);
+    for (uint8_t r = 0; r < kNumRows; r++) {
+      drawRow(r);
+    }
+    UI::drawFooter("Arrows: Change  OK: Select  Back: Exit");
+  };
+
+  drawFullScreen();
+
+  auto adjustSelected = [&](int delta) {
+    uint8_t maxImp = maxImpostersFor(s.playerCount);
+    if (selected == kRowPlayers) {
+      int next = static_cast<int>(s.playerCount) + delta;
+      if (next < kMinPlayers) next = kMaxPlayers;
+      if (next > kMaxPlayers) next = kMinPlayers;
+      s.playerCount = static_cast<uint8_t>(next);
+      uint8_t newMaxImp = maxImpostersFor(s.playerCount);
+      if (s.imposterCount > newMaxImp) s.imposterCount = newMaxImp;
+      drawRow(kRowPlayers);
+      drawRow(kRowImposters);
+      drawRow(kRowKnowEachOther);
+      drawRow(kRowNames);
+    } else if (selected == kRowImposters && maxImp > 1) {
+      int next = static_cast<int>(s.imposterCount) + delta;
+      if (next < 1) next = maxImp;
+      if (next > maxImp) next = 1;
+      s.imposterCount = static_cast<uint8_t>(next);
+      drawRow(kRowImposters);
+      drawRow(kRowKnowEachOther);
+    } else if (selected == kRowCategory) {
+      int next = static_cast<int>(s.categoryIndex) + delta;
+      int maxCat = static_cast<int>(GameData::kCategoryCount) - 1;
+      if (next < -1) next = maxCat;
+      if (next > maxCat) next = -1;
+      s.categoryIndex = static_cast<int16_t>(next);
+      drawRow(kRowCategory);
+    } else if (selected == kRowHints) {
+      s.imposterHints = !s.imposterHints;
+      drawRow(kRowHints);
+    } else if (selected == kRowKnowEachOther && s.imposterCount >= 2) {
+      s.impostersKnowEachOther = !s.impostersKnowEachOther;
+      drawRow(kRowKnowEachOther);
+    }
+  };
+
+  while (true) {
+    UI::NavKey key = UI::waitForNavKey();
+    if (key == UI::NavKey::Up || key == UI::NavKey::Down) {
+      uint8_t prev = selected;
+      if (key == UI::NavKey::Up) {
+        selected = (selected == 0) ? static_cast<uint8_t>(kNumRows - 1)
+                                   : static_cast<uint8_t>(selected - 1);
+      } else {
+        selected = static_cast<uint8_t>((selected + 1) % kNumRows);
+      }
+      drawRow(prev);
+      drawRow(selected);
+    } else if (key == UI::NavKey::Left || key == UI::NavKey::Right) {
+      adjustSelected(key == UI::NavKey::Right ? 1 : -1);
+    } else if (key == UI::NavKey::Exe) {
       if (selected == kRowNames) {
-        runPlayerNamesScreen(s);
+        if (!runPlayerNamesScreen(s)) return false;
+        drawFullScreen();
       } else {
         return true;
       }
-    } else if (ev == eadk_event_ok) {
+    } else if (key == UI::NavKey::Ok) {
       if (selected == kRowStart) {
         return true;
       } else if (selected == kRowNames) {
-        runPlayerNamesScreen(s);
-      } else if (selected == kRowHints) {
-        s.imposterHints = !s.imposterHints;
-      } else if (selected == kRowKnowEachOther && s.imposterCount >= 2) {
-        s.impostersKnowEachOther = !s.impostersKnowEachOther;
-      } else if (selected == kRowCategory) {
-        int next = static_cast<int>(s.categoryIndex) + 1;
-        if (next >= static_cast<int>(GameData::kCategoryCount)) next = -1;
-        s.categoryIndex = static_cast<int16_t>(next);
+        if (!runPlayerNamesScreen(s)) return false;
+        drawFullScreen();
+      } else {
+        adjustSelected(1);
       }
-    } else if (ev == eadk_event_back) {
+    } else if (key == UI::NavKey::Back || key == UI::NavKey::Home) {
       return false;
     }
   }
@@ -578,9 +625,14 @@ bool runSetupScreen(GameSettings& s) {
 
 // ============================================================================
 // Screen: Pass-and-Play Reveal Loop
-// Returns true if all players viewed their roles, false if aborted.
 // ============================================================================
-bool runRevealLoop(const GameSettings& s, const RoundState& r) {
+enum class ScreenResult {
+  Proceed,
+  BackToSetup,
+  ExitApp,
+};
+
+ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
   const auto& cat = GameData::kCategories[r.categoryIdx];
   const auto& entry = cat.words[r.wordIdx];
 
@@ -594,7 +646,8 @@ bool runRevealLoop(const GameSettings& s, const RoundState& r) {
     // ------------------------------------------------------------------------
     // Step A: Privacy Screen ("Pass to Player X")
     // ------------------------------------------------------------------------
-    while (true) {
+    auto drawPrivacyScreen = [&]() {
+      eadk_display_wait_for_vblank();
       UI::fillScreen();
       UI::drawHeader("PASS DEVICE", progressBadge, UI::Color::kAccentBlue);
 
@@ -610,15 +663,21 @@ bool runRevealLoop(const GameSettings& s, const RoundState& r) {
       UI::drawButton(46, 174, 228, 30, "OK: Reveal My Role", true,
                      UI::Color::kAccentBlue);
       UI::drawFooter("OK/EXE: Reveal   Back: Abort Round");
+    };
 
-      eadk_event_t ev = UI::waitForEvent();
-      if (UI::isConfirmEvent(ev)) {
+    drawPrivacyScreen();
+    while (true) {
+      UI::NavKey key = UI::waitForNavKey();
+      if (UI::isConfirmKey(key)) {
         break;
-      } else if (ev == eadk_event_back) {
+      } else if (key == UI::NavKey::Home) {
+        return ScreenResult::ExitApp;
+      } else if (key == UI::NavKey::Back) {
         if (UI::showConfirmModal("Abort Round?", "Return to Main Setup?",
                                  nullptr, UI::Color::kImposter)) {
-          return false;
+          return ScreenResult::BackToSetup;
         }
+        drawPrivacyScreen();
       }
     }
 
@@ -629,91 +688,92 @@ bool runRevealLoop(const GameSettings& s, const RoundState& r) {
     const char* nextBtnLabel =
         isLastPlayer ? "OK: Hide & Start Round" : "OK: Hide & Pass";
 
-    while (true) {
-      UI::fillScreen();
+    eadk_display_wait_for_vblank();
+    UI::fillScreen();
 
-      if (!r.isImposter[p]) {
-        // CREWMATE VIEW
-        UI::drawHeader("CREWMATE", s.playerNames[p], UI::Color::kCrewmate);
+    if (!r.isImposter[p]) {
+      // CREWMATE VIEW
+      UI::drawHeader("CREWMATE", s.playerNames[p], UI::Color::kCrewmate);
 
-        UI::drawCard(18, 46, 284, 122, UI::Color::kCrewmateBg,
+      UI::drawCard(18, 46, 284, 122, UI::Color::kCrewmateBg,
+                   UI::Color::kCrewmate);
+
+      UI::drawCenteredText("CATEGORY", 56, false, UI::Color::kTextMuted,
+                           UI::Color::kCrewmateBg);
+      UI::drawCenteredText(cat.name, 72, false, UI::Color::kAccentCyan,
+                           UI::Color::kCrewmateBg);
+
+      UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
+
+      UI::drawCenteredText("SECRET WORD", 102, false, UI::Color::kCrewmate,
+                           UI::Color::kCrewmateBg);
+      UI::drawWrappedCenteredText(entry.word, UI::kScreenW / 2, 124, 260, 20,
+                                  true, UI::Color::kTextPrimary,
+                                  UI::Color::kCrewmateBg, 2);
+
+      UI::drawButton(46, 178, 228, 28, nextBtnLabel, true,
                      UI::Color::kCrewmate);
+    } else {
+      // IMPOSTER VIEW
+      UI::drawHeader("IMPOSTER", s.playerNames[p], UI::Color::kImposter);
 
-        UI::drawCenteredText("CATEGORY", 56, false, UI::Color::kTextMuted,
-                             UI::Color::kCrewmateBg);
-        UI::drawCenteredText(cat.name, 72, false, UI::Color::kAccentCyan,
-                             UI::Color::kCrewmateBg);
+      UI::drawCard(18, 44, 284, 128, UI::Color::kImposterBg,
+                   UI::Color::kImposter);
 
-        UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
+      UI::drawCenteredText("YOU ARE THE IMPOSTER", 52, true,
+                           UI::Color::kImposter, UI::Color::kImposterBg);
 
-        UI::drawCenteredText("SECRET WORD", 102, false, UI::Color::kCrewmate,
-                             UI::Color::kCrewmateBg);
-        UI::drawWrappedCenteredText(entry.word, UI::kScreenW / 2, 124, 260, 20,
-                                    true, UI::Color::kTextPrimary,
-                                    UI::Color::kCrewmateBg, 2);
+      char catLine[44];
+      catLine[0] = '\0';
+      appendStr(catLine, sizeof(catLine), "Category: ");
+      appendStr(catLine, sizeof(catLine), cat.name);
+      UI::drawCenteredText(catLine, 76, false, UI::Color::kTextSecondary,
+                           UI::Color::kImposterBg);
 
-        UI::drawButton(46, 178, 228, 28, nextBtnLabel, true,
-                       UI::Color::kCrewmate);
-      } else {
-        // IMPOSTER VIEW
-        UI::drawHeader("IMPOSTER", s.playerNames[p], UI::Color::kImposter);
+      UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
 
-        UI::drawCard(18, 44, 284, 128, UI::Color::kImposterBg,
-                     UI::Color::kImposter);
-
-        UI::drawCenteredText("YOU ARE THE IMPOSTER", 52, true,
-                             UI::Color::kImposter, UI::Color::kImposterBg);
-
-        char catLine[44];
-        catLine[0] = '\0';
-        appendStr(catLine, sizeof(catLine), "Category: ");
-        appendStr(catLine, sizeof(catLine), cat.name);
-        UI::drawCenteredText(catLine, 76, false, UI::Color::kTextSecondary,
+      if (s.imposterHints) {
+        UI::drawCenteredText("HINT", 99, false, UI::Color::kAmber,
                              UI::Color::kImposterBg);
-
-        UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
-
-        if (s.imposterHints) {
-          UI::drawCenteredText("HINT", 99, false, UI::Color::kAmber,
-                               UI::Color::kImposterBg);
-          UI::drawWrappedCenteredText(entry.hint, UI::kScreenW / 2, 115, 264,
-                                      15, false, UI::Color::kTextPrimary,
-                                      UI::Color::kImposterBg, 2);
-        } else {
-          UI::drawCenteredText("No hints enabled!", 106, false,
-                               UI::Color::kAmber, UI::Color::kImposterBg);
-          UI::drawCenteredText("Listen closely & blend in.", 124, false,
-                               UI::Color::kTextSecondary,
-                               UI::Color::kImposterBg);
-        }
-
-        // Optional: show fellow imposter(s) if setting is enabled
-        if (s.impostersKnowEachOther && s.imposterCount >= 2) {
-          char allyLine[64];
-          allyLine[0] = '\0';
-          appendStr(allyLine, sizeof(allyLine),
-                    (s.imposterCount == 2) ? "Ally: " : "Allies: ");
-          bool first = true;
-          for (uint8_t other = 0; other < s.playerCount; other++) {
-            if (other != p && r.isImposter[other]) {
-              if (!first) appendStr(allyLine, sizeof(allyLine), ", ");
-              appendStr(allyLine, sizeof(allyLine), s.playerNames[other]);
-              first = false;
-            }
-          }
-          UI::drawCenteredText(allyLine, 152, false, UI::Color::kImposter,
-                               UI::Color::kImposterBg);
-        }
-
-        UI::drawButton(46, 180, 228, 28, nextBtnLabel, true,
-                       UI::Color::kImposter);
+        UI::drawWrappedCenteredText(entry.hint, UI::kScreenW / 2, 115, 264, 15,
+                                    false, UI::Color::kTextPrimary,
+                                    UI::Color::kImposterBg, 2);
+      } else {
+        UI::drawCenteredText("No hints enabled!", 106, false, UI::Color::kAmber,
+                             UI::Color::kImposterBg);
+        UI::drawCenteredText("Listen closely & blend in.", 124, false,
+                             UI::Color::kTextSecondary, UI::Color::kImposterBg);
       }
 
-      UI::drawFooter("OK/EXE: Hide Role");
+      if (s.impostersKnowEachOther && s.imposterCount >= 2) {
+        char allyLine[64];
+        allyLine[0] = '\0';
+        appendStr(allyLine, sizeof(allyLine),
+                  (s.imposterCount == 2) ? "Ally: " : "Allies: ");
+        bool first = true;
+        for (uint8_t other = 0; other < s.playerCount; other++) {
+          if (other != p && r.isImposter[other]) {
+            if (!first) appendStr(allyLine, sizeof(allyLine), ", ");
+            appendStr(allyLine, sizeof(allyLine), s.playerNames[other]);
+            first = false;
+          }
+        }
+        UI::drawCenteredText(allyLine, 152, false, UI::Color::kImposter,
+                             UI::Color::kImposterBg);
+      }
 
-      eadk_event_t ev = UI::waitForEvent();
-      if (UI::isConfirmEvent(ev)) {
+      UI::drawButton(46, 180, 228, 28, nextBtnLabel, true,
+                     UI::Color::kImposter);
+    }
+
+    UI::drawFooter("OK/EXE: Hide Role");
+
+    while (true) {
+      UI::NavKey key = UI::waitForNavKey();
+      if (UI::isConfirmKey(key)) {
         break;
+      } else if (key == UI::NavKey::Home) {
+        return ScreenResult::ExitApp;
       }
     }
 
@@ -721,7 +781,8 @@ bool runRevealLoop(const GameSettings& s, const RoundState& r) {
     // Step C: Hide & Pass Confirmation Screen (between players)
     // ------------------------------------------------------------------------
     if (!isLastPlayer) {
-      while (true) {
+      auto drawHideScreen = [&]() {
+        eadk_display_wait_for_vblank();
         UI::fillScreen();
         char nextBadge[16];
         nextBadge[0] = '\0';
@@ -744,28 +805,33 @@ bool runRevealLoop(const GameSettings& s, const RoundState& r) {
         UI::drawButton(54, 174, 212, 30, "OK: Next Player", true,
                        UI::Color::kAccentBlue);
         UI::drawFooter("OK/EXE: Continue   Back: Abort Round");
+      };
 
-        eadk_event_t ev = UI::waitForEvent();
-        if (UI::isConfirmEvent(ev)) {
+      drawHideScreen();
+      while (true) {
+        UI::NavKey key = UI::waitForNavKey();
+        if (UI::isConfirmKey(key)) {
           break;
-        } else if (ev == eadk_event_back) {
+        } else if (key == UI::NavKey::Home) {
+          return ScreenResult::ExitApp;
+        } else if (key == UI::NavKey::Back) {
           if (UI::showConfirmModal("Abort Round?", "Return to Main Setup?",
                                    nullptr, UI::Color::kImposter)) {
-            return false;
+            return ScreenResult::BackToSetup;
           }
+          drawHideScreen();
         }
       }
     }
   }
 
-  return true;
+  return ScreenResult::Proceed;
 }
 
 // ============================================================================
 // Screen: Round Start ("Player X starts!" + Reveal Imposter(s) button)
-// Returns true to reveal imposters, false to return to Main Setup.
 // ============================================================================
-bool runRoundStartScreen(const GameSettings& s, const RoundState& r) {
+ScreenResult runRoundStartScreen(const GameSettings& s, const RoundState& r) {
   const auto& cat = GameData::kCategories[r.categoryIdx];
 
   char badge[20];
@@ -778,7 +844,8 @@ bool runRoundStartScreen(const GameSettings& s, const RoundState& r) {
   const char* revealLabel =
       (s.imposterCount == 1) ? "OK: Reveal Imposter" : "OK: Reveal Imposters";
 
-  while (true) {
+  auto drawScreen = [&]() {
+    eadk_display_wait_for_vblank();
     UI::fillScreen();
     UI::drawHeader("GAME ON!", badge, UI::Color::kAccentBlue);
 
@@ -802,29 +869,36 @@ bool runRoundStartScreen(const GameSettings& s, const RoundState& r) {
 
     UI::drawButton(40, 174, 240, 32, revealLabel, true, UI::Color::kImposter);
     UI::drawFooter("OK/EXE: Reveal   Back: Main Setup");
+  };
 
-    eadk_event_t ev = UI::waitForEvent();
-    if (UI::isConfirmEvent(ev)) {
+  drawScreen();
+
+  while (true) {
+    UI::NavKey key = UI::waitForNavKey();
+    if (UI::isConfirmKey(key)) {
       if (UI::showConfirmModal(
               (s.imposterCount == 1) ? "Reveal Imposter?" : "Reveal Imposters?",
               "Show who the imposter was", "and the secret word?",
               UI::Color::kImposter)) {
-        return true;
+        return ScreenResult::Proceed;
       }
-    } else if (ev == eadk_event_back) {
+      drawScreen();
+    } else if (key == UI::NavKey::Home) {
+      return ScreenResult::ExitApp;
+    } else if (key == UI::NavKey::Back) {
       if (UI::showConfirmModal("End Round?", "Return to Main Setup?", nullptr,
                                UI::Color::kAmber)) {
-        return false;
+        return ScreenResult::BackToSetup;
       }
+      drawScreen();
     }
   }
 }
 
 // ============================================================================
 // Screen: End-of-Round Reveal (Imposter(s) + Secret Word + Play Again)
-// Returns true for "Play Again", false for "Main Setup".
 // ============================================================================
-bool runEndRevealScreen(const GameSettings& s, const RoundState& r) {
+ScreenResult runEndRevealScreen(const GameSettings& s, const RoundState& r) {
   const auto& cat = GameData::kCategories[r.categoryIdx];
   const auto& entry = cat.words[r.wordIdx];
 
@@ -839,57 +913,63 @@ bool runEndRevealScreen(const GameSettings& s, const RoundState& r) {
     }
   }
 
-  bool playAgainSelected = true;
+  eadk_display_wait_for_vblank();
+  UI::fillScreen();
+  UI::drawHeader("ROUND OVER", nullptr, UI::Color::kImposter);
 
-  while (true) {
-    UI::fillScreen();
-    UI::drawHeader("ROUND OVER", nullptr, UI::Color::kImposter);
+  // Card 1: Imposter(s)
+  UI::drawCard(16, 42, 288, 62, UI::Color::kImposterBg, UI::Color::kImposter);
+  UI::drawCenteredText(
+      (impFound == 1) ? "THE IMPOSTER WAS" : "THE IMPOSTERS WERE", 48, false,
+      UI::Color::kImposter, UI::Color::kImposterBg);
 
-    // Card 1: Imposter(s)
-    UI::drawCard(16, 42, 288, 62, UI::Color::kImposterBg, UI::Color::kImposter);
-    UI::drawCenteredText(
-        (impFound == 1) ? "THE IMPOSTER WAS" : "THE IMPOSTERS WERE", 48, false,
-        UI::Color::kImposter, UI::Color::kImposterBg);
+  if (impFound == 1) {
+    UI::drawCenteredText(impList, 70, true, UI::Color::kTextPrimary,
+                         UI::Color::kImposterBg);
+  } else {
+    UI::drawWrappedCenteredText(impList, UI::kScreenW / 2, 68, 268, 16, false,
+                                UI::Color::kTextPrimary,
+                                UI::Color::kImposterBg, 2);
+  }
 
-    if (impFound == 1) {
-      UI::drawCenteredText(impList, 70, true, UI::Color::kTextPrimary,
-                           UI::Color::kImposterBg);
-    } else {
-      UI::drawWrappedCenteredText(impList, UI::kScreenW / 2, 68, 268, 16, false,
-                                  UI::Color::kTextPrimary,
-                                  UI::Color::kImposterBg, 2);
-    }
+  // Card 2: Secret Word & Category
+  UI::drawCard(16, 110, 288, 62, UI::Color::kCrewmateBg, UI::Color::kCrewmate);
+  UI::drawCenteredText("SECRET WORD", 116, false, UI::Color::kCrewmate,
+                       UI::Color::kCrewmateBg);
+  UI::drawCenteredText(entry.word, 132, true, UI::Color::kTextPrimary,
+                       UI::Color::kCrewmateBg);
 
-    // Card 2: Secret Word & Category
-    UI::drawCard(16, 110, 288, 62, UI::Color::kCrewmateBg,
-                 UI::Color::kCrewmate);
-    UI::drawCenteredText("SECRET WORD", 116, false, UI::Color::kCrewmate,
-                         UI::Color::kCrewmateBg);
-    UI::drawCenteredText(entry.word, 132, true, UI::Color::kTextPrimary,
-                         UI::Color::kCrewmateBg);
+  char catLine[44];
+  catLine[0] = '\0';
+  appendStr(catLine, sizeof(catLine), "Category: ");
+  appendStr(catLine, sizeof(catLine), cat.name);
+  UI::drawCenteredText(catLine, 154, false, UI::Color::kTextSecondary,
+                       UI::Color::kCrewmateBg);
 
-    char catLine[44];
-    catLine[0] = '\0';
-    appendStr(catLine, sizeof(catLine), "Category: ");
-    appendStr(catLine, sizeof(catLine), cat.name);
-    UI::drawCenteredText(catLine, 154, false, UI::Color::kTextSecondary,
-                         UI::Color::kCrewmateBg);
+  UI::drawFooter("Left/Right: Choose   OK: Select");
 
-    // Bottom buttons: Play Again / Main Setup
+  auto drawButtons = [&](bool playAgainSelected) {
     UI::drawButton(16, 180, 138, 28, "Play Again", playAgainSelected,
                    UI::Color::kAccentBlue);
     UI::drawButton(166, 180, 138, 28, "Main Setup", !playAgainSelected,
                    UI::Color::kCardBorder);
+  };
 
-    UI::drawFooter("Left/Right: Choose   OK: Select");
+  bool playAgainSelected = true;
+  drawButtons(playAgainSelected);
 
-    eadk_event_t ev = UI::waitForEvent();
-    if (ev == eadk_event_left || ev == eadk_event_right) {
+  while (true) {
+    UI::NavKey key = UI::waitForNavKey();
+    if (key == UI::NavKey::Left || key == UI::NavKey::Right) {
       playAgainSelected = !playAgainSelected;
-    } else if (UI::isConfirmEvent(ev)) {
-      return playAgainSelected;
-    } else if (ev == eadk_event_back) {
-      return false;
+      drawButtons(playAgainSelected);
+    } else if (UI::isConfirmKey(key)) {
+      return playAgainSelected ? ScreenResult::Proceed
+                               : ScreenResult::BackToSetup;
+    } else if (key == UI::NavKey::Back) {
+      return ScreenResult::BackToSetup;
+    } else if (key == UI::NavKey::Home) {
+      return ScreenResult::ExitApp;
     }
   }
 }
@@ -906,26 +986,29 @@ int main(int argc, char* argv[]) {
   GameSettings settings;
   initSettings(settings);
   WordHistory history;
+  UI::syncKeyboardState();
 
   while (true) {
     if (!runSetupScreen(settings)) {
       break;  // Clean exit back to NumWorks Home menu
     }
 
-    bool playAgain = true;
-    while (playAgain) {
+    bool running = true;
+    while (running) {
       RoundState round;
       startNewRound(settings, round, history);
 
-      if (!runRevealLoop(settings, round)) {
-        break;  // Aborted back to Main Setup
-      }
+      ScreenResult res = runRevealLoop(settings, round);
+      if (res == ScreenResult::ExitApp) return 0;
+      if (res == ScreenResult::BackToSetup) break;
 
-      if (!runRoundStartScreen(settings, round)) {
-        break;  // Returned to Main Setup
-      }
+      res = runRoundStartScreen(settings, round);
+      if (res == ScreenResult::ExitApp) return 0;
+      if (res == ScreenResult::BackToSetup) break;
 
-      playAgain = runEndRevealScreen(settings, round);
+      res = runEndRevealScreen(settings, round);
+      if (res == ScreenResult::ExitApp) return 0;
+      running = (res == ScreenResult::Proceed);
     }
   }
 

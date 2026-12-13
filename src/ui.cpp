@@ -160,6 +160,104 @@ uint16_t drawWrappedCenteredText(const char* text, uint16_t centerX,
   return y;
 }
 
+namespace {
+eadk_keyboard_state_t sPrevKbdState = 0;
+bool sKbdInitialized = false;
+NavKey sHeldArrow = NavKey::None;
+uint64_t sHeldStartMs = 0;
+uint64_t sLastRepeatMs = 0;
+
+static constexpr uint32_t kPollMs = 15;
+static constexpr uint64_t kRepeatDelayMs = 350;
+static constexpr uint64_t kRepeatIntervalMs = 110;
+
+NavKey arrowFromState(eadk_keyboard_state_t state) {
+  if (eadk_keyboard_key_down(state, eadk_key_up)) return NavKey::Up;
+  if (eadk_keyboard_key_down(state, eadk_key_down)) return NavKey::Down;
+  if (eadk_keyboard_key_down(state, eadk_key_left)) return NavKey::Left;
+  if (eadk_keyboard_key_down(state, eadk_key_right)) return NavKey::Right;
+  return NavKey::None;
+}
+}  // namespace
+
+void syncKeyboardState() {
+  sPrevKbdState = eadk_keyboard_scan();
+  sKbdInitialized = true;
+  sHeldArrow = NavKey::None;
+}
+
+bool isConfirmKey(NavKey key) {
+  return key == NavKey::Ok || key == NavKey::Exe;
+}
+
+NavKey waitForNavKey() {
+  if (!sKbdInitialized) {
+    syncKeyboardState();
+  }
+
+  while (true) {
+    eadk_keyboard_state_t cur = eadk_keyboard_scan();
+    eadk_keyboard_state_t pressed = cur & ~sPrevKbdState;
+    sPrevKbdState = cur;
+
+    // Let Epsilon handle OS power/sleep if On/Off is pressed
+    if (eadk_keyboard_key_down(pressed, eadk_key_on_off)) {
+      int32_t t = 50;
+      eadk_event_get(&t);
+      syncKeyboardState();
+      continue;
+    }
+
+    if (eadk_keyboard_key_down(pressed, eadk_key_home)) {
+      sHeldArrow = NavKey::None;
+      return NavKey::Home;
+    }
+
+    // Check newly pressed non-repeating action keys first
+    if (eadk_keyboard_key_down(pressed, eadk_key_ok)) {
+      sHeldArrow = NavKey::None;
+      return NavKey::Ok;
+    }
+    if (eadk_keyboard_key_down(pressed, eadk_key_exe)) {
+      sHeldArrow = NavKey::None;
+      return NavKey::Exe;
+    }
+    if (eadk_keyboard_key_down(pressed, eadk_key_back)) {
+      sHeldArrow = NavKey::None;
+      return NavKey::Back;
+    }
+    if (eadk_keyboard_key_down(pressed, eadk_key_backspace)) {
+      sHeldArrow = NavKey::None;
+      return NavKey::Clear;
+    }
+
+    // Check newly pressed arrow keys
+    uint64_t now = eadk_timing_millis();
+    NavKey newlyPressedArrow = arrowFromState(pressed);
+    if (newlyPressedArrow != NavKey::None) {
+      sHeldArrow = newlyPressedArrow;
+      sHeldStartMs = now;
+      sLastRepeatMs = now;
+      return newlyPressedArrow;
+    }
+
+    // Handle smooth auto-repeat while an arrow key is held down
+    NavKey currentlyHeldArrow = arrowFromState(cur);
+    if (currentlyHeldArrow != NavKey::None &&
+        currentlyHeldArrow == sHeldArrow) {
+      if (now - sHeldStartMs >= kRepeatDelayMs &&
+          now - sLastRepeatMs >= kRepeatIntervalMs) {
+        sLastRepeatMs = now;
+        return currentlyHeldArrow;
+      }
+    } else {
+      sHeldArrow = NavKey::None;
+    }
+
+    eadk_timing_msleep(kPollMs);
+  }
+}
+
 eadk_event_t waitForEvent() {
   int32_t timeout = -1;
   return eadk_event_get(&timeout);
@@ -253,6 +351,7 @@ bool showConfirmModal(const char* title, const char* line1, const char* line2,
   const uint16_t boxX = (kScreenW - boxW) / 2;
   const uint16_t boxY = (kScreenH - boxH) / 2;
 
+  eadk_display_wait_for_vblank();
   drawCard(boxX, boxY, boxW, boxH, Color::kHeaderBg, accentColor);
   drawRectOutline(boxX, boxY, boxW, boxH, accentColor, 2);
 
@@ -267,21 +366,26 @@ bool showConfirmModal(const char* title, const char* line1, const char* line2,
                      Color::kTextMuted, Color::kHeaderBg);
   }
 
-  bool yesSelected = true;
-  while (true) {
+  auto drawButtons = [&](bool yesSelected) {
     drawButton(static_cast<uint16_t>(boxX + 18),
                static_cast<uint16_t>(boxY + 78), 98, 24, "Back: No",
                !yesSelected, Color::kCardBorder, Color::kCardBg);
     drawButton(static_cast<uint16_t>(boxX + 132),
                static_cast<uint16_t>(boxY + 78), 98, 24, "OK: Yes",
                yesSelected, accentColor, Color::kCardBg);
+  };
 
-    eadk_event_t ev = waitForEvent();
-    if (ev == eadk_event_left || ev == eadk_event_right) {
+  bool yesSelected = true;
+  drawButtons(yesSelected);
+
+  while (true) {
+    NavKey key = waitForNavKey();
+    if (key == NavKey::Left || key == NavKey::Right) {
       yesSelected = !yesSelected;
-    } else if (isConfirmEvent(ev)) {
+      drawButtons(yesSelected);
+    } else if (isConfirmKey(key)) {
       return yesSelected;
-    } else if (ev == eadk_event_back) {
+    } else if (key == NavKey::Back || key == NavKey::Home) {
       return false;
     }
   }
