@@ -186,8 +186,22 @@ void syncKeyboardState() {
   sHeldArrow = NavKey::None;
 }
 
+void waitForKeysReleased() {
+  while (eadk_keyboard_scan() != 0) {
+    eadk_timing_msleep(kPollMs);
+  }
+  eadk_timing_msleep(kPollMs);
+  int32_t zeroTimeout = 0;
+  eadk_event_get(&zeroTimeout);
+  syncKeyboardState();
+}
+
 bool isConfirmKey(NavKey key) {
   return key == NavKey::Ok || key == NavKey::Exe;
+}
+
+bool isExitKey(NavKey key) {
+  return key == NavKey::Home || key == NavKey::Power;
 }
 
 NavKey waitForNavKey() {
@@ -199,14 +213,6 @@ NavKey waitForNavKey() {
     eadk_keyboard_state_t cur = eadk_keyboard_scan();
     eadk_keyboard_state_t pressed = cur & ~sPrevKbdState;
     sPrevKbdState = cur;
-
-    // Let Epsilon handle OS power/sleep if On/Off is pressed
-    if (eadk_keyboard_key_down(pressed, eadk_key_on_off)) {
-      int32_t t = 50;
-      eadk_event_get(&t);
-      syncKeyboardState();
-      continue;
-    }
 
     if (eadk_keyboard_key_down(pressed, eadk_key_home)) {
       sHeldArrow = NavKey::None;
@@ -385,7 +391,52 @@ bool showConfirmModal(const char* title, const char* line1, const char* line2,
       drawButtons(yesSelected);
     } else if (isConfirmKey(key)) {
       return yesSelected;
-    } else if (key == NavKey::Back || key == NavKey::Home) {
+    } else if (key == NavKey::Back) {
+      return false;
+    }
+  }
+}
+
+bool showExitWarningModal() {
+  const uint16_t boxW = 264;
+  const uint16_t boxH = 122;
+  const uint16_t boxX = (kScreenW - boxW) / 2;
+  const uint16_t boxY = (kScreenH - boxH) / 2;
+
+  eadk_display_wait_for_vblank();
+  drawCard(boxX, boxY, boxW, boxH, Color::kHeaderBg, Color::kImposter);
+  drawRectOutline(boxX, boxY, boxW, boxH, Color::kImposter, 2);
+
+  drawCenteredText("CLOSE APP?", static_cast<uint16_t>(boxY + 12), true,
+                   Color::kImposter, Color::kHeaderBg);
+  drawCenteredText("Press Home again", static_cast<uint16_t>(boxY + 40), false,
+                   Color::kTextPrimary, Color::kHeaderBg);
+  drawCenteredText("to exit Imposter.", static_cast<uint16_t>(boxY + 56),
+                   false, Color::kTextSecondary, Color::kHeaderBg);
+
+  drawButton(static_cast<uint16_t>(boxX + 24),
+             static_cast<uint16_t>(boxY + 82),
+             static_cast<uint16_t>(boxW - 48), 26, "OK / Back: Continue", true,
+             Color::kAccentBlue, Color::kCardBg);
+
+  // Wait until Home is completely released and debounced so holding or
+  // switch bounce on the first press can never trigger the second press.
+  uint8_t cleanSamples = 0;
+  while (cleanSamples < 4) {
+    if (eadk_keyboard_key_down(eadk_keyboard_scan(), eadk_key_home)) {
+      cleanSamples = 0;
+    } else {
+      cleanSamples++;
+    }
+    eadk_timing_msleep(kPollMs);
+  }
+  syncKeyboardState();
+
+  while (true) {
+    NavKey key = waitForNavKey();
+    if (key == NavKey::Home) {
+      return true;
+    } else if (isConfirmKey(key) || key == NavKey::Back) {
       return false;
     }
   }
