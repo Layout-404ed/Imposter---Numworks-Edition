@@ -186,6 +186,16 @@ void syncKeyboardState() {
   sHeldArrow = NavKey::None;
 }
 
+void waitForKeysReleased() {
+  while (eadk_keyboard_scan() != 0) {
+    eadk_timing_msleep(kPollMs);
+  }
+  eadk_timing_msleep(kPollMs);
+  int32_t zeroTimeout = 0;
+  eadk_event_get(&zeroTimeout);
+  syncKeyboardState();
+}
+
 bool isConfirmKey(NavKey key) {
   return key == NavKey::Ok || key == NavKey::Exe;
 }

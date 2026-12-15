@@ -264,6 +264,7 @@ void runEditSingleNameModal(GameSettings& s, uint8_t playerIdx) {
   };
 
   drawInputField();
+  UI::waitForKeysReleased();
 
   while (true) {
     eadk_event_t ev = UI::waitForEvent();
@@ -277,10 +278,10 @@ void runEditSingleNameModal(GameSettings& s, uint8_t playerIdx) {
         copyStr(s.playerNames[playerIdx], kMaxNameLen + 1, buf);
         s.hasCustomName[playerIdx] = true;
       }
-      UI::syncKeyboardState();
+      UI::waitForKeysReleased();
       return;
     } else if (ev == eadk_event_back) {
-      UI::syncKeyboardState();
+      UI::waitForKeysReleased();
       return;
     } else if (ev == eadk_event_backspace) {
       if (len > 0) {

@@ -108,6 +108,7 @@ enum class NavKey {
 // Reliable hardware-matrix keypad polling (rising-edge + arrow auto-repeat)
 NavKey waitForNavKey();
 void syncKeyboardState();
+void waitForKeysReleased();
 bool isConfirmKey(NavKey key);
 
 // Event-based input (used for Alpha/Shift text entry in Name Editor)
