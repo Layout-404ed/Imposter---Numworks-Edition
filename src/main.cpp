@@ -425,8 +425,11 @@ bool runPlayerNamesScreen(GameSettings& s) {
       drawFullScreen();
     } else if (key == UI::NavKey::Back) {
       return true;
-    } else if (key == UI::NavKey::Home) {
-      return false;
+    } else if (UI::isExitKey(key)) {
+      if (UI::showExitWarningModal()) {
+        return false;
+      }
+      drawFullScreen();
     }
   }
 }
@@ -618,8 +621,13 @@ bool runSetupScreen(GameSettings& s) {
       } else {
         adjustSelected(1);
       }
-    } else if (key == UI::NavKey::Back || key == UI::NavKey::Home) {
+    } else if (key == UI::NavKey::Back) {
       return false;
+    } else if (UI::isExitKey(key)) {
+      if (UI::showExitWarningModal()) {
+        return false;
+      }
+      drawFullScreen();
     }
   }
 }
@@ -671,8 +679,11 @@ ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
       UI::NavKey key = UI::waitForNavKey();
       if (UI::isConfirmKey(key)) {
         break;
-      } else if (key == UI::NavKey::Home) {
-        return ScreenResult::ExitApp;
+      } else if (UI::isExitKey(key)) {
+        if (UI::showExitWarningModal()) {
+          return ScreenResult::ExitApp;
+        }
+        drawPrivacyScreen();
       } else if (key == UI::NavKey::Back) {
         if (UI::showConfirmModal("Abort Round?", "Return to Main Setup?",
                                  nullptr, UI::Color::kImposter)) {
@@ -689,92 +700,100 @@ ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
     const char* nextBtnLabel =
         isLastPlayer ? "OK: Hide & Start Round" : "OK: Hide & Pass";
 
-    eadk_display_wait_for_vblank();
-    UI::fillScreen();
+    auto drawRoleRevealScreen = [&]() {
+      eadk_display_wait_for_vblank();
+      UI::fillScreen();
 
-    if (!r.isImposter[p]) {
-      // CREWMATE VIEW
-      UI::drawHeader("CREWMATE", s.playerNames[p], UI::Color::kCrewmate);
+      if (!r.isImposter[p]) {
+        // CREWMATE VIEW
+        UI::drawHeader("CREWMATE", s.playerNames[p], UI::Color::kCrewmate);
 
-      UI::drawCard(18, 46, 284, 122, UI::Color::kCrewmateBg,
-                   UI::Color::kCrewmate);
-
-      UI::drawCenteredText("CATEGORY", 56, false, UI::Color::kTextMuted,
-                           UI::Color::kCrewmateBg);
-      UI::drawCenteredText(cat.name, 72, false, UI::Color::kAccentCyan,
-                           UI::Color::kCrewmateBg);
-
-      UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
-
-      UI::drawCenteredText("SECRET WORD", 102, false, UI::Color::kCrewmate,
-                           UI::Color::kCrewmateBg);
-      UI::drawWrappedCenteredText(entry.word, UI::kScreenW / 2, 124, 260, 20,
-                                  true, UI::Color::kTextPrimary,
-                                  UI::Color::kCrewmateBg, 2);
-
-      UI::drawButton(46, 178, 228, 28, nextBtnLabel, true,
+        UI::drawCard(18, 46, 284, 122, UI::Color::kCrewmateBg,
                      UI::Color::kCrewmate);
-    } else {
-      // IMPOSTER VIEW
-      UI::drawHeader("IMPOSTER", s.playerNames[p], UI::Color::kImposter);
 
-      UI::drawCard(18, 44, 284, 128, UI::Color::kImposterBg,
-                   UI::Color::kImposter);
+        UI::drawCenteredText("CATEGORY", 56, false, UI::Color::kTextMuted,
+                             UI::Color::kCrewmateBg);
+        UI::drawCenteredText(cat.name, 72, false, UI::Color::kAccentCyan,
+                             UI::Color::kCrewmateBg);
 
-      UI::drawCenteredText("YOU ARE THE IMPOSTER", 52, true,
-                           UI::Color::kImposter, UI::Color::kImposterBg);
+        UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
 
-      char catLine[44];
-      catLine[0] = '\0';
-      appendStr(catLine, sizeof(catLine), "Category: ");
-      appendStr(catLine, sizeof(catLine), cat.name);
-      UI::drawCenteredText(catLine, 76, false, UI::Color::kTextSecondary,
-                           UI::Color::kImposterBg);
+        UI::drawCenteredText("SECRET WORD", 102, false, UI::Color::kCrewmate,
+                             UI::Color::kCrewmateBg);
+        UI::drawWrappedCenteredText(entry.word, UI::kScreenW / 2, 124, 260, 20,
+                                    true, UI::Color::kTextPrimary,
+                                    UI::Color::kCrewmateBg, 2);
 
-      UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
-
-      if (s.imposterHints) {
-        UI::drawCenteredText("HINT", 99, false, UI::Color::kAmber,
-                             UI::Color::kImposterBg);
-        UI::drawWrappedCenteredText(entry.hint, UI::kScreenW / 2, 115, 264, 15,
-                                    false, UI::Color::kTextPrimary,
-                                    UI::Color::kImposterBg, 2);
+        UI::drawButton(46, 178, 228, 28, nextBtnLabel, true,
+                       UI::Color::kCrewmate);
       } else {
-        UI::drawCenteredText("No hints enabled!", 106, false, UI::Color::kAmber,
-                             UI::Color::kImposterBg);
-        UI::drawCenteredText("Listen closely & blend in.", 124, false,
-                             UI::Color::kTextSecondary, UI::Color::kImposterBg);
-      }
+        // IMPOSTER VIEW
+        UI::drawHeader("IMPOSTER", s.playerNames[p], UI::Color::kImposter);
 
-      if (s.impostersKnowEachOther && s.imposterCount >= 2) {
-        char allyLine[64];
-        allyLine[0] = '\0';
-        appendStr(allyLine, sizeof(allyLine),
-                  (s.imposterCount == 2) ? "Ally: " : "Allies: ");
-        bool first = true;
-        for (uint8_t other = 0; other < s.playerCount; other++) {
-          if (other != p && r.isImposter[other]) {
-            if (!first) appendStr(allyLine, sizeof(allyLine), ", ");
-            appendStr(allyLine, sizeof(allyLine), s.playerNames[other]);
-            first = false;
-          }
-        }
-        UI::drawCenteredText(allyLine, 152, false, UI::Color::kImposter,
-                             UI::Color::kImposterBg);
-      }
-
-      UI::drawButton(46, 180, 228, 28, nextBtnLabel, true,
+        UI::drawCard(18, 44, 284, 128, UI::Color::kImposterBg,
                      UI::Color::kImposter);
-    }
 
-    UI::drawFooter("OK/EXE: Hide Role");
+        UI::drawCenteredText("YOU ARE THE IMPOSTER", 52, true,
+                             UI::Color::kImposter, UI::Color::kImposterBg);
+
+        char catLine[44];
+        catLine[0] = '\0';
+        appendStr(catLine, sizeof(catLine), "Category: ");
+        appendStr(catLine, sizeof(catLine), cat.name);
+        UI::drawCenteredText(catLine, 76, false, UI::Color::kTextSecondary,
+                             UI::Color::kImposterBg);
+
+        UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
+
+        if (s.imposterHints) {
+          UI::drawCenteredText("HINT", 99, false, UI::Color::kAmber,
+                               UI::Color::kImposterBg);
+          UI::drawWrappedCenteredText(entry.hint, UI::kScreenW / 2, 115, 264,
+                                      15, false, UI::Color::kTextPrimary,
+                                      UI::Color::kImposterBg, 2);
+        } else {
+          UI::drawCenteredText("No hints enabled!", 106, false,
+                               UI::Color::kAmber, UI::Color::kImposterBg);
+          UI::drawCenteredText("Listen closely & blend in.", 124, false,
+                               UI::Color::kTextSecondary,
+                               UI::Color::kImposterBg);
+        }
+
+        if (s.impostersKnowEachOther && s.imposterCount >= 2) {
+          char allyLine[64];
+          allyLine[0] = '\0';
+          appendStr(allyLine, sizeof(allyLine),
+                    (s.imposterCount == 2) ? "Ally: " : "Allies: ");
+          bool first = true;
+          for (uint8_t other = 0; other < s.playerCount; other++) {
+            if (other != p && r.isImposter[other]) {
+              if (!first) appendStr(allyLine, sizeof(allyLine), ", ");
+              appendStr(allyLine, sizeof(allyLine), s.playerNames[other]);
+              first = false;
+            }
+          }
+          UI::drawCenteredText(allyLine, 152, false, UI::Color::kImposter,
+                               UI::Color::kImposterBg);
+        }
+
+        UI::drawButton(46, 180, 228, 28, nextBtnLabel, true,
+                       UI::Color::kImposter);
+      }
+
+      UI::drawFooter("OK/EXE: Hide Role");
+    };
+
+    drawRoleRevealScreen();
 
     while (true) {
       UI::NavKey key = UI::waitForNavKey();
       if (UI::isConfirmKey(key)) {
         break;
-      } else if (key == UI::NavKey::Home) {
-        return ScreenResult::ExitApp;
+      } else if (UI::isExitKey(key)) {
+        if (UI::showExitWarningModal()) {
+          return ScreenResult::ExitApp;
+        }
+        drawRoleRevealScreen();
       }
     }
 
@@ -813,8 +832,11 @@ ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
         UI::NavKey key = UI::waitForNavKey();
         if (UI::isConfirmKey(key)) {
           break;
-        } else if (key == UI::NavKey::Home) {
-          return ScreenResult::ExitApp;
+        } else if (UI::isExitKey(key)) {
+          if (UI::showExitWarningModal()) {
+            return ScreenResult::ExitApp;
+          }
+          drawHideScreen();
         } else if (key == UI::NavKey::Back) {
           if (UI::showConfirmModal("Abort Round?", "Return to Main Setup?",
                                    nullptr, UI::Color::kImposter)) {
@@ -884,8 +906,11 @@ ScreenResult runRoundStartScreen(const GameSettings& s, const RoundState& r) {
         return ScreenResult::Proceed;
       }
       drawScreen();
-    } else if (key == UI::NavKey::Home) {
-      return ScreenResult::ExitApp;
+    } else if (UI::isExitKey(key)) {
+      if (UI::showExitWarningModal()) {
+        return ScreenResult::ExitApp;
+      }
+      drawScreen();
     } else if (key == UI::NavKey::Back) {
       if (UI::showConfirmModal("End Round?", "Return to Main Setup?", nullptr,
                                UI::Color::kAmber)) {
@@ -914,41 +939,6 @@ ScreenResult runEndRevealScreen(const GameSettings& s, const RoundState& r) {
     }
   }
 
-  eadk_display_wait_for_vblank();
-  UI::fillScreen();
-  UI::drawHeader("ROUND OVER", nullptr, UI::Color::kImposter);
-
-  // Card 1: Imposter(s)
-  UI::drawCard(16, 42, 288, 62, UI::Color::kImposterBg, UI::Color::kImposter);
-  UI::drawCenteredText(
-      (impFound == 1) ? "THE IMPOSTER WAS" : "THE IMPOSTERS WERE", 48, false,
-      UI::Color::kImposter, UI::Color::kImposterBg);
-
-  if (impFound == 1) {
-    UI::drawCenteredText(impList, 70, true, UI::Color::kTextPrimary,
-                         UI::Color::kImposterBg);
-  } else {
-    UI::drawWrappedCenteredText(impList, UI::kScreenW / 2, 68, 268, 16, false,
-                                UI::Color::kTextPrimary,
-                                UI::Color::kImposterBg, 2);
-  }
-
-  // Card 2: Secret Word & Category
-  UI::drawCard(16, 110, 288, 62, UI::Color::kCrewmateBg, UI::Color::kCrewmate);
-  UI::drawCenteredText("SECRET WORD", 116, false, UI::Color::kCrewmate,
-                       UI::Color::kCrewmateBg);
-  UI::drawCenteredText(entry.word, 132, true, UI::Color::kTextPrimary,
-                       UI::Color::kCrewmateBg);
-
-  char catLine[44];
-  catLine[0] = '\0';
-  appendStr(catLine, sizeof(catLine), "Category: ");
-  appendStr(catLine, sizeof(catLine), cat.name);
-  UI::drawCenteredText(catLine, 154, false, UI::Color::kTextSecondary,
-                       UI::Color::kCrewmateBg);
-
-  UI::drawFooter("Left/Right: Choose   OK: Select");
-
   auto drawButtons = [&](bool playAgainSelected) {
     UI::drawButton(16, 180, 138, 28, "Play Again", playAgainSelected,
                    UI::Color::kAccentBlue);
@@ -957,7 +947,47 @@ ScreenResult runEndRevealScreen(const GameSettings& s, const RoundState& r) {
   };
 
   bool playAgainSelected = true;
-  drawButtons(playAgainSelected);
+
+  auto drawScreen = [&]() {
+    eadk_display_wait_for_vblank();
+    UI::fillScreen();
+    UI::drawHeader("ROUND OVER", nullptr, UI::Color::kImposter);
+
+    // Card 1: Imposter(s)
+    UI::drawCard(16, 42, 288, 62, UI::Color::kImposterBg, UI::Color::kImposter);
+    UI::drawCenteredText(
+        (impFound == 1) ? "THE IMPOSTER WAS" : "THE IMPOSTERS WERE", 48, false,
+        UI::Color::kImposter, UI::Color::kImposterBg);
+
+    if (impFound == 1) {
+      UI::drawCenteredText(impList, 70, true, UI::Color::kTextPrimary,
+                           UI::Color::kImposterBg);
+    } else {
+      UI::drawWrappedCenteredText(impList, UI::kScreenW / 2, 68, 268, 16, false,
+                                  UI::Color::kTextPrimary,
+                                  UI::Color::kImposterBg, 2);
+    }
+
+    // Card 2: Secret Word & Category
+    UI::drawCard(16, 110, 288, 62, UI::Color::kCrewmateBg,
+                 UI::Color::kCrewmate);
+    UI::drawCenteredText("SECRET WORD", 116, false, UI::Color::kCrewmate,
+                         UI::Color::kCrewmateBg);
+    UI::drawCenteredText(entry.word, 132, true, UI::Color::kTextPrimary,
+                         UI::Color::kCrewmateBg);
+
+    char catLine[44];
+    catLine[0] = '\0';
+    appendStr(catLine, sizeof(catLine), "Category: ");
+    appendStr(catLine, sizeof(catLine), cat.name);
+    UI::drawCenteredText(catLine, 154, false, UI::Color::kTextSecondary,
+                         UI::Color::kCrewmateBg);
+
+    UI::drawFooter("Left/Right: Choose   OK: Select");
+    drawButtons(playAgainSelected);
+  };
+
+  drawScreen();
 
   while (true) {
     UI::NavKey key = UI::waitForNavKey();
@@ -969,8 +999,11 @@ ScreenResult runEndRevealScreen(const GameSettings& s, const RoundState& r) {
                                : ScreenResult::BackToSetup;
     } else if (key == UI::NavKey::Back) {
       return ScreenResult::BackToSetup;
-    } else if (key == UI::NavKey::Home) {
-      return ScreenResult::ExitApp;
+    } else if (UI::isExitKey(key)) {
+      if (UI::showExitWarningModal()) {
+        return ScreenResult::ExitApp;
+      }
+      drawScreen();
     }
   }
 }

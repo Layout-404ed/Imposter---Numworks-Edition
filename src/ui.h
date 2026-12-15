@@ -103,6 +103,7 @@ enum class NavKey {
   Back,
   Clear,
   Home,
+  Power,
 };
 
 // Reliable hardware-matrix keypad polling (rising-edge + arrow auto-repeat)
@@ -110,16 +111,21 @@ NavKey waitForNavKey();
 void syncKeyboardState();
 void waitForKeysReleased();
 bool isConfirmKey(NavKey key);
+bool isExitKey(NavKey key);
 
 // Event-based input (used for Alpha/Shift text entry in Name Editor)
 eadk_event_t waitForEvent();
 bool isConfirmEvent(eadk_event_t ev);
 char eventToChar(eadk_event_t ev);
 
-// Confirmation modal overlay (returns true on OK/EXE, false on Back/Home)
+// Confirmation modal overlay (returns true on OK/EXE, false on Back)
 bool showConfirmModal(const char* title, const char* line1,
                       const char* line2 = nullptr,
                       eadk_color_t accentColor = Color::kAccentBlue);
+
+// Exit warning overlay triggered by Home or Power button.
+// Returns true if user presses Home/Power again to close, false on OK/Back.
+bool showExitWarningModal();
 
 }  // namespace UI
 
