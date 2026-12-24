@@ -1,0 +1,990 @@
+{
+  "language": "en",
+  "pack": "family",
+  "categories": {
+    "family_animals": {
+      "name": "Family: Animals",
+      "count": 57,
+      "words": [
+        {
+          "word": "Bear",
+          "hint": "Forest"
+        },
+        {
+          "word": "Butterfly",
+          "hint": "Pretty"
+        },
+        {
+          "word": "Camel",
+          "hint": "Sand"
+        },
+        {
+          "word": "Cat",
+          "hint": "Tail"
+        },
+        {
+          "word": "Chicken",
+          "hint": "Farm"
+        },
+        {
+          "word": "Cow",
+          "hint": "Farm"
+        },
+        {
+          "word": "Crab",
+          "hint": "Red"
+        },
+        {
+          "word": "Crocodile",
+          "hint": "Danger"
+        },
+        {
+          "word": "Deer",
+          "hint": "Shy"
+        },
+        {
+          "word": "Dog",
+          "hint": "Paws"
+        },
+        {
+          "word": "Dolphin",
+          "hint": "Friendly"
+        },
+        {
+          "word": "Donkey",
+          "hint": "Strong"
+        },
+        {
+          "word": "Duck",
+          "hint": "Bread"
+        },
+        {
+          "word": "Eagle",
+          "hint": "Mountain"
+        },
+        {
+          "word": "Elephant",
+          "hint": "Ears"
+        },
+        {
+          "word": "Fish",
+          "hint": "Ocean"
+        },
+        {
+          "word": "Flamingo",
+          "hint": "Pink"
+        },
+        {
+          "word": "Fox",
+          "hint": "Wild"
+        },
+        {
+          "word": "Frog",
+          "hint": "Jump"
+        },
+        {
+          "word": "Giraffe",
+          "hint": "Tall"
+        },
+        {
+          "word": "Goat",
+          "hint": "Mountain"
+        },
+        {
+          "word": "Goose",
+          "hint": "Waddle"
+        },
+        {
+          "word": "Gorilla",
+          "hint": "Strong"
+        },
+        {
+          "word": "Hamster",
+          "hint": "Pet"
+        },
+        {
+          "word": "Hedgehog",
+          "hint": "Cute"
+        },
+        {
+          "word": "Hippo",
+          "hint": "Large"
+        },
+        {
+          "word": "Honeybee",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Horse",
+          "hint": "Fast"
+        },
+        {
+          "word": "Kangaroo",
+          "hint": "Baby"
+        },
+        {
+          "word": "Koala",
+          "hint": "Cute"
+        },
+        {
+          "word": "Lion",
+          "hint": "Wild"
+        },
+        {
+          "word": "Llama",
+          "hint": "Farm"
+        },
+        {
+          "word": "Monkey",
+          "hint": "Tree"
+        },
+        {
+          "word": "Mouse",
+          "hint": "Tiny"
+        },
+        {
+          "word": "Octopus",
+          "hint": "Ocean"
+        },
+        {
+          "word": "Otter",
+          "hint": "Swim"
+        },
+        {
+          "word": "Owl",
+          "hint": "Night"
+        },
+        {
+          "word": "Panda",
+          "hint": "Eat"
+        },
+        {
+          "word": "Parrot",
+          "hint": "Colorful"
+        },
+        {
+          "word": "Peacock",
+          "hint": "Colorful"
+        },
+        {
+          "word": "Penguin",
+          "hint": "Ice"
+        },
+        {
+          "word": "Pig",
+          "hint": "Mud"
+        },
+        {
+          "word": "Polar Bear",
+          "hint": "Cold"
+        },
+        {
+          "word": "Rabbit",
+          "hint": "Soft"
+        },
+        {
+          "word": "Rooster",
+          "hint": "Loud"
+        },
+        {
+          "word": "Seal",
+          "hint": "Ocean"
+        },
+        {
+          "word": "Shark",
+          "hint": "Scary"
+        },
+        {
+          "word": "Sloth",
+          "hint": "Tree"
+        },
+        {
+          "word": "Snail",
+          "hint": "Slow"
+        },
+        {
+          "word": "Swan",
+          "hint": "White"
+        },
+        {
+          "word": "T-Rex",
+          "hint": "Big"
+        },
+        {
+          "word": "Tiger",
+          "hint": "Claws"
+        },
+        {
+          "word": "Turkey",
+          "hint": "Dinner"
+        },
+        {
+          "word": "Turtle",
+          "hint": "Old"
+        },
+        {
+          "word": "Whale",
+          "hint": "Big"
+        },
+        {
+          "word": "Wolf",
+          "hint": "Night"
+        },
+        {
+          "word": "Zebra",
+          "hint": "Black white"
+        }
+      ]
+    },
+    "family_food": {
+      "name": "Family: Food",
+      "count": 53,
+      "words": [
+        {
+          "word": "Avocado",
+          "hint": "Green"
+        },
+        {
+          "word": "Bacon",
+          "hint": "Crispy"
+        },
+        {
+          "word": "Banana",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Juice Box",
+          "hint": "Straw"
+        },
+        {
+          "word": "Blueberries",
+          "hint": "Healthy"
+        },
+        {
+          "word": "Bread",
+          "hint": "Butter"
+        },
+        {
+          "word": "Broccoli",
+          "hint": "Healthy"
+        },
+        {
+          "word": "Candy",
+          "hint": "Halloween"
+        },
+        {
+          "word": "Carrot",
+          "hint": "Long"
+        },
+        {
+          "word": "Cheese",
+          "hint": "Pizza"
+        },
+        {
+          "word": "Cherries",
+          "hint": "Pair"
+        },
+        {
+          "word": "Chocolate",
+          "hint": "Milk"
+        },
+        {
+          "word": "Coconut",
+          "hint": "Milk"
+        },
+        {
+          "word": "Cookie",
+          "hint": "Milk"
+        },
+        {
+          "word": "Croissant",
+          "hint": "Butter"
+        },
+        {
+          "word": "Cucumber",
+          "hint": "Green"
+        },
+        {
+          "word": "Cupcake",
+          "hint": "Party"
+        },
+        {
+          "word": "Doughnut",
+          "hint": "Round"
+        },
+        {
+          "word": "Corn",
+          "hint": "Summer"
+        },
+        {
+          "word": "Egg",
+          "hint": "Morning"
+        },
+        {
+          "word": "French Fries",
+          "hint": "Ketchup"
+        },
+        {
+          "word": "Milk",
+          "hint": "White"
+        },
+        {
+          "word": "Grapes",
+          "hint": "Small"
+        },
+        {
+          "word": "Green Apple",
+          "hint": "Sour"
+        },
+        {
+          "word": "Hamburger",
+          "hint": "Ketchup"
+        },
+        {
+          "word": "Honey",
+          "hint": "Sweet"
+        },
+        {
+          "word": "Hot Drink",
+          "hint": "Winter"
+        },
+        {
+          "word": "Hot Dog",
+          "hint": "Ketchup"
+        },
+        {
+          "word": "Ice Cream",
+          "hint": "Cold"
+        },
+        {
+          "word": "Lemon",
+          "hint": "Sour"
+        },
+        {
+          "word": "Lollipop",
+          "hint": "Lick"
+        },
+        {
+          "word": "Mango",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Melon",
+          "hint": "Heavy"
+        },
+        {
+          "word": "Pancakes",
+          "hint": "Breakfast"
+        },
+        {
+          "word": "Peach",
+          "hint": "Juicy"
+        },
+        {
+          "word": "Peanuts",
+          "hint": "Shell"
+        },
+        {
+          "word": "Pear",
+          "hint": "Fruit"
+        },
+        {
+          "word": "Pie",
+          "hint": "Fruit"
+        },
+        {
+          "word": "Pineapple",
+          "hint": "Juice"
+        },
+        {
+          "word": "Pizza",
+          "hint": "Slice"
+        },
+        {
+          "word": "Popcorn",
+          "hint": "Salty"
+        },
+        {
+          "word": "Potato",
+          "hint": "Brown"
+        },
+        {
+          "word": "Pretzel",
+          "hint": "Twist"
+        },
+        {
+          "word": "Red Apple",
+          "hint": "Fruit"
+        },
+        {
+          "word": "Sandwich",
+          "hint": "Bread"
+        },
+        {
+          "word": "Strawberry Cake",
+          "hint": "Birthday"
+        },
+        {
+          "word": "Spaghetti",
+          "hint": "Long"
+        },
+        {
+          "word": "Strawberry",
+          "hint": "Red"
+        },
+        {
+          "word": "Taco",
+          "hint": "Meat"
+        },
+        {
+          "word": "Orange",
+          "hint": "Juicy"
+        },
+        {
+          "word": "Tomato",
+          "hint": "Red"
+        },
+        {
+          "word": "Waffle",
+          "hint": "Breakfast"
+        },
+        {
+          "word": "Watermelon",
+          "hint": "Summer"
+        }
+      ]
+    },
+    "family_playtime": {
+      "name": "Family: Playtime",
+      "count": 51,
+      "words": [
+        {
+          "word": "Badminton",
+          "hint": "Net"
+        },
+        {
+          "word": "Balloon",
+          "hint": "Party"
+        },
+        {
+          "word": "Baseball",
+          "hint": "Bat"
+        },
+        {
+          "word": "Basketball",
+          "hint": "Shoot"
+        },
+        {
+          "word": "Birthday Cake",
+          "hint": "Party"
+        },
+        {
+          "word": "Bowling",
+          "hint": "Ball"
+        },
+        {
+          "word": "Carousel",
+          "hint": "Music"
+        },
+        {
+          "word": "Castle",
+          "hint": "King"
+        },
+        {
+          "word": "Circus Tent",
+          "hint": "Animals"
+        },
+        {
+          "word": "Confetti",
+          "hint": "Party"
+        },
+        {
+          "word": "Crown",
+          "hint": "Queen"
+        },
+        {
+          "word": "Crystal Ball",
+          "hint": "Glass"
+        },
+        {
+          "word": "Dice",
+          "hint": "Numbers"
+        },
+        {
+          "word": "Dragon",
+          "hint": "Fire"
+        },
+        {
+          "word": "Ferris Wheel",
+          "hint": "High"
+        },
+        {
+          "word": "Fireworks",
+          "hint": "Loud"
+        },
+        {
+          "word": "Fishing Pole",
+          "hint": "Water"
+        },
+        {
+          "word": "Football",
+          "hint": "Sport"
+        },
+        {
+          "word": "Frisbee",
+          "hint": "Outdoor"
+        },
+        {
+          "word": "Gift",
+          "hint": "Birthday"
+        },
+        {
+          "word": "Goal",
+          "hint": "Net"
+        },
+        {
+          "word": "Ice Skate",
+          "hint": "Cold"
+        },
+        {
+          "word": "Jack O Lantern",
+          "hint": "Halloween"
+        },
+        {
+          "word": "Joystick",
+          "hint": "Play"
+        },
+        {
+          "word": "Kite",
+          "hint": "Wind"
+        },
+        {
+          "word": "Magic Wand",
+          "hint": "Wish"
+        },
+        {
+          "word": "Ping Pong",
+          "hint": "Ball"
+        },
+        {
+          "word": "Pirate Flag",
+          "hint": "Bones"
+        },
+        {
+          "word": "Puzzle",
+          "hint": "Picture"
+        },
+        {
+          "word": "Robot",
+          "hint": "Arms"
+        },
+        {
+          "word": "Roller Coaster",
+          "hint": "Fast"
+        },
+        {
+          "word": "Skateboard",
+          "hint": "Wheels"
+        },
+        {
+          "word": "Sled",
+          "hint": "Snow"
+        },
+        {
+          "word": "Slide",
+          "hint": "Playground"
+        },
+        {
+          "word": "Soccer Ball",
+          "hint": "Black white"
+        },
+        {
+          "word": "Teddy Bear",
+          "hint": "Soft"
+        },
+        {
+          "word": "Tennis",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Unicorn",
+          "hint": "Horn"
+        },
+        {
+          "word": "Volleyball",
+          "hint": "Sand"
+        },
+        {
+          "word": "Yo-Yo",
+          "hint": "Trick"
+        },
+        {
+          "word": "Drum",
+          "hint": "Music"
+        },
+        {
+          "word": "Guitar",
+          "hint": "Band"
+        },
+        {
+          "word": "Maracas",
+          "hint": "Shake"
+        },
+        {
+          "word": "Microphone",
+          "hint": "Sing"
+        },
+        {
+          "word": "Piano",
+          "hint": "Black white"
+        },
+        {
+          "word": "Trumpet",
+          "hint": "Blow"
+        },
+        {
+          "word": "Violin",
+          "hint": "Play"
+        },
+        {
+          "word": "Crayon",
+          "hint": "Kids"
+        },
+        {
+          "word": "Paintbrush",
+          "hint": "Color"
+        },
+        {
+          "word": "Pen",
+          "hint": "Paper"
+        },
+        {
+          "word": "Pencil",
+          "hint": "School"
+        }
+      ]
+    },
+    "family_world": {
+      "name": "Family: World",
+      "count": 79,
+      "words": [
+        {
+          "word": "Alarm Clock",
+          "hint": "Morning"
+        },
+        {
+          "word": "Backpack",
+          "hint": "School"
+        },
+        {
+          "word": "Basket",
+          "hint": "Carry"
+        },
+        {
+          "word": "Bathtub",
+          "hint": "Toys"
+        },
+        {
+          "word": "Bed",
+          "hint": "Soft"
+        },
+        {
+          "word": "Bell",
+          "hint": "School"
+        },
+        {
+          "word": "Book",
+          "hint": "Story"
+        },
+        {
+          "word": "Broom",
+          "hint": "Dust"
+        },
+        {
+          "word": "Bucket",
+          "hint": "Water"
+        },
+        {
+          "word": "Candle",
+          "hint": "Birthday"
+        },
+        {
+          "word": "Chair",
+          "hint": "Wood"
+        },
+        {
+          "word": "Couch",
+          "hint": "TV"
+        },
+        {
+          "word": "Door",
+          "hint": "Wood"
+        },
+        {
+          "word": "Flashlight",
+          "hint": "Battery"
+        },
+        {
+          "word": "Glasses",
+          "hint": "Nose"
+        },
+        {
+          "word": "Hammer",
+          "hint": "Hit"
+        },
+        {
+          "word": "Key",
+          "hint": "Door"
+        },
+        {
+          "word": "Ladder",
+          "hint": "Tall"
+        },
+        {
+          "word": "Light Bulb",
+          "hint": "Bright"
+        },
+        {
+          "word": "Lock",
+          "hint": "Door"
+        },
+        {
+          "word": "Magnet",
+          "hint": "Metal"
+        },
+        {
+          "word": "Mirror",
+          "hint": "Wall"
+        },
+        {
+          "word": "Nesting Dolls",
+          "hint": "Smaller"
+        },
+        {
+          "word": "Package",
+          "hint": "Surprise"
+        },
+        {
+          "word": "Scissors",
+          "hint": "Paper"
+        },
+        {
+          "word": "Soap",
+          "hint": "Hands"
+        },
+        {
+          "word": "Spoon",
+          "hint": "Eat"
+        },
+        {
+          "word": "Telephone",
+          "hint": "Numbers"
+        },
+        {
+          "word": "Toothbrush",
+          "hint": "Mouth"
+        },
+        {
+          "word": "Umbrella",
+          "hint": "Rain"
+        },
+        {
+          "word": "Airplane",
+          "hint": "Fast"
+        },
+        {
+          "word": "Ambulance",
+          "hint": "Doctor"
+        },
+        {
+          "word": "Bicycle",
+          "hint": "Chain"
+        },
+        {
+          "word": "Bus",
+          "hint": "School"
+        },
+        {
+          "word": "Canoe",
+          "hint": "Water"
+        },
+        {
+          "word": "Car",
+          "hint": "Wheels"
+        },
+        {
+          "word": "Delivery Truck",
+          "hint": "Packages"
+        },
+        {
+          "word": "Fire Truck",
+          "hint": "Red"
+        },
+        {
+          "word": "Helicopter",
+          "hint": "Loud"
+        },
+        {
+          "word": "Scooter",
+          "hint": "Wheels"
+        },
+        {
+          "word": "Train Engine",
+          "hint": "Old"
+        },
+        {
+          "word": "Boat",
+          "hint": "Water"
+        },
+        {
+          "word": "Motorcycle",
+          "hint": "Loud"
+        },
+        {
+          "word": "Police Car",
+          "hint": "Fast"
+        },
+        {
+          "word": "Race Car",
+          "hint": "Speed"
+        },
+        {
+          "word": "Rocket",
+          "hint": "Sky"
+        },
+        {
+          "word": "Sailboat",
+          "hint": "Wind"
+        },
+        {
+          "word": "Ship",
+          "hint": "Big"
+        },
+        {
+          "word": "Taxi",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Tractor",
+          "hint": "Farm"
+        },
+        {
+          "word": "Train",
+          "hint": "Long"
+        },
+        {
+          "word": "Beach",
+          "hint": "Sun"
+        },
+        {
+          "word": "Cactus",
+          "hint": "Desert"
+        },
+        {
+          "word": "Christmas Tree",
+          "hint": "Holiday"
+        },
+        {
+          "word": "Cloud",
+          "hint": "White"
+        },
+        {
+          "word": "Water Drop",
+          "hint": "Small"
+        },
+        {
+          "word": "Pine Tree",
+          "hint": "Forest"
+        },
+        {
+          "word": "Leaf",
+          "hint": "Tree"
+        },
+        {
+          "word": "Fire",
+          "hint": "Hot"
+        },
+        {
+          "word": "Flower",
+          "hint": "Pretty"
+        },
+        {
+          "word": "Four Leaf Clover",
+          "hint": "Lucky"
+        },
+        {
+          "word": "Lightning",
+          "hint": "Loud"
+        },
+        {
+          "word": "Moon",
+          "hint": "Night"
+        },
+        {
+          "word": "Mountain",
+          "hint": "High"
+        },
+        {
+          "word": "Mushroom",
+          "hint": "Forest"
+        },
+        {
+          "word": "Palm Tree",
+          "hint": "Tall"
+        },
+        {
+          "word": "Rain",
+          "hint": "Umbrella"
+        },
+        {
+          "word": "Rainbow",
+          "hint": "Sun"
+        },
+        {
+          "word": "Rose",
+          "hint": "Pretty"
+        },
+        {
+          "word": "Seedling",
+          "hint": "Water"
+        },
+        {
+          "word": "Snow",
+          "hint": "Play"
+        },
+        {
+          "word": "Snowflake",
+          "hint": "Tiny"
+        },
+        {
+          "word": "Snowman",
+          "hint": "Scarf"
+        },
+        {
+          "word": "Star",
+          "hint": "Night"
+        },
+        {
+          "word": "Sun",
+          "hint": "Warm"
+        },
+        {
+          "word": "Sunflower",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Tree",
+          "hint": "Leaves"
+        },
+        {
+          "word": "Tulip",
+          "hint": "Spring"
+        },
+        {
+          "word": "Wave",
+          "hint": "Ocean"
+        }
+      ]
+    }
+  }
+}
