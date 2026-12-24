@@ -62,9 +62,21 @@ void drawButton(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
   drawCenteredTextInRect(label, {x, y, w, h}, false, fg, bg);
 }
 
+namespace {
+size_t utf8CodepointCount(const char* text) {
+  if (text == nullptr) return 0;
+  size_t count = 0;
+  for (const unsigned char* p = reinterpret_cast<const unsigned char*>(text);
+       *p != '\0'; p++) {
+    if ((*p & 0xC0) != 0x80) count++;
+  }
+  return count;
+}
+}  // namespace
+
 uint16_t textWidth(const char* text, bool largeFont) {
   if (text == nullptr) return 0;
-  size_t len = strlen(text);
+  size_t len = utf8CodepointCount(text);
   uint16_t charW = largeFont ? kLargeCharW : kSmallCharW;
   return static_cast<uint16_t>(len * charW);
 }
@@ -124,35 +136,49 @@ uint16_t drawWrappedCenteredText(const char* text, uint16_t centerX,
     while (*p == ' ') p++;
     if (*p == '\0') break;
 
-    size_t remaining = strlen(p);
-    size_t take = remaining;
-    if (remaining > maxChars) {
-      take = maxChars;
-      // Try to break on the last space within maxChars
-      size_t spaceIdx = maxChars;
-      while (spaceIdx > 0 && p[spaceIdx] != ' ') {
-        spaceIdx--;
+    // Advance up to maxChars UTF-8 codepoints (and <= 60 bytes)
+    size_t bytes = 0;
+    size_t codepoints = 0;
+    size_t lastSpaceBytes = 0;
+    bool hitEnd = true;
+
+    while (p[bytes] != '\0') {
+      unsigned char ch = static_cast<unsigned char>(p[bytes]);
+      size_t seqLen = 1;
+      if ((ch & 0xE0) == 0xC0) seqLen = 2;
+      else if ((ch & 0xF0) == 0xE0) seqLen = 3;
+      else if ((ch & 0xF8) == 0xF0) seqLen = 4;
+
+      if (codepoints >= maxChars || bytes + seqLen >= 60) {
+        hitEnd = false;
+        break;
       }
-      if (spaceIdx > 0) {
-        take = spaceIdx;
+      if (ch == ' ') {
+        lastSpaceBytes = bytes;
       }
+      bytes += seqLen;
+      codepoints++;
     }
 
-    char lineBuf[48];
-    if (take >= sizeof(lineBuf)) take = sizeof(lineBuf) - 1;
-    memcpy(lineBuf, p, take);
-    lineBuf[take] = '\0';
-
-    // Trim trailing spaces
-    while (take > 0 && lineBuf[take - 1] == ' ') {
-      lineBuf[--take] = '\0';
+    size_t takeBytes = bytes;
+    if (!hitEnd && lastSpaceBytes > 0) {
+      takeBytes = lastSpaceBytes;
     }
 
-    uint16_t w = static_cast<uint16_t>(take * charW);
+    char lineBuf[64];
+    if (takeBytes >= sizeof(lineBuf)) takeBytes = sizeof(lineBuf) - 1;
+    memcpy(lineBuf, p, takeBytes);
+    lineBuf[takeBytes] = '\0';
+
+    while (takeBytes > 0 && lineBuf[takeBytes - 1] == ' ') {
+      lineBuf[--takeBytes] = '\0';
+    }
+
+    uint16_t w = textWidth(lineBuf, largeFont);
     uint16_t x = (w / 2 < centerX) ? static_cast<uint16_t>(centerX - w / 2) : 0;
     drawText(lineBuf, x, y, largeFont, fg, bg);
 
-    p += take;
+    p += takeBytes;
     y = static_cast<uint16_t>(y + lineHeight);
     linesDrawn++;
   }
