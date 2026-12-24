@@ -9,15 +9,19 @@ extern "C" {
 #include "game_data.h"
 
 // Weak fallback symbols for nwlink external data:
-// - When linked WITH `-d <file.json>`, nwlink's extra-data.o defines strong
-//   `_eadk_external_data_start` and `_eadk_external_data_size`, overriding these.
-// - When linked WITHOUT `-d`, these weak zero symbols allow standalone linking
-//   and trigger automatic fallback to built-in GameData::kCategories.
+// - In standalone builds (`imposter.nwa`), these weak zero symbols allow
+//   linking WITHOUT `-d` (falling back to built-in GameData::kCategories),
+//   while still letting `nwlink -d <file.json>` override them with strong symbols.
+// - In external-required builds (`imposter-json.nwa`, `-DREQUIRE_EXTERNAL_DATA`),
+//   these weak symbols are omitted so my.numworks.com/apps detects
+//   `needsExternalData = true` and prompts the user to select a JSON file.
+#ifndef REQUIRE_EXTERNAL_DATA
 __asm__(
     ".weak _eadk_external_data_start\n"
     ".set _eadk_external_data_start, 0\n"
     ".weak _eadk_external_data_size\n"
     ".set _eadk_external_data_size, 0\n");
+#endif
 
 namespace WordBank {
 
