@@ -1,0 +1,7553 @@
+{
+  "language": "en",
+  "categories": {
+    "animals": {
+      "name": "Animals",
+      "count": 90,
+      "words": [
+        {
+          "word": "Cat",
+          "hint": "Companion"
+        },
+        {
+          "word": "Dog",
+          "hint": "Loyalty"
+        },
+        {
+          "word": "Elephant",
+          "hint": "Savanna"
+        },
+        {
+          "word": "Tiger",
+          "hint": "Jungle"
+        },
+        {
+          "word": "Penguin",
+          "hint": "Polar"
+        },
+        {
+          "word": "Horse",
+          "hint": "Stable"
+        },
+        {
+          "word": "Frog",
+          "hint": "Pond"
+        },
+        {
+          "word": "Kangaroo",
+          "hint": "Outback"
+        },
+        {
+          "word": "Giraffe",
+          "hint": "Browse"
+        },
+        {
+          "word": "Lion",
+          "hint": "Apex"
+        },
+        {
+          "word": "Snake",
+          "hint": "Slither"
+        },
+        {
+          "word": "Dolphin",
+          "hint": "Playful"
+        },
+        {
+          "word": "Zebra",
+          "hint": "Herd"
+        },
+        {
+          "word": "Monkey",
+          "hint": "Primate"
+        },
+        {
+          "word": "Bear",
+          "hint": "Hibernate"
+        },
+        {
+          "word": "Wolf",
+          "hint": "Pack"
+        },
+        {
+          "word": "Rabbit",
+          "hint": "Burrow"
+        },
+        {
+          "word": "Fox",
+          "hint": "Sly"
+        },
+        {
+          "word": "Crocodile",
+          "hint": "Riverbank"
+        },
+        {
+          "word": "Octopus",
+          "hint": "Clever"
+        },
+        {
+          "word": "Shark",
+          "hint": "Predator"
+        },
+        {
+          "word": "Whale",
+          "hint": "Migration"
+        },
+        {
+          "word": "Turtle",
+          "hint": "Shell"
+        },
+        {
+          "word": "Eagle",
+          "hint": "Majestic"
+        },
+        {
+          "word": "Owl",
+          "hint": "Nocturnal"
+        },
+        {
+          "word": "Parrot",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Chicken",
+          "hint": "Coop"
+        },
+        {
+          "word": "Duck",
+          "hint": "Wetland"
+        },
+        {
+          "word": "Cow",
+          "hint": "Pasture"
+        },
+        {
+          "word": "Pig",
+          "hint": "Mud"
+        },
+        {
+          "word": "Sheep",
+          "hint": "Flock"
+        },
+        {
+          "word": "Goat",
+          "hint": "Climb"
+        },
+        {
+          "word": "Deer",
+          "hint": "Antlers"
+        },
+        {
+          "word": "Moose",
+          "hint": "Bog"
+        },
+        {
+          "word": "Squirrel",
+          "hint": "Acorn"
+        },
+        {
+          "word": "Raccoon",
+          "hint": "Nocturnal"
+        },
+        {
+          "word": "Skunk",
+          "hint": "Warning"
+        },
+        {
+          "word": "Badger",
+          "hint": "Burrow"
+        },
+        {
+          "word": "Otter",
+          "hint": "Stream"
+        },
+        {
+          "word": "Seal",
+          "hint": "Coastline"
+        },
+        {
+          "word": "Walrus",
+          "hint": "Tusks"
+        },
+        {
+          "word": "Polar Bear",
+          "hint": "Ice"
+        },
+        {
+          "word": "Panda",
+          "hint": "Endangered"
+        },
+        {
+          "word": "Koala",
+          "hint": "Marsupial"
+        },
+        {
+          "word": "Sloth",
+          "hint": "Slow"
+        },
+        {
+          "word": "Armadillo",
+          "hint": "Armor"
+        },
+        {
+          "word": "Hedgehog",
+          "hint": "Spines"
+        },
+        {
+          "word": "Porcupine",
+          "hint": "Quills"
+        },
+        {
+          "word": "Beaver",
+          "hint": "Builder"
+        },
+        {
+          "word": "Chipmunk",
+          "hint": "Scurry"
+        },
+        {
+          "word": "Hamster",
+          "hint": "Wheel"
+        },
+        {
+          "word": "Guinea Pig",
+          "hint": "Gentle"
+        },
+        {
+          "word": "Ferret",
+          "hint": "Tunnel"
+        },
+        {
+          "word": "Rat",
+          "hint": "Urban"
+        },
+        {
+          "word": "Mouse",
+          "hint": "Squeak"
+        },
+        {
+          "word": "Bat",
+          "hint": "Cave"
+        },
+        {
+          "word": "Flamingo",
+          "hint": "Lagoon"
+        },
+        {
+          "word": "Swan",
+          "hint": "Lake"
+        },
+        {
+          "word": "Peacock",
+          "hint": "Display"
+        },
+        {
+          "word": "Ostrich",
+          "hint": "Running"
+        },
+        {
+          "word": "Pelican",
+          "hint": "Coast"
+        },
+        {
+          "word": "Hummingbird",
+          "hint": "Nectar"
+        },
+        {
+          "word": "Robin",
+          "hint": "Garden"
+        },
+        {
+          "word": "Cardinal",
+          "hint": "Backyard"
+        },
+        {
+          "word": "Blue Jay",
+          "hint": "Noisy"
+        },
+        {
+          "word": "Woodpecker",
+          "hint": "Drumming"
+        },
+        {
+          "word": "Crow",
+          "hint": "Clever"
+        },
+        {
+          "word": "Raven",
+          "hint": "Mystic"
+        },
+        {
+          "word": "Vulture",
+          "hint": "Scavenge"
+        },
+        {
+          "word": "Hawk",
+          "hint": "Soar"
+        },
+        {
+          "word": "Falcon",
+          "hint": "Swift"
+        },
+        {
+          "word": "Lizard",
+          "hint": "Basking"
+        },
+        {
+          "word": "Iguana",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Chameleon",
+          "hint": "Blend"
+        },
+        {
+          "word": "Gecko",
+          "hint": "Sticky"
+        },
+        {
+          "word": "Salamander",
+          "hint": "Damp"
+        },
+        {
+          "word": "Newt",
+          "hint": "Pond"
+        },
+        {
+          "word": "Toad",
+          "hint": "Garden"
+        },
+        {
+          "word": "Tadpole",
+          "hint": "Metamorphosis"
+        },
+        {
+          "word": "Fish",
+          "hint": "Aquatic"
+        },
+        {
+          "word": "Goldfish",
+          "hint": "Aquarium"
+        },
+        {
+          "word": "Salmon",
+          "hint": "River"
+        },
+        {
+          "word": "Tuna",
+          "hint": "Oceanic"
+        },
+        {
+          "word": "Clownfish",
+          "hint": "Reef"
+        },
+        {
+          "word": "Starfish",
+          "hint": "Shore"
+        },
+        {
+          "word": "Jellyfish",
+          "hint": "Drift"
+        },
+        {
+          "word": "Crab",
+          "hint": "Shoreline"
+        },
+        {
+          "word": "Lobster",
+          "hint": "Trap"
+        },
+        {
+          "word": "Shrimp",
+          "hint": "Seafood"
+        },
+        {
+          "word": "Seahorse",
+          "hint": "Delicate"
+        }
+      ]
+    },
+    "anime": {
+      "name": "Anime",
+      "count": 50,
+      "words": [
+        {
+          "word": "Naruto",
+          "hint": "Village"
+        },
+        {
+          "word": "Dragon Ball",
+          "hint": "Training"
+        },
+        {
+          "word": "One Piece",
+          "hint": "Voyage"
+        },
+        {
+          "word": "Attack on Titan",
+          "hint": "Siege"
+        },
+        {
+          "word": "Death Note",
+          "hint": "Judgment"
+        },
+        {
+          "word": "My Hero Academia",
+          "hint": "Aspiration"
+        },
+        {
+          "word": "Demon Slayer",
+          "hint": "Nightfall"
+        },
+        {
+          "word": "Spirited Away",
+          "hint": "Enchantment"
+        },
+        {
+          "word": "Princess Mononoke",
+          "hint": "Forests"
+        },
+        {
+          "word": "Totoro",
+          "hint": "Whimsy"
+        },
+        {
+          "word": "Howl's Moving Castle",
+          "hint": "Wandering"
+        },
+        {
+          "word": "Castle in the Sky",
+          "hint": "Aerial"
+        },
+        {
+          "word": "Kiki's Delivery Service",
+          "hint": "Apprentice"
+        },
+        {
+          "word": "The Wind Rises",
+          "hint": "Aviation"
+        },
+        {
+          "word": "Grave of the Fireflies",
+          "hint": "Aftermath"
+        },
+        {
+          "word": "Akira",
+          "hint": "Overload"
+        },
+        {
+          "word": "Ghost in the Shell",
+          "hint": "Identity"
+        },
+        {
+          "word": "Cowboy Bebop",
+          "hint": "Jazz"
+        },
+        {
+          "word": "Neon Genesis Evangelion",
+          "hint": "Existential"
+        },
+        {
+          "word": "Fullmetal Alchemist",
+          "hint": "Consequences"
+        },
+        {
+          "word": "Hunter x Hunter",
+          "hint": "Aptitude"
+        },
+        {
+          "word": "Bleach",
+          "hint": "Afterlife"
+        },
+        {
+          "word": "One Punch Man",
+          "hint": "Effortless"
+        },
+        {
+          "word": "Mob Psycho 100",
+          "hint": "Emotion"
+        },
+        {
+          "word": "Jujutsu Kaisen",
+          "hint": "Sigils"
+        },
+        {
+          "word": "Tokyo Ghoul",
+          "hint": "Hunger"
+        },
+        {
+          "word": "Parasyte",
+          "hint": "Host"
+        },
+        {
+          "word": "Steins;Gate",
+          "hint": "Timelines"
+        },
+        {
+          "word": "Code Geass",
+          "hint": "Command"
+        },
+        {
+          "word": "JoJo's Bizarre Adventure",
+          "hint": "Lineage"
+        },
+        {
+          "word": "Sailor Moon",
+          "hint": "Transformation"
+        },
+        {
+          "word": "Pokémon",
+          "hint": "Collecting"
+        },
+        {
+          "word": "Yu-Gi-Oh!",
+          "hint": "Decks"
+        },
+        {
+          "word": "Digimon",
+          "hint": "Partners"
+        },
+        {
+          "word": "Beyblade",
+          "hint": "Arena"
+        },
+        {
+          "word": "Doraemon",
+          "hint": "Helper"
+        },
+        {
+          "word": "One Piece Film Red",
+          "hint": "Anthem"
+        },
+        {
+          "word": "Weathering with You",
+          "hint": "Downpour"
+        },
+        {
+          "word": "Your Name",
+          "hint": "Threads"
+        },
+        {
+          "word": "A Silent Voice",
+          "hint": "Atonement"
+        },
+        {
+          "word": "Wolf Children",
+          "hint": "Upbringing"
+        },
+        {
+          "word": "Summer Wars",
+          "hint": "Networks"
+        },
+        {
+          "word": "The Girl Who Leapt Through Time",
+          "hint": "Redo"
+        },
+        {
+          "word": "Perfect Blue",
+          "hint": "Persona"
+        },
+        {
+          "word": "Paprika",
+          "hint": "Dreamscape"
+        },
+        {
+          "word": "Tokyo Godfathers",
+          "hint": "Found"
+        },
+        {
+          "word": "Millennium Actress",
+          "hint": "Retrospective"
+        },
+        {
+          "word": "Satoshi Kon",
+          "hint": "Surreal"
+        },
+        {
+          "word": "Hayao Miyazaki",
+          "hint": "Mastery"
+        },
+        {
+          "word": "Studio Ghibli",
+          "hint": "Handcrafted"
+        }
+      ]
+    },
+    "body": {
+      "name": "Body",
+      "count": 50,
+      "words": [
+        {
+          "word": "Head",
+          "hint": "Top"
+        },
+        {
+          "word": "Eyes",
+          "hint": "Glance"
+        },
+        {
+          "word": "Nose",
+          "hint": "Fragrance"
+        },
+        {
+          "word": "Mouth",
+          "hint": "Conversation"
+        },
+        {
+          "word": "Ears",
+          "hint": "Echo"
+        },
+        {
+          "word": "Neck",
+          "hint": "Collar"
+        },
+        {
+          "word": "Shoulders",
+          "hint": "Burden"
+        },
+        {
+          "word": "Arms",
+          "hint": "Reach"
+        },
+        {
+          "word": "Hands",
+          "hint": "Craft"
+        },
+        {
+          "word": "Fingers",
+          "hint": "Dexterity"
+        },
+        {
+          "word": "Chest",
+          "hint": "Shield"
+        },
+        {
+          "word": "Back",
+          "hint": "Support"
+        },
+        {
+          "word": "Stomach",
+          "hint": "Hunger"
+        },
+        {
+          "word": "Legs",
+          "hint": "Stride"
+        },
+        {
+          "word": "Knees",
+          "hint": "Hinge"
+        },
+        {
+          "word": "Feet",
+          "hint": "Ground"
+        },
+        {
+          "word": "Toes",
+          "hint": "Wiggle"
+        },
+        {
+          "word": "Hair",
+          "hint": "Style"
+        },
+        {
+          "word": "Skin",
+          "hint": "Barrier"
+        },
+        {
+          "word": "Teeth",
+          "hint": "Smile"
+        },
+        {
+          "word": "Heart",
+          "hint": "Rhythm"
+        },
+        {
+          "word": "Lungs",
+          "hint": "Capacity"
+        },
+        {
+          "word": "Brain",
+          "hint": "Command"
+        },
+        {
+          "word": "Liver",
+          "hint": "Metabolism"
+        },
+        {
+          "word": "Kidneys",
+          "hint": "Filter"
+        },
+        {
+          "word": "Stomach",
+          "hint": "Acid"
+        },
+        {
+          "word": "Bones",
+          "hint": "Framework"
+        },
+        {
+          "word": "Muscles",
+          "hint": "Tension"
+        },
+        {
+          "word": "Blood",
+          "hint": "Type"
+        },
+        {
+          "word": "Nerves",
+          "hint": "Tingle"
+        },
+        {
+          "word": "Doctor",
+          "hint": "Rounds"
+        },
+        {
+          "word": "Nurse",
+          "hint": "Scrubs"
+        },
+        {
+          "word": "Hospital",
+          "hint": "Ward"
+        },
+        {
+          "word": "Clinic",
+          "hint": "Checkup"
+        },
+        {
+          "word": "Pharmacy",
+          "hint": "Counter"
+        },
+        {
+          "word": "Medicine",
+          "hint": "Relief"
+        },
+        {
+          "word": "Pills",
+          "hint": "Bottle"
+        },
+        {
+          "word": "Injection",
+          "hint": "Vial"
+        },
+        {
+          "word": "Bandage",
+          "hint": "Adhesive"
+        },
+        {
+          "word": "Surgery",
+          "hint": "Theater"
+        },
+        {
+          "word": "Exercise",
+          "hint": "Routine"
+        },
+        {
+          "word": "Running",
+          "hint": "Track"
+        },
+        {
+          "word": "Walking",
+          "hint": "Sidewalk"
+        },
+        {
+          "word": "Swimming",
+          "hint": "Lanes"
+        },
+        {
+          "word": "Cycling",
+          "hint": "Chain"
+        },
+        {
+          "word": "Yoga",
+          "hint": "Mat"
+        },
+        {
+          "word": "Gym",
+          "hint": "Weights"
+        },
+        {
+          "word": "Fitness",
+          "hint": "Conditioning"
+        },
+        {
+          "word": "Diet",
+          "hint": "Plan"
+        },
+        {
+          "word": "Nutrition",
+          "hint": "Balance"
+        }
+      ]
+    },
+    "brands": {
+      "name": "Brands",
+      "count": 65,
+      "words": [
+        {
+          "word": "Apple",
+          "hint": "Minimal"
+        },
+        {
+          "word": "Nike",
+          "hint": "Athletics"
+        },
+        {
+          "word": "Samsung",
+          "hint": "Electronics"
+        },
+        {
+          "word": "Coca-Cola",
+          "hint": "Refreshment"
+        },
+        {
+          "word": "Google",
+          "hint": "Index"
+        },
+        {
+          "word": "Amazon",
+          "hint": "Marketplace"
+        },
+        {
+          "word": "Microsoft",
+          "hint": "Enterprise"
+        },
+        {
+          "word": "Adidas",
+          "hint": "Training"
+        },
+        {
+          "word": "Toyota",
+          "hint": "Reliability"
+        },
+        {
+          "word": "Pepsi",
+          "hint": "Rivalry"
+        },
+        {
+          "word": "McDonald's",
+          "hint": "Franchise"
+        },
+        {
+          "word": "Netflix",
+          "hint": "Streaming"
+        },
+        {
+          "word": "Sony",
+          "hint": "Entertainment"
+        },
+        {
+          "word": "Intel",
+          "hint": "Silicon"
+        },
+        {
+          "word": "Starbucks",
+          "hint": "Café"
+        },
+        {
+          "word": "IKEA",
+          "hint": "Assembly"
+        },
+        {
+          "word": "Honda",
+          "hint": "Engineering"
+        },
+        {
+          "word": "Lego",
+          "hint": "Modular"
+        },
+        {
+          "word": "BMW",
+          "hint": "Performance"
+        },
+        {
+          "word": "Zara",
+          "hint": "Trendy"
+        },
+        {
+          "word": "H&M",
+          "hint": "Basics"
+        },
+        {
+          "word": "Forever 21",
+          "hint": "Mall"
+        },
+        {
+          "word": "Gap",
+          "hint": "Casual"
+        },
+        {
+          "word": "Uniqlo",
+          "hint": "Essentials"
+        },
+        {
+          "word": "Target",
+          "hint": "Aisles"
+        },
+        {
+          "word": "Walmart",
+          "hint": "Superstore"
+        },
+        {
+          "word": "Costco",
+          "hint": "Wholesale"
+        },
+        {
+          "word": "Visa",
+          "hint": "Payment"
+        },
+        {
+          "word": "Mastercard",
+          "hint": "Network"
+        },
+        {
+          "word": "PayPal",
+          "hint": "Wallet"
+        },
+        {
+          "word": "Uber",
+          "hint": "Ridehailing"
+        },
+        {
+          "word": "Lyft",
+          "hint": "Rideshare"
+        },
+        {
+          "word": "Airbnb",
+          "hint": "Hosting"
+        },
+        {
+          "word": "Spotify",
+          "hint": "Playlist"
+        },
+        {
+          "word": "YouTube",
+          "hint": "Channel"
+        },
+        {
+          "word": "TikTok",
+          "hint": "Trends"
+        },
+        {
+          "word": "Instagram",
+          "hint": "Aesthetic"
+        },
+        {
+          "word": "Facebook",
+          "hint": "Social"
+        },
+        {
+          "word": "Twitter",
+          "hint": "Feed"
+        },
+        {
+          "word": "LinkedIn",
+          "hint": "Professional"
+        },
+        {
+          "word": "Snapchat",
+          "hint": "Ephemeral"
+        },
+        {
+          "word": "WhatsApp",
+          "hint": "Messaging"
+        },
+        {
+          "word": "Tesla",
+          "hint": "Electric"
+        },
+        {
+          "word": "Ford",
+          "hint": "Heritage"
+        },
+        {
+          "word": "Chevrolet",
+          "hint": "Classic"
+        },
+        {
+          "word": "Volkswagen",
+          "hint": "Commuter"
+        },
+        {
+          "word": "Mercedes-Benz",
+          "hint": "Luxury"
+        },
+        {
+          "word": "Audi",
+          "hint": "Refined"
+        },
+        {
+          "word": "Lexus",
+          "hint": "Quiet"
+        },
+        {
+          "word": "Ferrari",
+          "hint": "Exotic"
+        },
+        {
+          "word": "Lamborghini",
+          "hint": "Dramatic"
+        },
+        {
+          "word": "Porsche",
+          "hint": "Precision"
+        },
+        {
+          "word": "Rolex",
+          "hint": "Prestige"
+        },
+        {
+          "word": "Omega",
+          "hint": "Horology"
+        },
+        {
+          "word": "Seiko",
+          "hint": "Craft"
+        },
+        {
+          "word": "Cartier",
+          "hint": "Jewelry"
+        },
+        {
+          "word": "Tiffany & Co.",
+          "hint": "Heirloom"
+        },
+        {
+          "word": "Louis Vuitton",
+          "hint": "Heritage"
+        },
+        {
+          "word": "Gucci",
+          "hint": "Opulence"
+        },
+        {
+          "word": "Prada",
+          "hint": "Runway"
+        },
+        {
+          "word": "Chanel",
+          "hint": "Couture"
+        },
+        {
+          "word": "Hermès",
+          "hint": "Artisan"
+        },
+        {
+          "word": "Versace",
+          "hint": "Bold"
+        },
+        {
+          "word": "Armani",
+          "hint": "Tailoring"
+        },
+        {
+          "word": "Calvin Klein",
+          "hint": "Minimalism"
+        }
+      ]
+    },
+    "celebrities": {
+      "name": "Celebrities",
+      "count": 70,
+      "words": [
+        {
+          "word": "Elvis Presley",
+          "hint": "Retro"
+        },
+        {
+          "word": "Michael Jackson",
+          "hint": "Choreography"
+        },
+        {
+          "word": "Madonna",
+          "hint": "Reinvention"
+        },
+        {
+          "word": "Beyoncé",
+          "hint": "Headliner"
+        },
+        {
+          "word": "Taylor Swift",
+          "hint": "Narrative"
+        },
+        {
+          "word": "Lady Gaga",
+          "hint": "Persona"
+        },
+        {
+          "word": "Rihanna",
+          "hint": "Hooks"
+        },
+        {
+          "word": "Adele",
+          "hint": "Ballad"
+        },
+        {
+          "word": "Ed Sheeran",
+          "hint": "Acoustic"
+        },
+        {
+          "word": "Justin Bieber",
+          "hint": "Viral"
+        },
+        {
+          "word": "Ariana Grande",
+          "hint": "Range"
+        },
+        {
+          "word": "Drake",
+          "hint": "Crossover"
+        },
+        {
+          "word": "Kanye West",
+          "hint": "Producer"
+        },
+        {
+          "word": "Jay-Z",
+          "hint": "Mogul"
+        },
+        {
+          "word": "Eminem",
+          "hint": "Rapidfire"
+        },
+        {
+          "word": "Bruno Mars",
+          "hint": "Showtime"
+        },
+        {
+          "word": "The Beatles",
+          "hint": "Quartet"
+        },
+        {
+          "word": "Queen",
+          "hint": "Anthemic"
+        },
+        {
+          "word": "Led Zeppelin",
+          "hint": "Heavy"
+        },
+        {
+          "word": "Bob Dylan",
+          "hint": "Poetic"
+        },
+        {
+          "word": "Leonardo DiCaprio",
+          "hint": "Intensity"
+        },
+        {
+          "word": "Brad Pitt",
+          "hint": "Charisma"
+        },
+        {
+          "word": "Angelina Jolie",
+          "hint": "Humanitarian"
+        },
+        {
+          "word": "Tom Cruise",
+          "hint": "Stunts"
+        },
+        {
+          "word": "Will Smith",
+          "hint": "Blockbuster"
+        },
+        {
+          "word": "Johnny Depp",
+          "hint": "Eccentric"
+        },
+        {
+          "word": "Robert Downey Jr.",
+          "hint": "Comeback"
+        },
+        {
+          "word": "Scarlett Johansson",
+          "hint": "Versatile"
+        },
+        {
+          "word": "Jennifer Lawrence",
+          "hint": "Relatable"
+        },
+        {
+          "word": "Emma Stone",
+          "hint": "Witty"
+        },
+        {
+          "word": "Ryan Gosling",
+          "hint": "Cool"
+        },
+        {
+          "word": "Chris Hemsworth",
+          "hint": "Physique"
+        },
+        {
+          "word": "Chris Evans",
+          "hint": "Steadfast"
+        },
+        {
+          "word": "Chris Pratt",
+          "hint": "Quippy"
+        },
+        {
+          "word": "Dwayne Johnson",
+          "hint": "Action"
+        },
+        {
+          "word": "Vin Diesel",
+          "hint": "Gravel"
+        },
+        {
+          "word": "Jason Statham",
+          "hint": "Stoic"
+        },
+        {
+          "word": "Hugh Jackman",
+          "hint": "Broadway"
+        },
+        {
+          "word": "Ryan Reynolds",
+          "hint": "Deadpan"
+        },
+        {
+          "word": "Matthew McConaughey",
+          "hint": "Drawl"
+        },
+        {
+          "word": "Meryl Streep",
+          "hint": "Accolades"
+        },
+        {
+          "word": "Julia Roberts",
+          "hint": "Radiant"
+        },
+        {
+          "word": "Sandra Bullock",
+          "hint": "Chemistry"
+        },
+        {
+          "word": "Reese Witherspoon",
+          "hint": "Sunny"
+        },
+        {
+          "word": "Jennifer Aniston",
+          "hint": "Sitcom"
+        },
+        {
+          "word": "Charlize Theron",
+          "hint": "Transformations"
+        },
+        {
+          "word": "Nicole Kidman",
+          "hint": "Poise"
+        },
+        {
+          "word": "Natalie Portman",
+          "hint": "Artful"
+        },
+        {
+          "word": "Amy Adams",
+          "hint": "Nuanced"
+        },
+        {
+          "word": "Anne Hathaway",
+          "hint": "Polish"
+        },
+        {
+          "word": "Oprah Winfrey",
+          "hint": "Daytime"
+        },
+        {
+          "word": "Ellen DeGeneres",
+          "hint": "Witty"
+        },
+        {
+          "word": "Jimmy Fallon",
+          "hint": "Games"
+        },
+        {
+          "word": "Stephen Colbert",
+          "hint": "Satire"
+        },
+        {
+          "word": "Trevor Noah",
+          "hint": "Global"
+        },
+        {
+          "word": "John Oliver",
+          "hint": "Segments"
+        },
+        {
+          "word": "Conan O'Brien",
+          "hint": "Absurdist"
+        },
+        {
+          "word": "David Letterman",
+          "hint": "Pioneer"
+        },
+        {
+          "word": "Jay Leno",
+          "hint": "Monologue"
+        },
+        {
+          "word": "Jon Stewart",
+          "hint": "Political"
+        },
+        {
+          "word": "Steve Jobs",
+          "hint": "Keynote"
+        },
+        {
+          "word": "Bill Gates",
+          "hint": "Philanthropy"
+        },
+        {
+          "word": "Elon Musk",
+          "hint": "Venture"
+        },
+        {
+          "word": "Mark Zuckerberg",
+          "hint": "Platform"
+        },
+        {
+          "word": "Jeff Bezos",
+          "hint": "Logistics"
+        },
+        {
+          "word": "Warren Buffett",
+          "hint": "Value"
+        },
+        {
+          "word": "Richard Branson",
+          "hint": "Adventurer"
+        },
+        {
+          "word": "Tim Cook",
+          "hint": "Operations"
+        },
+        {
+          "word": "Sundar Pichai",
+          "hint": "Steward"
+        },
+        {
+          "word": "Satya Nadella",
+          "hint": "Cloud"
+        }
+      ]
+    },
+    "christmas": {
+      "name": "Christmas",
+      "count": 67,
+      "words": [
+        {
+          "word": "Christmas Tree",
+          "hint": "Green"
+        },
+        {
+          "word": "Ornament",
+          "hint": "Hanging"
+        },
+        {
+          "word": "Tinsel",
+          "hint": "Sparkle"
+        },
+        {
+          "word": "Wreath",
+          "hint": "Circular"
+        },
+        {
+          "word": "Star Topper",
+          "hint": "High"
+        },
+        {
+          "word": "Christmas Lights",
+          "hint": "Colorful"
+        },
+        {
+          "word": "Mistletoe",
+          "hint": "Kiss"
+        },
+        {
+          "word": "Ribbon",
+          "hint": "Tied"
+        },
+        {
+          "word": "Snowflake",
+          "hint": "Unique"
+        },
+        {
+          "word": "Icicle",
+          "hint": "Sharp"
+        },
+        {
+          "word": "Nativity Scene",
+          "hint": "Holy"
+        },
+        {
+          "word": "Nutcracker",
+          "hint": "Soldier"
+        },
+        {
+          "word": "Snow Globe",
+          "hint": "Shake"
+        },
+        {
+          "word": "Advent Calendar",
+          "hint": "Countdown"
+        },
+        {
+          "word": "Christmas Card",
+          "hint": "Sent"
+        },
+        {
+          "word": "Gingerbread House",
+          "hint": "Sweet"
+        },
+        {
+          "word": "Pine Cone",
+          "hint": "Forest"
+        },
+        {
+          "word": "Angel",
+          "hint": "Bright"
+        },
+        {
+          "word": "Roast Turkey",
+          "hint": "Feast"
+        },
+        {
+          "word": "Glazed Ham",
+          "hint": "Sliced"
+        },
+        {
+          "word": "Cranberry Sauce",
+          "hint": "Red"
+        },
+        {
+          "word": "Fruitcake",
+          "hint": "Heavy"
+        },
+        {
+          "word": "Hot Chocolate",
+          "hint": "Cozy"
+        },
+        {
+          "word": "Mulled Wine",
+          "hint": "Heated"
+        },
+        {
+          "word": "Christmas Cookies",
+          "hint": "Decorated"
+        },
+        {
+          "word": "Candy Cane",
+          "hint": "Hooked"
+        },
+        {
+          "word": "Gingerbread Man",
+          "hint": "Cheerful"
+        },
+        {
+          "word": "Roasted Chestnuts",
+          "hint": "Fire"
+        },
+        {
+          "word": "Santa Claus",
+          "hint": "Jolly"
+        },
+        {
+          "word": "Rudolph",
+          "hint": "Nose"
+        },
+        {
+          "word": "Elf",
+          "hint": "Small"
+        },
+        {
+          "word": "Snowman",
+          "hint": "Carrot"
+        },
+        {
+          "word": "Mrs. Claus",
+          "hint": "North Pole"
+        },
+        {
+          "word": "Reindeer",
+          "hint": "Flying"
+        },
+        {
+          "word": "Grinch",
+          "hint": "Green"
+        },
+        {
+          "word": "Scrooge",
+          "hint": "Miser"
+        },
+        {
+          "word": "Three Wise Men",
+          "hint": "Gifts"
+        },
+        {
+          "word": "Shepherd",
+          "hint": "Beard"
+        },
+        {
+          "word": "Home Alone",
+          "hint": "Traps"
+        },
+        {
+          "word": "Jingle Bells",
+          "hint": "Sleigh"
+        },
+        {
+          "word": "Silent Night",
+          "hint": "Peaceful"
+        },
+        {
+          "word": "Gift Wrapping",
+          "hint": "Paper"
+        },
+        {
+          "word": "Secret Santa",
+          "hint": "Exchange"
+        },
+        {
+          "word": "Sledding",
+          "hint": "Hill"
+        },
+        {
+          "word": "Ice Skating",
+          "hint": "Cold"
+        },
+        {
+          "word": "Tree Decorating",
+          "hint": "Together"
+        },
+        {
+          "word": "Midnight Mass",
+          "hint": "Church"
+        },
+        {
+          "word": "Family Dinner",
+          "hint": "Gathering"
+        },
+        {
+          "word": "Cookie Decorating",
+          "hint": "Icing"
+        },
+        {
+          "word": "Letter to Santa",
+          "hint": "Wish"
+        },
+        {
+          "word": "Christmas Shopping",
+          "hint": "Spend"
+        },
+        {
+          "word": "Unwrapping Presents",
+          "hint": "Morning"
+        },
+        {
+          "word": "Christmas Eve",
+          "hint": "Anticipation"
+        },
+        {
+          "word": "Ugly Sweater",
+          "hint": "Contest"
+        },
+        {
+          "word": "Building Snowman",
+          "hint": "Rolling"
+        },
+        {
+          "word": "Snowball Fight",
+          "hint": "Throw"
+        },
+        {
+          "word": "Blizzard",
+          "hint": "Storm"
+        },
+        {
+          "word": "Sleigh",
+          "hint": "Reindeer"
+        },
+        {
+          "word": "Mittens",
+          "hint": "Warm"
+        },
+        {
+          "word": "Winter Coat",
+          "hint": "Heavy"
+        },
+        {
+          "word": "North Pole",
+          "hint": "Arctic"
+        },
+        {
+          "word": "Fireplace",
+          "hint": "Crackling"
+        },
+        {
+          "word": "Chimney",
+          "hint": "Smoke"
+        },
+        {
+          "word": "Christmas Present",
+          "hint": "Surprise"
+        },
+        {
+          "word": "Toy Train",
+          "hint": "Track"
+        },
+        {
+          "word": "Teddy Bear",
+          "hint": "Cuddly"
+        },
+        {
+          "word": "Wishlist",
+          "hint": "Dreams"
+        }
+      ]
+    },
+    "cities": {
+      "name": "Cities",
+      "count": 80,
+      "words": [
+        {
+          "word": "New York",
+          "hint": "Skyline"
+        },
+        {
+          "word": "Los Angeles",
+          "hint": "Sprawl"
+        },
+        {
+          "word": "Chicago",
+          "hint": "Grid"
+        },
+        {
+          "word": "Houston",
+          "hint": "Subtropical"
+        },
+        {
+          "word": "Phoenix",
+          "hint": "Desert"
+        },
+        {
+          "word": "Philadelphia",
+          "hint": "Historic"
+        },
+        {
+          "word": "San Antonio",
+          "hint": "Sunbelt"
+        },
+        {
+          "word": "San Diego",
+          "hint": "Coastal"
+        },
+        {
+          "word": "Dallas",
+          "hint": "Corporate"
+        },
+        {
+          "word": "San Jose",
+          "hint": "Suburban"
+        },
+        {
+          "word": "Austin",
+          "hint": "Capitol"
+        },
+        {
+          "word": "Jacksonville",
+          "hint": "Beaches"
+        },
+        {
+          "word": "Fort Worth",
+          "hint": "Western"
+        },
+        {
+          "word": "Columbus",
+          "hint": "Midwest"
+        },
+        {
+          "word": "Charlotte",
+          "hint": "Uptown"
+        },
+        {
+          "word": "San Francisco",
+          "hint": "Hills"
+        },
+        {
+          "word": "Indianapolis",
+          "hint": "Crossroads"
+        },
+        {
+          "word": "Seattle",
+          "hint": "Harbor"
+        },
+        {
+          "word": "Denver",
+          "hint": "Foothills"
+        },
+        {
+          "word": "Washington",
+          "hint": "Civic"
+        },
+        {
+          "word": "Boston",
+          "hint": "Academic"
+        },
+        {
+          "word": "Las Vegas",
+          "hint": "Resort"
+        },
+        {
+          "word": "Miami",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Atlanta",
+          "hint": "Hub"
+        },
+        {
+          "word": "London",
+          "hint": "Metropolitan"
+        },
+        {
+          "word": "Paris",
+          "hint": "Boulevards"
+        },
+        {
+          "word": "Berlin",
+          "hint": "Creative"
+        },
+        {
+          "word": "Madrid",
+          "hint": "Plazas"
+        },
+        {
+          "word": "Rome",
+          "hint": "Antiquity"
+        },
+        {
+          "word": "Amsterdam",
+          "hint": "Canals"
+        },
+        {
+          "word": "Vienna",
+          "hint": "Classical"
+        },
+        {
+          "word": "Prague",
+          "hint": "Cobblestone"
+        },
+        {
+          "word": "Budapest",
+          "hint": "Bridges"
+        },
+        {
+          "word": "Warsaw",
+          "hint": "Resilient"
+        },
+        {
+          "word": "Stockholm",
+          "hint": "Nordic"
+        },
+        {
+          "word": "Oslo",
+          "hint": "Harbor"
+        },
+        {
+          "word": "Copenhagen",
+          "hint": "Bicycles"
+        },
+        {
+          "word": "Helsinki",
+          "hint": "Design"
+        },
+        {
+          "word": "Dublin",
+          "hint": "Literary"
+        },
+        {
+          "word": "Lisbon",
+          "hint": "Atlantic"
+        },
+        {
+          "word": "Barcelona",
+          "hint": "Mediterranean"
+        },
+        {
+          "word": "Milan",
+          "hint": "Fashion"
+        },
+        {
+          "word": "Venice",
+          "hint": "Islands"
+        },
+        {
+          "word": "Florence",
+          "hint": "Renaissance"
+        },
+        {
+          "word": "Naples",
+          "hint": "Bay"
+        },
+        {
+          "word": "Athens",
+          "hint": "Ancient"
+        },
+        {
+          "word": "Istanbul",
+          "hint": "Crossroads"
+        },
+        {
+          "word": "Moscow",
+          "hint": "Broad"
+        },
+        {
+          "word": "St. Petersburg",
+          "hint": "Imperial"
+        },
+        {
+          "word": "Kiev",
+          "hint": "Golden"
+        },
+        {
+          "word": "Tokyo",
+          "hint": "Megacity"
+        },
+        {
+          "word": "Osaka",
+          "hint": "Cuisine"
+        },
+        {
+          "word": "Kyoto",
+          "hint": "Temples"
+        },
+        {
+          "word": "Seoul",
+          "hint": "Dynamic"
+        },
+        {
+          "word": "Beijing",
+          "hint": "Courtyards"
+        },
+        {
+          "word": "Shanghai",
+          "hint": "Financial"
+        },
+        {
+          "word": "Hong Kong",
+          "hint": "Harbor"
+        },
+        {
+          "word": "Singapore",
+          "hint": "Orderly"
+        },
+        {
+          "word": "Bangkok",
+          "hint": "Vibrant"
+        },
+        {
+          "word": "Manila",
+          "hint": "Bay"
+        },
+        {
+          "word": "Jakarta",
+          "hint": "Traffic"
+        },
+        {
+          "word": "Kuala Lumpur",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Ho Chi Minh City",
+          "hint": "Scooters"
+        },
+        {
+          "word": "Hanoi",
+          "hint": "Lake"
+        },
+        {
+          "word": "Mumbai",
+          "hint": "Monsoon"
+        },
+        {
+          "word": "Delhi",
+          "hint": "Old"
+        },
+        {
+          "word": "Bangalore",
+          "hint": "Garden"
+        },
+        {
+          "word": "Kolkata",
+          "hint": "Cultural"
+        },
+        {
+          "word": "Chennai",
+          "hint": "Coastal"
+        },
+        {
+          "word": "Hyderabad",
+          "hint": "Heritage"
+        },
+        {
+          "word": "Sydney",
+          "hint": "Harbourside"
+        },
+        {
+          "word": "Melbourne",
+          "hint": "Sporting"
+        },
+        {
+          "word": "Brisbane",
+          "hint": "River"
+        },
+        {
+          "word": "Perth",
+          "hint": "Remote"
+        },
+        {
+          "word": "Adelaide",
+          "hint": "Festivals"
+        },
+        {
+          "word": "Auckland",
+          "hint": "Harbour"
+        },
+        {
+          "word": "Wellington",
+          "hint": "Breezy"
+        },
+        {
+          "word": "Cairo",
+          "hint": "Ancient"
+        },
+        {
+          "word": "Alexandria",
+          "hint": "Mediterranean"
+        },
+        {
+          "word": "Casablanca",
+          "hint": "Atlantic"
+        }
+      ]
+    },
+    "countries": {
+      "name": "Countries",
+      "count": 80,
+      "words": [
+        {
+          "word": "United States",
+          "hint": "Diverse"
+        },
+        {
+          "word": "Canada",
+          "hint": "Northern"
+        },
+        {
+          "word": "Mexico",
+          "hint": "Vibrant"
+        },
+        {
+          "word": "Brazil",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Argentina",
+          "hint": "Southern"
+        },
+        {
+          "word": "Chile",
+          "hint": "Long"
+        },
+        {
+          "word": "Colombia",
+          "hint": "Andean"
+        },
+        {
+          "word": "Peru",
+          "hint": "Highland"
+        },
+        {
+          "word": "Venezuela",
+          "hint": "Caribbean"
+        },
+        {
+          "word": "Ecuador",
+          "hint": "Volcanic"
+        },
+        {
+          "word": "United Kingdom",
+          "hint": "Monarchy"
+        },
+        {
+          "word": "France",
+          "hint": "Culinary"
+        },
+        {
+          "word": "Germany",
+          "hint": "Engineering"
+        },
+        {
+          "word": "Italy",
+          "hint": "Peninsula"
+        },
+        {
+          "word": "Spain",
+          "hint": "Iberian"
+        },
+        {
+          "word": "Portugal",
+          "hint": "Maritime"
+        },
+        {
+          "word": "Netherlands",
+          "hint": "Lowland"
+        },
+        {
+          "word": "Belgium",
+          "hint": "Trilingual"
+        },
+        {
+          "word": "Switzerland",
+          "hint": "Alpine"
+        },
+        {
+          "word": "Austria",
+          "hint": "Classical"
+        },
+        {
+          "word": "Sweden",
+          "hint": "Nordic"
+        },
+        {
+          "word": "Norway",
+          "hint": "Glacial"
+        },
+        {
+          "word": "Denmark",
+          "hint": "Coastal"
+        },
+        {
+          "word": "Finland",
+          "hint": "Lakes"
+        },
+        {
+          "word": "Iceland",
+          "hint": "Geothermal"
+        },
+        {
+          "word": "Ireland",
+          "hint": "Emerald"
+        },
+        {
+          "word": "Poland",
+          "hint": "Plains"
+        },
+        {
+          "word": "Czech Republic",
+          "hint": "Bohemian"
+        },
+        {
+          "word": "Hungary",
+          "hint": "Danube"
+        },
+        {
+          "word": "Romania",
+          "hint": "Carpathian"
+        },
+        {
+          "word": "Bulgaria",
+          "hint": "Balkan"
+        },
+        {
+          "word": "Greece",
+          "hint": "Mythic"
+        },
+        {
+          "word": "Turkey",
+          "hint": "Bridge"
+        },
+        {
+          "word": "Russia",
+          "hint": "Expansive"
+        },
+        {
+          "word": "Ukraine",
+          "hint": "Steppe"
+        },
+        {
+          "word": "Belarus",
+          "hint": "Forested"
+        },
+        {
+          "word": "Lithuania",
+          "hint": "Baltic"
+        },
+        {
+          "word": "Latvia",
+          "hint": "Harbors"
+        },
+        {
+          "word": "Estonia",
+          "hint": "Digital"
+        },
+        {
+          "word": "Serbia",
+          "hint": "Rivers"
+        },
+        {
+          "word": "Croatia",
+          "hint": "Adriatic"
+        },
+        {
+          "word": "Slovenia",
+          "hint": "Green"
+        },
+        {
+          "word": "Bosnia",
+          "hint": "Valleys"
+        },
+        {
+          "word": "Montenegro",
+          "hint": "Cliffs"
+        },
+        {
+          "word": "Albania",
+          "hint": "Rugged"
+        },
+        {
+          "word": "Macedonia",
+          "hint": "Inland"
+        },
+        {
+          "word": "China",
+          "hint": "Dynasty"
+        },
+        {
+          "word": "Japan",
+          "hint": "Archipelago"
+        },
+        {
+          "word": "South Korea",
+          "hint": "Peninsula"
+        },
+        {
+          "word": "North Korea",
+          "hint": "Isolated"
+        },
+        {
+          "word": "India",
+          "hint": "Subcontinent"
+        },
+        {
+          "word": "Pakistan",
+          "hint": "Peaks"
+        },
+        {
+          "word": "Bangladesh",
+          "hint": "Delta"
+        },
+        {
+          "word": "Sri Lanka",
+          "hint": "Island"
+        },
+        {
+          "word": "Nepal",
+          "hint": "Himalayan"
+        },
+        {
+          "word": "Bhutan",
+          "hint": "Monastic"
+        },
+        {
+          "word": "Myanmar",
+          "hint": "Riverine"
+        },
+        {
+          "word": "Thailand",
+          "hint": "Temples"
+        },
+        {
+          "word": "Vietnam",
+          "hint": "Heritage"
+        },
+        {
+          "word": "Cambodia",
+          "hint": "Ruins"
+        },
+        {
+          "word": "Laos",
+          "hint": "Landlocked"
+        },
+        {
+          "word": "Malaysia",
+          "hint": "Straits"
+        },
+        {
+          "word": "Singapore",
+          "hint": "Compact"
+        },
+        {
+          "word": "Indonesia",
+          "hint": "Isles"
+        },
+        {
+          "word": "Philippines",
+          "hint": "Islands"
+        },
+        {
+          "word": "Brunei",
+          "hint": "Sultanate"
+        },
+        {
+          "word": "Australia",
+          "hint": "Vast"
+        },
+        {
+          "word": "New Zealand",
+          "hint": "Scenic"
+        },
+        {
+          "word": "Papua New Guinea",
+          "hint": "Highlands"
+        },
+        {
+          "word": "Fiji",
+          "hint": "Lagoons"
+        },
+        {
+          "word": "Egypt",
+          "hint": "Ancient"
+        },
+        {
+          "word": "Libya",
+          "hint": "Sahara"
+        },
+        {
+          "word": "Tunisia",
+          "hint": "Mediterranean"
+        },
+        {
+          "word": "Algeria",
+          "hint": "Maghreb"
+        },
+        {
+          "word": "Morocco",
+          "hint": "Kingdom"
+        },
+        {
+          "word": "Sudan",
+          "hint": "Savanna"
+        },
+        {
+          "word": "Ethiopia",
+          "hint": "Plateau"
+        },
+        {
+          "word": "Kenya",
+          "hint": "Wildlife"
+        },
+        {
+          "word": "Tanzania",
+          "hint": "Coastline"
+        },
+        {
+          "word": "Uganda",
+          "hint": "Lakes"
+        }
+      ]
+    },
+    "fears": {
+      "name": "Fears",
+      "count": 90,
+      "words": [
+        {
+          "word": "Spiders",
+          "hint": "Crawl"
+        },
+        {
+          "word": "Heights",
+          "hint": "Edge"
+        },
+        {
+          "word": "Public Speaking",
+          "hint": "Spotlight"
+        },
+        {
+          "word": "Darkness",
+          "hint": "Obscurity"
+        },
+        {
+          "word": "Clowns",
+          "hint": "Painted"
+        },
+        {
+          "word": "Flying",
+          "hint": "Cabin"
+        },
+        {
+          "word": "Drowning",
+          "hint": "Deep"
+        },
+        {
+          "word": "Failure",
+          "hint": "Stakes"
+        },
+        {
+          "word": "Being Alone",
+          "hint": "Solitude"
+        },
+        {
+          "word": "Snakes",
+          "hint": "Coil"
+        },
+        {
+          "word": "Dentists",
+          "hint": "Chair"
+        },
+        {
+          "word": "Small Spaces",
+          "hint": "Confined"
+        },
+        {
+          "word": "Needles",
+          "hint": "Sharp"
+        },
+        {
+          "word": "Storms",
+          "hint": "Thunder"
+        },
+        {
+          "word": "Ghosts",
+          "hint": "Haunted"
+        },
+        {
+          "word": "Death",
+          "hint": "Finality"
+        },
+        {
+          "word": "Mirrors",
+          "hint": "Reflection"
+        },
+        {
+          "word": "Being Judged",
+          "hint": "Scrutiny"
+        },
+        {
+          "word": "Losing Phone",
+          "hint": "Disconnected"
+        },
+        {
+          "word": "Awkward Silence",
+          "hint": "Pause"
+        },
+        {
+          "word": "Rejection",
+          "hint": "Declined"
+        },
+        {
+          "word": "Commitment",
+          "hint": "Binding"
+        },
+        {
+          "word": "Change",
+          "hint": "Shift"
+        },
+        {
+          "word": "Unknown",
+          "hint": "Uncharted"
+        },
+        {
+          "word": "Future",
+          "hint": "Ahead"
+        },
+        {
+          "word": "Past",
+          "hint": "Behind"
+        },
+        {
+          "word": "Regret",
+          "hint": "Remorse"
+        },
+        {
+          "word": "Mistakes",
+          "hint": "Error"
+        },
+        {
+          "word": "Embarrassment",
+          "hint": "Blush"
+        },
+        {
+          "word": "Humiliation",
+          "hint": "Shame"
+        },
+        {
+          "word": "Abandonment",
+          "hint": "Left"
+        },
+        {
+          "word": "Betrayal",
+          "hint": "Broken"
+        },
+        {
+          "word": "Loneliness",
+          "hint": "Empty"
+        },
+        {
+          "word": "Isolation",
+          "hint": "Sealed"
+        },
+        {
+          "word": "Crowds",
+          "hint": "Packed"
+        },
+        {
+          "word": "Social Events",
+          "hint": "Mixers"
+        },
+        {
+          "word": "Parties",
+          "hint": "Gatherings"
+        },
+        {
+          "word": "Meeting People",
+          "hint": "Introductions"
+        },
+        {
+          "word": "Job Interviews",
+          "hint": "Panel"
+        },
+        {
+          "word": "Exams",
+          "hint": "Assessment"
+        },
+        {
+          "word": "Tests",
+          "hint": "Quiz"
+        },
+        {
+          "word": "Presentations",
+          "hint": "Pitch"
+        },
+        {
+          "word": "Performance",
+          "hint": "Outcome"
+        },
+        {
+          "word": "Stage Fright",
+          "hint": "Curtain"
+        },
+        {
+          "word": "Cameras",
+          "hint": "Lens"
+        },
+        {
+          "word": "Being Watched",
+          "hint": "Observed"
+        },
+        {
+          "word": "Surveillance",
+          "hint": "Monitors"
+        },
+        {
+          "word": "Privacy Loss",
+          "hint": "Exposed"
+        },
+        {
+          "word": "Technology",
+          "hint": "Glitch"
+        },
+        {
+          "word": "Robots",
+          "hint": "Mechanical"
+        },
+        {
+          "word": "AI",
+          "hint": "Opaque"
+        },
+        {
+          "word": "Automation",
+          "hint": "Autopilot"
+        },
+        {
+          "word": "Job Loss",
+          "hint": "Layoff"
+        },
+        {
+          "word": "Money",
+          "hint": "Bills"
+        },
+        {
+          "word": "Poverty",
+          "hint": "Scarcity"
+        },
+        {
+          "word": "Debt",
+          "hint": "Overdue"
+        },
+        {
+          "word": "Bankruptcy",
+          "hint": "Default"
+        },
+        {
+          "word": "Investment Loss",
+          "hint": "Downturn"
+        },
+        {
+          "word": "Retirement",
+          "hint": "Sunset"
+        },
+        {
+          "word": "Aging",
+          "hint": "Time"
+        },
+        {
+          "word": "Wrinkles",
+          "hint": "Creases"
+        },
+        {
+          "word": "Gray Hair",
+          "hint": "Silver"
+        },
+        {
+          "word": "Weight Gain",
+          "hint": "Scale"
+        },
+        {
+          "word": "Appearance",
+          "hint": "Image"
+        },
+        {
+          "word": "Ugliness",
+          "hint": "Plain"
+        },
+        {
+          "word": "Bad Hair Day",
+          "hint": "Frizz"
+        },
+        {
+          "word": "Acne",
+          "hint": "Breakout"
+        },
+        {
+          "word": "Body Odor",
+          "hint": "Stench"
+        },
+        {
+          "word": "Bad Breath",
+          "hint": "Whiff"
+        },
+        {
+          "word": "Germs",
+          "hint": "Contagion"
+        },
+        {
+          "word": "Bacteria",
+          "hint": "Microbe"
+        },
+        {
+          "word": "Viruses",
+          "hint": "Spread"
+        },
+        {
+          "word": "Infection",
+          "hint": "Fever"
+        },
+        {
+          "word": "Disease",
+          "hint": "Illness"
+        },
+        {
+          "word": "Cancer",
+          "hint": "Diagnosis"
+        },
+        {
+          "word": "Heart Attack",
+          "hint": "Emergency"
+        },
+        {
+          "word": "Stroke",
+          "hint": "Numb"
+        },
+        {
+          "word": "Surgery",
+          "hint": "Anesthesia"
+        },
+        {
+          "word": "Hospitals",
+          "hint": "Ward"
+        },
+        {
+          "word": "Blood",
+          "hint": "Crimson"
+        },
+        {
+          "word": "Injuries",
+          "hint": "Bruise"
+        },
+        {
+          "word": "Pain",
+          "hint": "Ache"
+        },
+        {
+          "word": "Suffering",
+          "hint": "Endure"
+        },
+        {
+          "word": "Torture",
+          "hint": "Torment"
+        },
+        {
+          "word": "Violence",
+          "hint": "Harm"
+        },
+        {
+          "word": "War",
+          "hint": "Conflict"
+        },
+        {
+          "word": "Terrorism",
+          "hint": "Threat"
+        },
+        {
+          "word": "Crime",
+          "hint": "Lawless"
+        },
+        {
+          "word": "Burglary",
+          "hint": "Intrusion"
+        },
+        {
+          "word": "Kidnapping",
+          "hint": "Abduction"
+        }
+      ]
+    },
+    "food": {
+      "name": "Food",
+      "count": 70,
+      "words": [
+        {
+          "word": "Pizza",
+          "hint": "Oven"
+        },
+        {
+          "word": "Sushi",
+          "hint": "Umami"
+        },
+        {
+          "word": "Burger",
+          "hint": "Stack"
+        },
+        {
+          "word": "Taco",
+          "hint": "Folded"
+        },
+        {
+          "word": "Pasta",
+          "hint": "Saucy"
+        },
+        {
+          "word": "Steak",
+          "hint": "Seared"
+        },
+        {
+          "word": "Salad",
+          "hint": "Crisp"
+        },
+        {
+          "word": "Soup",
+          "hint": "Broth"
+        },
+        {
+          "word": "Ice Cream",
+          "hint": "Frozen"
+        },
+        {
+          "word": "Sandwich",
+          "hint": "Layered"
+        },
+        {
+          "word": "Fries",
+          "hint": "Side"
+        },
+        {
+          "word": "Curry",
+          "hint": "Spiced"
+        },
+        {
+          "word": "Hot Dog",
+          "hint": "Cart"
+        },
+        {
+          "word": "Dumplings",
+          "hint": "Pockets"
+        },
+        {
+          "word": "Cheese",
+          "hint": "Aged"
+        },
+        {
+          "word": "Pancakes",
+          "hint": "Griddle"
+        },
+        {
+          "word": "Waffles",
+          "hint": "Grid"
+        },
+        {
+          "word": "Bread",
+          "hint": "Loaf"
+        },
+        {
+          "word": "Chocolate",
+          "hint": "Indulgent"
+        },
+        {
+          "word": "Eggs",
+          "hint": "Protein"
+        },
+        {
+          "word": "Bacon",
+          "hint": "Sizzle"
+        },
+        {
+          "word": "Sausage",
+          "hint": "Links"
+        },
+        {
+          "word": "Ham",
+          "hint": "Glazed"
+        },
+        {
+          "word": "Turkey",
+          "hint": "Roast"
+        },
+        {
+          "word": "Chicken",
+          "hint": "Versatile"
+        },
+        {
+          "word": "Beef",
+          "hint": "Hearty"
+        },
+        {
+          "word": "Pork",
+          "hint": "Savory"
+        },
+        {
+          "word": "Lamb",
+          "hint": "Tender"
+        },
+        {
+          "word": "Fish",
+          "hint": "Oceanic"
+        },
+        {
+          "word": "Shrimp",
+          "hint": "Shellfish"
+        },
+        {
+          "word": "Lobster",
+          "hint": "Luxurious"
+        },
+        {
+          "word": "Crab",
+          "hint": "Cracked"
+        },
+        {
+          "word": "Oysters",
+          "hint": "Briny"
+        },
+        {
+          "word": "Mussels",
+          "hint": "Steamed"
+        },
+        {
+          "word": "Scallops",
+          "hint": "Medallions"
+        },
+        {
+          "word": "Clams",
+          "hint": "Shell"
+        },
+        {
+          "word": "Squid",
+          "hint": "Fisheries"
+        },
+        {
+          "word": "Octopus",
+          "hint": "Mediterranean"
+        },
+        {
+          "word": "Rice",
+          "hint": "Staple"
+        },
+        {
+          "word": "Noodles",
+          "hint": "Tangle"
+        },
+        {
+          "word": "Ramen",
+          "hint": "Brothy"
+        },
+        {
+          "word": "Pho",
+          "hint": "Aromatic"
+        },
+        {
+          "word": "Risotto",
+          "hint": "Creamy"
+        },
+        {
+          "word": "Quinoa",
+          "hint": "Earthy"
+        },
+        {
+          "word": "Couscous",
+          "hint": "Fluffy"
+        },
+        {
+          "word": "Polenta",
+          "hint": "Porridge"
+        },
+        {
+          "word": "Gnocchi",
+          "hint": "Pillows"
+        },
+        {
+          "word": "Ravioli",
+          "hint": "Parcels"
+        },
+        {
+          "word": "Lasagna",
+          "hint": "Layers"
+        },
+        {
+          "word": "Macaroni",
+          "hint": "Comfort"
+        },
+        {
+          "word": "Spaghetti",
+          "hint": "Twirl"
+        },
+        {
+          "word": "Linguine",
+          "hint": "Strands"
+        },
+        {
+          "word": "Fettuccine",
+          "hint": "Ribbons"
+        },
+        {
+          "word": "Penne",
+          "hint": "Tubes"
+        },
+        {
+          "word": "Tortilla",
+          "hint": "Round"
+        },
+        {
+          "word": "Quesadilla",
+          "hint": "Melty"
+        },
+        {
+          "word": "Burrito",
+          "hint": "Wrapped"
+        },
+        {
+          "word": "Enchilada",
+          "hint": "Sauced"
+        },
+        {
+          "word": "Nachos",
+          "hint": "Shareable"
+        },
+        {
+          "word": "Guacamole",
+          "hint": "Mashed"
+        },
+        {
+          "word": "Salsa",
+          "hint": "Zesty"
+        },
+        {
+          "word": "Hummus",
+          "hint": "Spread"
+        },
+        {
+          "word": "Pita",
+          "hint": "Pocket"
+        },
+        {
+          "word": "Falafel",
+          "hint": "Herbed"
+        },
+        {
+          "word": "Kebab",
+          "hint": "Skewered"
+        },
+        {
+          "word": "Shawarma",
+          "hint": "Rotating"
+        },
+        {
+          "word": "Gyros",
+          "hint": "Carved"
+        },
+        {
+          "word": "Pad Thai",
+          "hint": "Street"
+        },
+        {
+          "word": "Fried Rice",
+          "hint": "Wok"
+        },
+        {
+          "word": "Chow Mein",
+          "hint": "Stirfry"
+        }
+      ]
+    },
+    "games": {
+      "name": "Games",
+      "count": 60,
+      "words": [
+        {
+          "word": "Chess",
+          "hint": "Strategy"
+        },
+        {
+          "word": "Checkers",
+          "hint": "Jump"
+        },
+        {
+          "word": "Monopoly",
+          "hint": "Economy"
+        },
+        {
+          "word": "Scrabble",
+          "hint": "Wordplay"
+        },
+        {
+          "word": "Risk",
+          "hint": "Conquest"
+        },
+        {
+          "word": "Clue",
+          "hint": "Deduction"
+        },
+        {
+          "word": "Battleship",
+          "hint": "Targeting"
+        },
+        {
+          "word": "Connect Four",
+          "hint": "Alignment"
+        },
+        {
+          "word": "Jenga",
+          "hint": "Balance"
+        },
+        {
+          "word": "Twister",
+          "hint": "Limbs"
+        },
+        {
+          "word": "Uno",
+          "hint": "Discard"
+        },
+        {
+          "word": "Poker",
+          "hint": "Bluffing"
+        },
+        {
+          "word": "Blackjack",
+          "hint": "Dealer"
+        },
+        {
+          "word": "Solitaire",
+          "hint": "Solo"
+        },
+        {
+          "word": "Bridge",
+          "hint": "Partnership"
+        },
+        {
+          "word": "Hearts",
+          "hint": "Penalty"
+        },
+        {
+          "word": "Spades",
+          "hint": "Bidding"
+        },
+        {
+          "word": "Go Fish",
+          "hint": "Pairs"
+        },
+        {
+          "word": "Old Maid",
+          "hint": "Avoidance"
+        },
+        {
+          "word": "Crazy Eights",
+          "hint": "Shedding"
+        },
+        {
+          "word": "Super Mario",
+          "hint": "Platformer"
+        },
+        {
+          "word": "The Legend of Zelda",
+          "hint": "Quest"
+        },
+        {
+          "word": "Pokémon",
+          "hint": "Capture"
+        },
+        {
+          "word": "Minecraft",
+          "hint": "Sandbox"
+        },
+        {
+          "word": "Fortnite",
+          "hint": "Royale"
+        },
+        {
+          "word": "Call of Duty",
+          "hint": "Military"
+        },
+        {
+          "word": "Grand Theft Auto",
+          "hint": "Heist"
+        },
+        {
+          "word": "World of Warcraft",
+          "hint": "Guilds"
+        },
+        {
+          "word": "League of Legends",
+          "hint": "Teamfight"
+        },
+        {
+          "word": "Dota 2",
+          "hint": "Draft"
+        },
+        {
+          "word": "Counter-Strike",
+          "hint": "Tactical"
+        },
+        {
+          "word": "Overwatch",
+          "hint": "Heroes"
+        },
+        {
+          "word": "Apex Legends",
+          "hint": "Squads"
+        },
+        {
+          "word": "Valorant",
+          "hint": "Abilities"
+        },
+        {
+          "word": "Fall Guys",
+          "hint": "Obstacles"
+        },
+        {
+          "word": "Among Us",
+          "hint": "Deception"
+        },
+        {
+          "word": "Rocket League",
+          "hint": "Boost"
+        },
+        {
+          "word": "FIFA",
+          "hint": "Pitch"
+        },
+        {
+          "word": "NBA 2K",
+          "hint": "Court"
+        },
+        {
+          "word": "Madden NFL",
+          "hint": "Playbook"
+        },
+        {
+          "word": "The Sims",
+          "hint": "Life"
+        },
+        {
+          "word": "Animal Crossing",
+          "hint": "Village"
+        },
+        {
+          "word": "Stardew Valley",
+          "hint": "Harvest"
+        },
+        {
+          "word": "Candy Crush",
+          "hint": "Match"
+        },
+        {
+          "word": "Angry Birds",
+          "hint": "Trajectory"
+        },
+        {
+          "word": "Tetris",
+          "hint": "Stacking"
+        },
+        {
+          "word": "Pac-Man",
+          "hint": "Maze"
+        },
+        {
+          "word": "Space Invaders",
+          "hint": "Waves"
+        },
+        {
+          "word": "Donkey Kong",
+          "hint": "Ladders"
+        },
+        {
+          "word": "Street Fighter",
+          "hint": "Combo"
+        },
+        {
+          "word": "Mortal Kombat",
+          "hint": "Arena"
+        },
+        {
+          "word": "Tekken",
+          "hint": "Tournament"
+        },
+        {
+          "word": "Super Smash Bros",
+          "hint": "Crossover"
+        },
+        {
+          "word": "Sonic the Hedgehog",
+          "hint": "Speed"
+        },
+        {
+          "word": "Crash Bandicoot",
+          "hint": "Crates"
+        },
+        {
+          "word": "Spyro",
+          "hint": "Glide"
+        },
+        {
+          "word": "Assassin's Creed",
+          "hint": "Parkour"
+        },
+        {
+          "word": "Red Dead Redemption",
+          "hint": "Western"
+        },
+        {
+          "word": "The Witcher",
+          "hint": "Contracts"
+        },
+        {
+          "word": "Skyrim",
+          "hint": "Nordic"
+        }
+      ]
+    },
+    "hobbies": {
+      "name": "Hobbies",
+      "count": 70,
+      "words": [
+        {
+          "word": "Reading",
+          "hint": "Chapters"
+        },
+        {
+          "word": "Writing",
+          "hint": "Draft"
+        },
+        {
+          "word": "Drawing",
+          "hint": "Sketch"
+        },
+        {
+          "word": "Painting",
+          "hint": "Canvas"
+        },
+        {
+          "word": "Photography",
+          "hint": "Framing"
+        },
+        {
+          "word": "Cooking",
+          "hint": "Savory"
+        },
+        {
+          "word": "Baking",
+          "hint": "Pastry"
+        },
+        {
+          "word": "Gardening",
+          "hint": "Seedlings"
+        },
+        {
+          "word": "Knitting",
+          "hint": "Loops"
+        },
+        {
+          "word": "Sewing",
+          "hint": "Hem"
+        },
+        {
+          "word": "Crafting",
+          "hint": "Handmade"
+        },
+        {
+          "word": "Woodworking",
+          "hint": "Workshop"
+        },
+        {
+          "word": "Pottery",
+          "hint": "Kiln"
+        },
+        {
+          "word": "Jewelry Making",
+          "hint": "Beads"
+        },
+        {
+          "word": "Origami",
+          "hint": "Folds"
+        },
+        {
+          "word": "Scrapbooking",
+          "hint": "Album"
+        },
+        {
+          "word": "Collecting",
+          "hint": "Curate"
+        },
+        {
+          "word": "Stamp Collecting",
+          "hint": "Postage"
+        },
+        {
+          "word": "Coin Collecting",
+          "hint": "Mint"
+        },
+        {
+          "word": "Card Collecting",
+          "hint": "Rarity"
+        },
+        {
+          "word": "Fishing",
+          "hint": "Tackle"
+        },
+        {
+          "word": "Hunting",
+          "hint": "Season"
+        },
+        {
+          "word": "Camping",
+          "hint": "Tent"
+        },
+        {
+          "word": "Hiking",
+          "hint": "Trail"
+        },
+        {
+          "word": "Rock Climbing",
+          "hint": "Crag"
+        },
+        {
+          "word": "Mountain Biking",
+          "hint": "Singletrack"
+        },
+        {
+          "word": "Kayaking",
+          "hint": "Current"
+        },
+        {
+          "word": "Surfing",
+          "hint": "Break"
+        },
+        {
+          "word": "Skiing",
+          "hint": "Slope"
+        },
+        {
+          "word": "Snowboarding",
+          "hint": "Powder"
+        },
+        {
+          "word": "Chess",
+          "hint": "Strategy"
+        },
+        {
+          "word": "Checkers",
+          "hint": "Jump"
+        },
+        {
+          "word": "Board Games",
+          "hint": "Tabletop"
+        },
+        {
+          "word": "Card Games",
+          "hint": "Hand"
+        },
+        {
+          "word": "Puzzle Solving",
+          "hint": "Logic"
+        },
+        {
+          "word": "Crossword",
+          "hint": "Clues"
+        },
+        {
+          "word": "Sudoku",
+          "hint": "Grid"
+        },
+        {
+          "word": "Video Games",
+          "hint": "Pixels"
+        },
+        {
+          "word": "Gaming",
+          "hint": "Session"
+        },
+        {
+          "word": "Streaming",
+          "hint": "Live"
+        },
+        {
+          "word": "Dancing",
+          "hint": "Rhythm"
+        },
+        {
+          "word": "Singing",
+          "hint": "Vocal"
+        },
+        {
+          "word": "Playing Guitar",
+          "hint": "Strings"
+        },
+        {
+          "word": "Playing Piano",
+          "hint": "Keys"
+        },
+        {
+          "word": "Learning Languages",
+          "hint": "Practice"
+        },
+        {
+          "word": "Traveling",
+          "hint": "Itinerary"
+        },
+        {
+          "word": "Blogging",
+          "hint": "Posts"
+        },
+        {
+          "word": "Vlogging",
+          "hint": "Editing"
+        },
+        {
+          "word": "Podcasting",
+          "hint": "Audio"
+        },
+        {
+          "word": "Social Media",
+          "hint": "Feed"
+        },
+        {
+          "word": "Yoga",
+          "hint": "Flow"
+        },
+        {
+          "word": "Meditation",
+          "hint": "Calm"
+        },
+        {
+          "word": "Running",
+          "hint": "Endurance"
+        },
+        {
+          "word": "Jogging",
+          "hint": "Pace"
+        },
+        {
+          "word": "Walking",
+          "hint": "Stroll"
+        },
+        {
+          "word": "Swimming",
+          "hint": "Laps"
+        },
+        {
+          "word": "Cycling",
+          "hint": "Cadence"
+        },
+        {
+          "word": "Working Out",
+          "hint": "Routine"
+        },
+        {
+          "word": "Weight Lifting",
+          "hint": "Reps"
+        },
+        {
+          "word": "Martial Arts",
+          "hint": "Discipline"
+        },
+        {
+          "word": "Boxing",
+          "hint": "Footwork"
+        },
+        {
+          "word": "Tennis",
+          "hint": "Rally"
+        },
+        {
+          "word": "Golf",
+          "hint": "Fairway"
+        },
+        {
+          "word": "Basketball",
+          "hint": "Court"
+        },
+        {
+          "word": "Soccer",
+          "hint": "Pitch"
+        },
+        {
+          "word": "Baseball",
+          "hint": "Diamond"
+        },
+        {
+          "word": "Volleyball",
+          "hint": "Set"
+        },
+        {
+          "word": "Badminton",
+          "hint": "Backyard"
+        },
+        {
+          "word": "Table Tennis",
+          "hint": "Spin"
+        },
+        {
+          "word": "Bowling",
+          "hint": "Pins"
+        }
+      ]
+    },
+    "inventions": {
+      "name": "Inventions",
+      "count": 85,
+      "words": [
+        {
+          "word": "Light Bulb",
+          "hint": "Brightness"
+        },
+        {
+          "word": "Telephone",
+          "hint": "Connection"
+        },
+        {
+          "word": "Computer",
+          "hint": "Digital"
+        },
+        {
+          "word": "Internet",
+          "hint": "Global"
+        },
+        {
+          "word": "Television",
+          "hint": "Broadcast"
+        },
+        {
+          "word": "Radio",
+          "hint": "Airwaves"
+        },
+        {
+          "word": "Airplane",
+          "hint": "Altitude"
+        },
+        {
+          "word": "Automobile",
+          "hint": "Highway"
+        },
+        {
+          "word": "Steam Engine",
+          "hint": "Locomotion"
+        },
+        {
+          "word": "Printing Press",
+          "hint": "Typography"
+        },
+        {
+          "word": "Wheel",
+          "hint": "Rotation"
+        },
+        {
+          "word": "Fire",
+          "hint": "Warmth"
+        },
+        {
+          "word": "Writing",
+          "hint": "Script"
+        },
+        {
+          "word": "Paper",
+          "hint": "Sheets"
+        },
+        {
+          "word": "Compass",
+          "hint": "Bearing"
+        },
+        {
+          "word": "Gunpowder",
+          "hint": "Propellant"
+        },
+        {
+          "word": "Clock",
+          "hint": "Timing"
+        },
+        {
+          "word": "Camera",
+          "hint": "Capture"
+        },
+        {
+          "word": "Microscope",
+          "hint": "Magnify"
+        },
+        {
+          "word": "Telescope",
+          "hint": "Distant"
+        },
+        {
+          "word": "Antibiotics",
+          "hint": "Treatment"
+        },
+        {
+          "word": "Vaccine",
+          "hint": "Immunity"
+        },
+        {
+          "word": "X-Ray",
+          "hint": "Imaging"
+        },
+        {
+          "word": "Laser",
+          "hint": "Beam"
+        },
+        {
+          "word": "Transistor",
+          "hint": "Switching"
+        },
+        {
+          "word": "Microchip",
+          "hint": "Circuitry"
+        },
+        {
+          "word": "Smartphone",
+          "hint": "Pocket"
+        },
+        {
+          "word": "GPS",
+          "hint": "Position"
+        },
+        {
+          "word": "WiFi",
+          "hint": "Wireless"
+        },
+        {
+          "word": "Bluetooth",
+          "hint": "Pairing"
+        },
+        {
+          "word": "Electric Motor",
+          "hint": "Torque"
+        },
+        {
+          "word": "Battery",
+          "hint": "Storage"
+        },
+        {
+          "word": "Solar Panel",
+          "hint": "Sunlight"
+        },
+        {
+          "word": "Wind Turbine",
+          "hint": "Breeze"
+        },
+        {
+          "word": "Refrigerator",
+          "hint": "Cold"
+        },
+        {
+          "word": "Air Conditioning",
+          "hint": "Cooling"
+        },
+        {
+          "word": "Microwave",
+          "hint": "Reheat"
+        },
+        {
+          "word": "Washing Machine",
+          "hint": "Cycle"
+        },
+        {
+          "word": "Vacuum Cleaner",
+          "hint": "Suction"
+        },
+        {
+          "word": "Zipper",
+          "hint": "Fastener"
+        },
+        {
+          "word": "Velcro",
+          "hint": "Attach"
+        },
+        {
+          "word": "Post-it Notes",
+          "hint": "Reminder"
+        },
+        {
+          "word": "Duct Tape",
+          "hint": "Repair"
+        },
+        {
+          "word": "Safety Pin",
+          "hint": "Secure"
+        },
+        {
+          "word": "Paper Clip",
+          "hint": "Hold"
+        },
+        {
+          "word": "Stapler",
+          "hint": "Bind"
+        },
+        {
+          "word": "Scissors",
+          "hint": "Shear"
+        },
+        {
+          "word": "Pencil",
+          "hint": "Erasable"
+        },
+        {
+          "word": "Ballpoint Pen",
+          "hint": "Ink"
+        },
+        {
+          "word": "Fountain Pen",
+          "hint": "Refill"
+        },
+        {
+          "word": "Calculator",
+          "hint": "Compute"
+        },
+        {
+          "word": "Typewriter",
+          "hint": "Keys"
+        },
+        {
+          "word": "Fax Machine",
+          "hint": "Transmit"
+        },
+        {
+          "word": "Photocopier",
+          "hint": "Duplicate"
+        },
+        {
+          "word": "Scanner",
+          "hint": "Digitize"
+        },
+        {
+          "word": "Printer",
+          "hint": "Output"
+        },
+        {
+          "word": "3D Printer",
+          "hint": "Layering"
+        },
+        {
+          "word": "Robot",
+          "hint": "Automation"
+        },
+        {
+          "word": "Artificial Intelligence",
+          "hint": "Learning"
+        },
+        {
+          "word": "Virtual Reality",
+          "hint": "Immersion"
+        },
+        {
+          "word": "Augmented Reality",
+          "hint": "Overlay"
+        },
+        {
+          "word": "Satellite",
+          "hint": "Orbit"
+        },
+        {
+          "word": "Rocket",
+          "hint": "Launch"
+        },
+        {
+          "word": "Space Shuttle",
+          "hint": "Reusable"
+        },
+        {
+          "word": "Submarine",
+          "hint": "Submerged"
+        },
+        {
+          "word": "Sonar",
+          "hint": "Echoes"
+        },
+        {
+          "word": "Radar",
+          "hint": "Detection"
+        },
+        {
+          "word": "MRI",
+          "hint": "Magnetism"
+        },
+        {
+          "word": "CT Scan",
+          "hint": "Slices"
+        },
+        {
+          "word": "Ultrasound",
+          "hint": "Echo"
+        },
+        {
+          "word": "Pacemaker",
+          "hint": "Rhythm"
+        },
+        {
+          "word": "Insulin",
+          "hint": "Glucose"
+        },
+        {
+          "word": "Anesthesia",
+          "hint": "Numbness"
+        },
+        {
+          "word": "Contact Lenses",
+          "hint": "Discreet"
+        },
+        {
+          "word": "Eyeglasses",
+          "hint": "Frames"
+        },
+        {
+          "word": "Hearing Aid",
+          "hint": "Amplify"
+        },
+        {
+          "word": "Wheelchair",
+          "hint": "Mobility"
+        },
+        {
+          "word": "Prosthetics",
+          "hint": "Adaptive"
+        },
+        {
+          "word": "Band-Aid",
+          "hint": "Patch"
+        },
+        {
+          "word": "Thermometer",
+          "hint": "Temperature"
+        },
+        {
+          "word": "Stethoscope",
+          "hint": "Checkup"
+        },
+        {
+          "word": "Defibrillator",
+          "hint": "Shock"
+        },
+        {
+          "word": "Birth Control Pill",
+          "hint": "Preventive"
+        },
+        {
+          "word": "IVF",
+          "hint": "Fertility"
+        },
+        {
+          "word": "DNA Testing",
+          "hint": "Genetics"
+        }
+      ]
+    },
+    "locations": {
+      "name": "Locations",
+      "count": 80,
+      "words": [
+        {
+          "word": "Airport",
+          "hint": "Departure"
+        },
+        {
+          "word": "Hospital",
+          "hint": "Ward"
+        },
+        {
+          "word": "School",
+          "hint": "Lessons"
+        },
+        {
+          "word": "Restaurant",
+          "hint": "Menu"
+        },
+        {
+          "word": "Beach",
+          "hint": "Shore"
+        },
+        {
+          "word": "Library",
+          "hint": "Stacks"
+        },
+        {
+          "word": "Bank",
+          "hint": "Funds"
+        },
+        {
+          "word": "Cinema",
+          "hint": "Screening"
+        },
+        {
+          "word": "Supermarket",
+          "hint": "Aisles"
+        },
+        {
+          "word": "Park",
+          "hint": "Green"
+        },
+        {
+          "word": "Office",
+          "hint": "Desk"
+        },
+        {
+          "word": "Garage",
+          "hint": "Bay"
+        },
+        {
+          "word": "Museum",
+          "hint": "Exhibit"
+        },
+        {
+          "word": "Train Station",
+          "hint": "Platform"
+        },
+        {
+          "word": "Factory",
+          "hint": "Assembly"
+        },
+        {
+          "word": "Zoo",
+          "hint": "Enclosures"
+        },
+        {
+          "word": "Bar",
+          "hint": "Night"
+        },
+        {
+          "word": "Mall",
+          "hint": "Retail"
+        },
+        {
+          "word": "Hotel",
+          "hint": "Lobby"
+        },
+        {
+          "word": "Stadium",
+          "hint": "Crowd"
+        },
+        {
+          "word": "Theater",
+          "hint": "Curtain"
+        },
+        {
+          "word": "Concert Hall",
+          "hint": "Acoustics"
+        },
+        {
+          "word": "Opera House",
+          "hint": "Orchestra"
+        },
+        {
+          "word": "Gym",
+          "hint": "Workout"
+        },
+        {
+          "word": "Spa",
+          "hint": "Steam"
+        },
+        {
+          "word": "Salon",
+          "hint": "Styling"
+        },
+        {
+          "word": "Pharmacy",
+          "hint": "Counter"
+        },
+        {
+          "word": "Post Office",
+          "hint": "Parcel"
+        },
+        {
+          "word": "Police Station",
+          "hint": "Reports"
+        },
+        {
+          "word": "Fire Station",
+          "hint": "Alarm"
+        },
+        {
+          "word": "Court House",
+          "hint": "Hearing"
+        },
+        {
+          "word": "City Hall",
+          "hint": "Civic"
+        },
+        {
+          "word": "Embassy",
+          "hint": "Diplomacy"
+        },
+        {
+          "word": "Cathedral",
+          "hint": "Sanctuary"
+        },
+        {
+          "word": "Church",
+          "hint": "Sermon"
+        },
+        {
+          "word": "Mosque",
+          "hint": "Prayer"
+        },
+        {
+          "word": "Temple",
+          "hint": "Ritual"
+        },
+        {
+          "word": "Synagogue",
+          "hint": "Congregation"
+        },
+        {
+          "word": "Cemetery",
+          "hint": "Headstones"
+        },
+        {
+          "word": "Lighthouse",
+          "hint": "Beacon"
+        },
+        {
+          "word": "Castle",
+          "hint": "Fortified"
+        },
+        {
+          "word": "Palace",
+          "hint": "State"
+        },
+        {
+          "word": "Monument",
+          "hint": "Commemoration"
+        },
+        {
+          "word": "Statue",
+          "hint": "Pedestal"
+        },
+        {
+          "word": "Bridge",
+          "hint": "Span"
+        },
+        {
+          "word": "Tunnel",
+          "hint": "Underpass"
+        },
+        {
+          "word": "Highway",
+          "hint": "Express"
+        },
+        {
+          "word": "Parking Lot",
+          "hint": "Spaces"
+        },
+        {
+          "word": "Gas Station",
+          "hint": "Pump"
+        },
+        {
+          "word": "Car Wash",
+          "hint": "Rinse"
+        },
+        {
+          "word": "Laundromat",
+          "hint": "Machines"
+        },
+        {
+          "word": "Bakery",
+          "hint": "Fresh"
+        },
+        {
+          "word": "Cafe",
+          "hint": "Casual"
+        },
+        {
+          "word": "Coffee Shop",
+          "hint": "Beans"
+        },
+        {
+          "word": "Fast Food",
+          "hint": "Counter"
+        },
+        {
+          "word": "Drive Thru",
+          "hint": "Window"
+        },
+        {
+          "word": "Food Court",
+          "hint": "Shared"
+        },
+        {
+          "word": "Market",
+          "hint": "Stalls"
+        },
+        {
+          "word": "Grocery Store",
+          "hint": "Cart"
+        },
+        {
+          "word": "Butcher Shop",
+          "hint": "Cuts"
+        },
+        {
+          "word": "Deli",
+          "hint": "Sliced"
+        },
+        {
+          "word": "Florist",
+          "hint": "Bouquet"
+        },
+        {
+          "word": "Hardware Store",
+          "hint": "Tools"
+        },
+        {
+          "word": "Electronics Store",
+          "hint": "Gadgets"
+        },
+        {
+          "word": "Bookstore",
+          "hint": "Shelves"
+        },
+        {
+          "word": "Toy Store",
+          "hint": "Playthings"
+        },
+        {
+          "word": "Pet Store",
+          "hint": "Leashes"
+        },
+        {
+          "word": "Jewelry Store",
+          "hint": "Sparkle"
+        },
+        {
+          "word": "Clothing Store",
+          "hint": "Fitting"
+        },
+        {
+          "word": "Shoe Store",
+          "hint": "Sizes"
+        },
+        {
+          "word": "Department Store",
+          "hint": "Levels"
+        },
+        {
+          "word": "Warehouse",
+          "hint": "Pallets"
+        },
+        {
+          "word": "Construction Site",
+          "hint": "Hardhat"
+        },
+        {
+          "word": "Farm",
+          "hint": "Fields"
+        },
+        {
+          "word": "Ranch",
+          "hint": "Corral"
+        },
+        {
+          "word": "Vineyard",
+          "hint": "Vines"
+        },
+        {
+          "word": "Orchard",
+          "hint": "Harvest"
+        },
+        {
+          "word": "Garden",
+          "hint": "Bloom"
+        },
+        {
+          "word": "Greenhouse",
+          "hint": "Glass"
+        },
+        {
+          "word": "Nursery",
+          "hint": "Saplings"
+        }
+      ]
+    },
+    "love": {
+      "name": "Love",
+      "count": 69,
+      "words": [
+        {
+          "word": "First Kiss",
+          "hint": "Milestone"
+        },
+        {
+          "word": "French Kiss",
+          "hint": "Bold"
+        },
+        {
+          "word": "Date Night",
+          "hint": "Plans"
+        },
+        {
+          "word": "Romance",
+          "hint": "Gesture"
+        },
+        {
+          "word": "Flirting",
+          "hint": "Signals"
+        },
+        {
+          "word": "Seduction",
+          "hint": "Allure"
+        },
+        {
+          "word": "Crush",
+          "hint": "Butterflies"
+        },
+        {
+          "word": "Relationship",
+          "hint": "Bond"
+        },
+        {
+          "word": "Love Letter",
+          "hint": "Handwritten"
+        },
+        {
+          "word": "Valentine's Day",
+          "hint": "Hearts"
+        },
+        {
+          "word": "Anniversary",
+          "hint": "Yearly"
+        },
+        {
+          "word": "Wedding",
+          "hint": "Vows"
+        },
+        {
+          "word": "Honeymoon",
+          "hint": "Getaway"
+        },
+        {
+          "word": "Proposal",
+          "hint": "Question"
+        },
+        {
+          "word": "Engagement",
+          "hint": "Promise"
+        },
+        {
+          "word": "Couple",
+          "hint": "Pair"
+        },
+        {
+          "word": "Partner",
+          "hint": "Equal"
+        },
+        {
+          "word": "Boyfriend",
+          "hint": "Companion"
+        },
+        {
+          "word": "Girlfriend",
+          "hint": "Sweetheart"
+        },
+        {
+          "word": "Husband",
+          "hint": "Household"
+        },
+        {
+          "word": "Wife",
+          "hint": "Union"
+        },
+        {
+          "word": "Marriage",
+          "hint": "Ceremony"
+        },
+        {
+          "word": "Dinner Date",
+          "hint": "Reservation"
+        },
+        {
+          "word": "Candlelight",
+          "hint": "Glow"
+        },
+        {
+          "word": "Rose Petals",
+          "hint": "Trail"
+        },
+        {
+          "word": "Chocolate",
+          "hint": "Decadent"
+        },
+        {
+          "word": "Wine",
+          "hint": "Vintage"
+        },
+        {
+          "word": "Champagne",
+          "hint": "Celebration"
+        },
+        {
+          "word": "Dancing",
+          "hint": "Rhythm"
+        },
+        {
+          "word": "Slow Dance",
+          "hint": "Sway"
+        },
+        {
+          "word": "Moonlight",
+          "hint": "Silver"
+        },
+        {
+          "word": "Sunset",
+          "hint": "Horizon"
+        },
+        {
+          "word": "Beach Walk",
+          "hint": "Shoreline"
+        },
+        {
+          "word": "Picnic",
+          "hint": "Basket"
+        },
+        {
+          "word": "Love Song",
+          "hint": "Ballad"
+        },
+        {
+          "word": "Poetry",
+          "hint": "Verse"
+        },
+        {
+          "word": "Compliment",
+          "hint": "Praise"
+        },
+        {
+          "word": "Sweet Talk",
+          "hint": "Charm"
+        },
+        {
+          "word": "Perfume",
+          "hint": "Aroma"
+        },
+        {
+          "word": "Cologne",
+          "hint": "Scent"
+        },
+        {
+          "word": "Fancy Dress",
+          "hint": "Elegant"
+        },
+        {
+          "word": "Lingerie",
+          "hint": "Silhouette"
+        },
+        {
+          "word": "Suit and Tie",
+          "hint": "Formal"
+        },
+        {
+          "word": "High Heels",
+          "hint": "Stride"
+        },
+        {
+          "word": "Lipstick",
+          "hint": "Shade"
+        },
+        {
+          "word": "Makeup",
+          "hint": "Palette"
+        },
+        {
+          "word": "Hair Style",
+          "hint": "Styling"
+        },
+        {
+          "word": "Fashion",
+          "hint": "Runway"
+        },
+        {
+          "word": "Attraction",
+          "hint": "Magnetism"
+        },
+        {
+          "word": "Chemistry",
+          "hint": "Affinity"
+        },
+        {
+          "word": "Spark",
+          "hint": "Ignite"
+        },
+        {
+          "word": "Connection",
+          "hint": "Bond"
+        },
+        {
+          "word": "Temptation",
+          "hint": "Pull"
+        },
+        {
+          "word": "Desire",
+          "hint": "Yearning"
+        },
+        {
+          "word": "Passion",
+          "hint": "Fervor"
+        },
+        {
+          "word": "Lust",
+          "hint": "Craving"
+        },
+        {
+          "word": "Intimacy",
+          "hint": "Closeness"
+        },
+        {
+          "word": "Sensual",
+          "hint": "Velvet"
+        },
+        {
+          "word": "Hot and Heavy",
+          "hint": "Heated"
+        },
+        {
+          "word": "Steam",
+          "hint": "Mist"
+        },
+        {
+          "word": "Fire",
+          "hint": "Embers"
+        },
+        {
+          "word": "Heat",
+          "hint": "Warmth"
+        },
+        {
+          "word": "Tension",
+          "hint": "Charge"
+        },
+        {
+          "word": "Jealousy",
+          "hint": "Envy"
+        },
+        {
+          "word": "Ex-Partner",
+          "hint": "Past"
+        },
+        {
+          "word": "Breakup",
+          "hint": "Split"
+        },
+        {
+          "word": "Divorce",
+          "hint": "Sever"
+        },
+        {
+          "word": "Affair",
+          "hint": "Discretion"
+        },
+        {
+          "word": "Secret Admirer",
+          "hint": "Anonymous"
+        }
+      ]
+    },
+    "movies": {
+      "name": "Movies",
+      "count": 50,
+      "words": [
+        {
+          "word": "Titanic",
+          "hint": "Voyage"
+        },
+        {
+          "word": "Inception",
+          "hint": "Layers"
+        },
+        {
+          "word": "Avatar",
+          "hint": "Frontier"
+        },
+        {
+          "word": "Star Wars",
+          "hint": "Rebellion"
+        },
+        {
+          "word": "The Matrix",
+          "hint": "Glitch"
+        },
+        {
+          "word": "The Godfather",
+          "hint": "Family"
+        },
+        {
+          "word": "Forrest Gump",
+          "hint": "Destiny"
+        },
+        {
+          "word": "Jurassic Park",
+          "hint": "Prehistoric"
+        },
+        {
+          "word": "The Lion King",
+          "hint": "Savanna"
+        },
+        {
+          "word": "The Avengers",
+          "hint": "Teamwork"
+        },
+        {
+          "word": "Frozen",
+          "hint": "Sisterhood"
+        },
+        {
+          "word": "Interstellar",
+          "hint": "Cosmic"
+        },
+        {
+          "word": "Toy Story",
+          "hint": "Playroom"
+        },
+        {
+          "word": "The Dark Knight",
+          "hint": "Vigilante"
+        },
+        {
+          "word": "Finding Nemo",
+          "hint": "Search"
+        },
+        {
+          "word": "Shrek",
+          "hint": "Fairytale"
+        },
+        {
+          "word": "Gladiator",
+          "hint": "Arena"
+        },
+        {
+          "word": "Harry Potter",
+          "hint": "Wizardry"
+        },
+        {
+          "word": "Up",
+          "hint": "Journey"
+        },
+        {
+          "word": "The Shawshank Redemption",
+          "hint": "Hope"
+        },
+        {
+          "word": "Pulp Fiction",
+          "hint": "Nonlinear"
+        },
+        {
+          "word": "The Lord of the Rings",
+          "hint": "Quest"
+        },
+        {
+          "word": "Fight Club",
+          "hint": "Underground"
+        },
+        {
+          "word": "Goodfellas",
+          "hint": "Crew"
+        },
+        {
+          "word": "The Matrix Reloaded",
+          "hint": "Sequel"
+        },
+        {
+          "word": "Casablanca",
+          "hint": "Port"
+        },
+        {
+          "word": "Citizen Kane",
+          "hint": "Power"
+        },
+        {
+          "word": "Gone with the Wind",
+          "hint": "Epic"
+        },
+        {
+          "word": "Lawrence of Arabia",
+          "hint": "Dunes"
+        },
+        {
+          "word": "The Wizard of Oz",
+          "hint": "Companions"
+        },
+        {
+          "word": "The Graduate",
+          "hint": "Affair"
+        },
+        {
+          "word": "On the Waterfront",
+          "hint": "Docks"
+        },
+        {
+          "word": "Schindler's List",
+          "hint": "Rescue"
+        },
+        {
+          "word": "Singin' in the Rain",
+          "hint": "Musical"
+        },
+        {
+          "word": "It's a Wonderful Life",
+          "hint": "Alternate"
+        },
+        {
+          "word": "Sunset Boulevard",
+          "hint": "Fade"
+        },
+        {
+          "word": "The Bridge on the River Kwai",
+          "hint": "Prisoners"
+        },
+        {
+          "word": "Some Like It Hot",
+          "hint": "Disguise"
+        },
+        {
+          "word": "All About Eve",
+          "hint": "Ambition"
+        },
+        {
+          "word": "The African Queen",
+          "hint": "Riverboat"
+        },
+        {
+          "word": "Psycho",
+          "hint": "Motel"
+        },
+        {
+          "word": "Chinatown",
+          "hint": "Conspiracy"
+        },
+        {
+          "word": "One Flew Over the Cuckoo's Nest",
+          "hint": "Ward"
+        },
+        {
+          "word": "The Grapes of Wrath",
+          "hint": "Migration"
+        },
+        {
+          "word": "2001: A Space Odyssey",
+          "hint": "Cosmos"
+        },
+        {
+          "word": "The Maltese Falcon",
+          "hint": "MacGuffin"
+        },
+        {
+          "word": "Raging Bull",
+          "hint": "Ring"
+        },
+        {
+          "word": "E.T. the Extra-Terrestrial",
+          "hint": "Visitor"
+        },
+        {
+          "word": "Dr. Strangelove",
+          "hint": "Satire"
+        },
+        {
+          "word": "Bonnie and Clyde",
+          "hint": "Getaway"
+        }
+      ]
+    },
+    "objects": {
+      "name": "Objects",
+      "count": 100,
+      "words": [
+        {
+          "word": "Chair",
+          "hint": "Seating"
+        },
+        {
+          "word": "Phone",
+          "hint": "Handheld"
+        },
+        {
+          "word": "Laptop",
+          "hint": "Portable"
+        },
+        {
+          "word": "Bottle",
+          "hint": "Container"
+        },
+        {
+          "word": "Spoon",
+          "hint": "Scoop"
+        },
+        {
+          "word": "Clock",
+          "hint": "Timing"
+        },
+        {
+          "word": "Mirror",
+          "hint": "Reflection"
+        },
+        {
+          "word": "Book",
+          "hint": "Pages"
+        },
+        {
+          "word": "Pencil",
+          "hint": "Sketch"
+        },
+        {
+          "word": "Table",
+          "hint": "Surface"
+        },
+        {
+          "word": "Candle",
+          "hint": "Glow"
+        },
+        {
+          "word": "Backpack",
+          "hint": "Straps"
+        },
+        {
+          "word": "Wallet",
+          "hint": "Fold"
+        },
+        {
+          "word": "Scissors",
+          "hint": "Shears"
+        },
+        {
+          "word": "Ruler",
+          "hint": "Measure"
+        },
+        {
+          "word": "Keyboard",
+          "hint": "Typing"
+        },
+        {
+          "word": "Brush",
+          "hint": "Bristles"
+        },
+        {
+          "word": "Toothbrush",
+          "hint": "Hygiene"
+        },
+        {
+          "word": "Lamp",
+          "hint": "Illumination"
+        },
+        {
+          "word": "TV",
+          "hint": "Screen"
+        },
+        {
+          "word": "Remote Control",
+          "hint": "Channel"
+        },
+        {
+          "word": "Pillow",
+          "hint": "Cushion"
+        },
+        {
+          "word": "Blanket",
+          "hint": "Cozy"
+        },
+        {
+          "word": "Cup",
+          "hint": "Sip"
+        },
+        {
+          "word": "Mug",
+          "hint": "Handle"
+        },
+        {
+          "word": "Plate",
+          "hint": "Dinnerware"
+        },
+        {
+          "word": "Bowl",
+          "hint": "Curved"
+        },
+        {
+          "word": "Fork",
+          "hint": "Utensil"
+        },
+        {
+          "word": "Knife",
+          "hint": "Edge"
+        },
+        {
+          "word": "Napkin",
+          "hint": "Wipe"
+        },
+        {
+          "word": "Towel",
+          "hint": "Absorbent"
+        },
+        {
+          "word": "Soap",
+          "hint": "Lather"
+        },
+        {
+          "word": "Shampoo",
+          "hint": "Cleanse"
+        },
+        {
+          "word": "Comb",
+          "hint": "Teeth"
+        },
+        {
+          "word": "Tissue",
+          "hint": "Disposable"
+        },
+        {
+          "word": "Sunglasses",
+          "hint": "Tinted"
+        },
+        {
+          "word": "Watch",
+          "hint": "Wrist"
+        },
+        {
+          "word": "Ring",
+          "hint": "Band"
+        },
+        {
+          "word": "Necklace",
+          "hint": "Pendant"
+        },
+        {
+          "word": "Earrings",
+          "hint": "Pierced"
+        },
+        {
+          "word": "Bracelet",
+          "hint": "Charm"
+        },
+        {
+          "word": "Hat",
+          "hint": "Brim"
+        },
+        {
+          "word": "Shoes",
+          "hint": "Laces"
+        },
+        {
+          "word": "Socks",
+          "hint": "Pairs"
+        },
+        {
+          "word": "Belt",
+          "hint": "Buckle"
+        },
+        {
+          "word": "Tie",
+          "hint": "Knot"
+        },
+        {
+          "word": "Scarf",
+          "hint": "Wrap"
+        },
+        {
+          "word": "Gloves",
+          "hint": "Fingers"
+        },
+        {
+          "word": "Umbrella",
+          "hint": "Canopy"
+        },
+        {
+          "word": "Bag",
+          "hint": "Carry"
+        },
+        {
+          "word": "Suitcase",
+          "hint": "Luggage"
+        },
+        {
+          "word": "Camera",
+          "hint": "Shutter"
+        },
+        {
+          "word": "Headphones",
+          "hint": "Audio"
+        },
+        {
+          "word": "Charger",
+          "hint": "Power"
+        },
+        {
+          "word": "Battery",
+          "hint": "Cells"
+        },
+        {
+          "word": "Flashlight",
+          "hint": "Beam"
+        },
+        {
+          "word": "Keys",
+          "hint": "Jingle"
+        },
+        {
+          "word": "Lock",
+          "hint": "Secure"
+        },
+        {
+          "word": "Door",
+          "hint": "Hinge"
+        },
+        {
+          "word": "Window",
+          "hint": "Pane"
+        },
+        {
+          "word": "Curtain",
+          "hint": "Drape"
+        },
+        {
+          "word": "Blinds",
+          "hint": "Slats"
+        },
+        {
+          "word": "Carpet",
+          "hint": "Pile"
+        },
+        {
+          "word": "Rug",
+          "hint": "Mat"
+        },
+        {
+          "word": "Vase",
+          "hint": "Blooms"
+        },
+        {
+          "word": "Picture Frame",
+          "hint": "Border"
+        },
+        {
+          "word": "Painting",
+          "hint": "Canvas"
+        },
+        {
+          "word": "Poster",
+          "hint": "Print"
+        },
+        {
+          "word": "Calendar",
+          "hint": "Dates"
+        },
+        {
+          "word": "Map",
+          "hint": "Routes"
+        },
+        {
+          "word": "Globe",
+          "hint": "Spherical"
+        },
+        {
+          "word": "Compass",
+          "hint": "Bearing"
+        },
+        {
+          "word": "Thermometer",
+          "hint": "Reading"
+        },
+        {
+          "word": "Scale",
+          "hint": "Weight"
+        },
+        {
+          "word": "Calculator",
+          "hint": "Arithmetic"
+        },
+        {
+          "word": "Stapler",
+          "hint": "Bind"
+        },
+        {
+          "word": "Paper Clip",
+          "hint": "Clamp"
+        },
+        {
+          "word": "Rubber Band",
+          "hint": "Elastic"
+        },
+        {
+          "word": "Tape",
+          "hint": "Adhesive"
+        },
+        {
+          "word": "Glue",
+          "hint": "Bond"
+        },
+        {
+          "word": "Marker",
+          "hint": "Ink"
+        },
+        {
+          "word": "Crayon",
+          "hint": "Wax"
+        },
+        {
+          "word": "Eraser",
+          "hint": "Undo"
+        },
+        {
+          "word": "Sharpener",
+          "hint": "Shavings"
+        },
+        {
+          "word": "Notebook",
+          "hint": "Spiral"
+        },
+        {
+          "word": "Folder",
+          "hint": "Tabs"
+        },
+        {
+          "word": "Envelope",
+          "hint": "Seal"
+        },
+        {
+          "word": "Stamp",
+          "hint": "Postage"
+        },
+        {
+          "word": "Postcard",
+          "hint": "Scenery"
+        },
+        {
+          "word": "Magazine",
+          "hint": "Glossy"
+        },
+        {
+          "word": "Newspaper",
+          "hint": "Headline"
+        },
+        {
+          "word": "Bookmark",
+          "hint": "Placeholder"
+        },
+        {
+          "word": "CD",
+          "hint": "Disc"
+        },
+        {
+          "word": "DVD",
+          "hint": "Playback"
+        },
+        {
+          "word": "USB Drive",
+          "hint": "Portable"
+        },
+        {
+          "word": "Mouse Pad",
+          "hint": "Glide"
+        },
+        {
+          "word": "Speaker",
+          "hint": "Volume"
+        },
+        {
+          "word": "Microphone",
+          "hint": "Input"
+        },
+        {
+          "word": "Router",
+          "hint": "Network"
+        },
+        {
+          "word": "Extension Cord",
+          "hint": "Reach"
+        }
+      ]
+    },
+    "professions": {
+      "name": "Professions",
+      "count": 80,
+      "words": [
+        {
+          "word": "Doctor",
+          "hint": "Rounds"
+        },
+        {
+          "word": "Teacher",
+          "hint": "Syllabus"
+        },
+        {
+          "word": "Chef",
+          "hint": "Kitchen"
+        },
+        {
+          "word": "Engineer",
+          "hint": "Systems"
+        },
+        {
+          "word": "Farmer",
+          "hint": "Harvest"
+        },
+        {
+          "word": "Firefighter",
+          "hint": "Rescue"
+        },
+        {
+          "word": "Pilot",
+          "hint": "Runway"
+        },
+        {
+          "word": "Lawyer",
+          "hint": "Counsel"
+        },
+        {
+          "word": "Artist",
+          "hint": "Studio"
+        },
+        {
+          "word": "Journalist",
+          "hint": "Byline"
+        },
+        {
+          "word": "Musician",
+          "hint": "Gig"
+        },
+        {
+          "word": "Plumber",
+          "hint": "Wrench"
+        },
+        {
+          "word": "Electrician",
+          "hint": "Wiring"
+        },
+        {
+          "word": "Mechanic",
+          "hint": "Garage"
+        },
+        {
+          "word": "Dentist",
+          "hint": "Smile"
+        },
+        {
+          "word": "Scientist",
+          "hint": "Hypothesis"
+        },
+        {
+          "word": "Waiter",
+          "hint": "Tray"
+        },
+        {
+          "word": "Architect",
+          "hint": "Blueprint"
+        },
+        {
+          "word": "Soldier",
+          "hint": "Service"
+        },
+        {
+          "word": "Actor",
+          "hint": "Role"
+        },
+        {
+          "word": "Singer",
+          "hint": "Vocal"
+        },
+        {
+          "word": "Dancer",
+          "hint": "Choreography"
+        },
+        {
+          "word": "Comedian",
+          "hint": "Set"
+        },
+        {
+          "word": "Director",
+          "hint": "Vision"
+        },
+        {
+          "word": "Producer",
+          "hint": "Logistics"
+        },
+        {
+          "word": "Photographer",
+          "hint": "Lens"
+        },
+        {
+          "word": "Graphic Designer",
+          "hint": "Layout"
+        },
+        {
+          "word": "Web Developer",
+          "hint": "Frontend"
+        },
+        {
+          "word": "Software Engineer",
+          "hint": "Refactor"
+        },
+        {
+          "word": "Data Scientist",
+          "hint": "Models"
+        },
+        {
+          "word": "Programmer",
+          "hint": "Loops"
+        },
+        {
+          "word": "IT Specialist",
+          "hint": "Support"
+        },
+        {
+          "word": "System Administrator",
+          "hint": "Uptime"
+        },
+        {
+          "word": "Network Engineer",
+          "hint": "Routing"
+        },
+        {
+          "word": "Database Administrator",
+          "hint": "Queries"
+        },
+        {
+          "word": "Cybersecurity Expert",
+          "hint": "Threats"
+        },
+        {
+          "word": "Accountant",
+          "hint": "Ledger"
+        },
+        {
+          "word": "Financial Advisor",
+          "hint": "Portfolio"
+        },
+        {
+          "word": "Investment Banker",
+          "hint": "Mergers"
+        },
+        {
+          "word": "Insurance Agent",
+          "hint": "Policies"
+        },
+        {
+          "word": "Real Estate Agent",
+          "hint": "Listings"
+        },
+        {
+          "word": "Sales Representative",
+          "hint": "Pipeline"
+        },
+        {
+          "word": "Marketing Manager",
+          "hint": "Campaigns"
+        },
+        {
+          "word": "Public Relations",
+          "hint": "Press"
+        },
+        {
+          "word": "Human Resources",
+          "hint": "Onboarding"
+        },
+        {
+          "word": "Project Manager",
+          "hint": "Roadmap"
+        },
+        {
+          "word": "Business Analyst",
+          "hint": "Requirements"
+        },
+        {
+          "word": "Consultant",
+          "hint": "Engagement"
+        },
+        {
+          "word": "Entrepreneur",
+          "hint": "Startup"
+        },
+        {
+          "word": "CEO",
+          "hint": "Strategy"
+        },
+        {
+          "word": "Manager",
+          "hint": "Reports"
+        },
+        {
+          "word": "Secretary",
+          "hint": "Calendar"
+        },
+        {
+          "word": "Receptionist",
+          "hint": "Desk"
+        },
+        {
+          "word": "Cashier",
+          "hint": "Register"
+        },
+        {
+          "word": "Retail Worker",
+          "hint": "Aisles"
+        },
+        {
+          "word": "Security Guard",
+          "hint": "Patrol"
+        },
+        {
+          "word": "Janitor",
+          "hint": "Custodial"
+        },
+        {
+          "word": "Housekeeper",
+          "hint": "Turnover"
+        },
+        {
+          "word": "Babysitter",
+          "hint": "Evening"
+        },
+        {
+          "word": "Nanny",
+          "hint": "Routine"
+        },
+        {
+          "word": "Nurse",
+          "hint": "Vitals"
+        },
+        {
+          "word": "Pharmacist",
+          "hint": "Dispense"
+        },
+        {
+          "word": "Physical Therapist",
+          "hint": "Rehab"
+        },
+        {
+          "word": "Psychologist",
+          "hint": "Sessions"
+        },
+        {
+          "word": "Psychiatrist",
+          "hint": "Medication"
+        },
+        {
+          "word": "Veterinarian",
+          "hint": "Petcare"
+        },
+        {
+          "word": "Paramedic",
+          "hint": "Ambulance"
+        },
+        {
+          "word": "Surgeon",
+          "hint": "Scalpel"
+        },
+        {
+          "word": "Radiologist",
+          "hint": "Imaging"
+        },
+        {
+          "word": "Optometrist",
+          "hint": "Refraction"
+        },
+        {
+          "word": "Chiropractor",
+          "hint": "Alignment"
+        },
+        {
+          "word": "Police Officer",
+          "hint": "Beat"
+        },
+        {
+          "word": "Detective",
+          "hint": "Casefile"
+        },
+        {
+          "word": "Judge",
+          "hint": "Bench"
+        },
+        {
+          "word": "Prosecutor",
+          "hint": "Charges"
+        },
+        {
+          "word": "Public Defender",
+          "hint": "Client"
+        },
+        {
+          "word": "Paralegal",
+          "hint": "Briefs"
+        },
+        {
+          "word": "Librarian",
+          "hint": "Catalog"
+        },
+        {
+          "word": "Professor",
+          "hint": "Tenure"
+        },
+        {
+          "word": "Principal",
+          "hint": "Discipline"
+        }
+      ]
+    },
+    "school": {
+      "name": "School",
+      "count": 70,
+      "words": [
+        {
+          "word": "Teacher",
+          "hint": "Guidance"
+        },
+        {
+          "word": "Student",
+          "hint": "Enrolled"
+        },
+        {
+          "word": "Classroom",
+          "hint": "Seating"
+        },
+        {
+          "word": "Blackboard",
+          "hint": "Dusty"
+        },
+        {
+          "word": "Whiteboard",
+          "hint": "Glossy"
+        },
+        {
+          "word": "Desk",
+          "hint": "Workspace"
+        },
+        {
+          "word": "Chair",
+          "hint": "Backrest"
+        },
+        {
+          "word": "Book",
+          "hint": "Volume"
+        },
+        {
+          "word": "Notebook",
+          "hint": "Spiral"
+        },
+        {
+          "word": "Pencil",
+          "hint": "Graphite"
+        },
+        {
+          "word": "Pen",
+          "hint": "Ink"
+        },
+        {
+          "word": "Eraser",
+          "hint": "Rubber"
+        },
+        {
+          "word": "Ruler",
+          "hint": "Straightedge"
+        },
+        {
+          "word": "Calculator",
+          "hint": "Buttons"
+        },
+        {
+          "word": "Computer",
+          "hint": "Processor"
+        },
+        {
+          "word": "Laptop",
+          "hint": "Hinged"
+        },
+        {
+          "word": "Tablet",
+          "hint": "Touch"
+        },
+        {
+          "word": "Backpack",
+          "hint": "Straps"
+        },
+        {
+          "word": "Lunch Box",
+          "hint": "Packed"
+        },
+        {
+          "word": "Locker",
+          "hint": "Combination"
+        },
+        {
+          "word": "Math",
+          "hint": "Numbers"
+        },
+        {
+          "word": "Science",
+          "hint": "Inquiry"
+        },
+        {
+          "word": "English",
+          "hint": "Grammar"
+        },
+        {
+          "word": "History",
+          "hint": "Timeline"
+        },
+        {
+          "word": "Geography",
+          "hint": "Atlas"
+        },
+        {
+          "word": "Art",
+          "hint": "Palette"
+        },
+        {
+          "word": "Music",
+          "hint": "Melody"
+        },
+        {
+          "word": "Physical Education",
+          "hint": "Activity"
+        },
+        {
+          "word": "Biology",
+          "hint": "Cells"
+        },
+        {
+          "word": "Chemistry",
+          "hint": "Reactions"
+        },
+        {
+          "word": "Physics",
+          "hint": "Forces"
+        },
+        {
+          "word": "Literature",
+          "hint": "Classics"
+        },
+        {
+          "word": "Foreign Language",
+          "hint": "Fluency"
+        },
+        {
+          "word": "Drama",
+          "hint": "Stage"
+        },
+        {
+          "word": "Psychology",
+          "hint": "Behavior"
+        },
+        {
+          "word": "Philosophy",
+          "hint": "Ideas"
+        },
+        {
+          "word": "Economics",
+          "hint": "Markets"
+        },
+        {
+          "word": "Business",
+          "hint": "Enterprise"
+        },
+        {
+          "word": "Computer Science",
+          "hint": "Algorithms"
+        },
+        {
+          "word": "Engineering",
+          "hint": "Design"
+        },
+        {
+          "word": "Homework",
+          "hint": "Practice"
+        },
+        {
+          "word": "Assignment",
+          "hint": "Submission"
+        },
+        {
+          "word": "Project",
+          "hint": "Milestone"
+        },
+        {
+          "word": "Test",
+          "hint": "Timed"
+        },
+        {
+          "word": "Exam",
+          "hint": "Proctored"
+        },
+        {
+          "word": "Quiz",
+          "hint": "Short"
+        },
+        {
+          "word": "Grade",
+          "hint": "Evaluation"
+        },
+        {
+          "word": "Report Card",
+          "hint": "Summary"
+        },
+        {
+          "word": "Diploma",
+          "hint": "Credential"
+        },
+        {
+          "word": "Certificate",
+          "hint": "Award"
+        },
+        {
+          "word": "Graduation",
+          "hint": "Capstone"
+        },
+        {
+          "word": "Semester",
+          "hint": "Term"
+        },
+        {
+          "word": "Quarter",
+          "hint": "Segment"
+        },
+        {
+          "word": "Year",
+          "hint": "Calendar"
+        },
+        {
+          "word": "Class",
+          "hint": "Group"
+        },
+        {
+          "word": "Course",
+          "hint": "Syllabus"
+        },
+        {
+          "word": "Subject",
+          "hint": "Topic"
+        },
+        {
+          "word": "Lesson",
+          "hint": "Module"
+        },
+        {
+          "word": "Lecture",
+          "hint": "Talk"
+        },
+        {
+          "word": "Study",
+          "hint": "Review"
+        },
+        {
+          "word": "Learning",
+          "hint": "Progress"
+        },
+        {
+          "word": "Reading",
+          "hint": "Comprehension"
+        },
+        {
+          "word": "Writing",
+          "hint": "Draft"
+        },
+        {
+          "word": "Research",
+          "hint": "Sources"
+        },
+        {
+          "word": "Library",
+          "hint": "Stacks"
+        },
+        {
+          "word": "Laboratory",
+          "hint": "Experiment"
+        },
+        {
+          "word": "Gymnasium",
+          "hint": "Court"
+        },
+        {
+          "word": "Cafeteria",
+          "hint": "Trays"
+        },
+        {
+          "word": "Principal",
+          "hint": "Head"
+        },
+        {
+          "word": "Vice Principal",
+          "hint": "Deputy"
+        }
+      ]
+    },
+    "sports": {
+      "name": "Sports",
+      "count": 60,
+      "words": [
+        {
+          "word": "Soccer",
+          "hint": "Pitch"
+        },
+        {
+          "word": "Basketball",
+          "hint": "Court"
+        },
+        {
+          "word": "Tennis",
+          "hint": "Rally"
+        },
+        {
+          "word": "Baseball",
+          "hint": "Innings"
+        },
+        {
+          "word": "Swimming",
+          "hint": "Lanes"
+        },
+        {
+          "word": "Cycling",
+          "hint": "Cadence"
+        },
+        {
+          "word": "Boxing",
+          "hint": "Ring"
+        },
+        {
+          "word": "Golf",
+          "hint": "Fairway"
+        },
+        {
+          "word": "Skiing",
+          "hint": "Slope"
+        },
+        {
+          "word": "Skateboarding",
+          "hint": "Deck"
+        },
+        {
+          "word": "Running",
+          "hint": "Stride"
+        },
+        {
+          "word": "Volleyball",
+          "hint": "Set"
+        },
+        {
+          "word": "Cricket",
+          "hint": "Boundary"
+        },
+        {
+          "word": "Rugby",
+          "hint": "Contact"
+        },
+        {
+          "word": "Surfing",
+          "hint": "Break"
+        },
+        {
+          "word": "Badminton",
+          "hint": "Net"
+        },
+        {
+          "word": "Karate",
+          "hint": "Discipline"
+        },
+        {
+          "word": "Ice Hockey",
+          "hint": "Rink"
+        },
+        {
+          "word": "Bowling",
+          "hint": "Pins"
+        },
+        {
+          "word": "Climbing",
+          "hint": "Ascent"
+        },
+        {
+          "word": "Rock Climbing",
+          "hint": "Crag"
+        },
+        {
+          "word": "Bouldering",
+          "hint": "Problems"
+        },
+        {
+          "word": "Mountaineering",
+          "hint": "Altitude"
+        },
+        {
+          "word": "Hiking",
+          "hint": "Trail"
+        },
+        {
+          "word": "Trekking",
+          "hint": "Expedition"
+        },
+        {
+          "word": "Trail Running",
+          "hint": "Singletrack"
+        },
+        {
+          "word": "Marathon",
+          "hint": "Endurance"
+        },
+        {
+          "word": "Sprint",
+          "hint": "Burst"
+        },
+        {
+          "word": "Hurdles",
+          "hint": "Barriers"
+        },
+        {
+          "word": "Long Jump",
+          "hint": "Leap"
+        },
+        {
+          "word": "High Jump",
+          "hint": "Arc"
+        },
+        {
+          "word": "Pole Vault",
+          "hint": "Launch"
+        },
+        {
+          "word": "Shot Put",
+          "hint": "Heave"
+        },
+        {
+          "word": "Discus",
+          "hint": "Spin"
+        },
+        {
+          "word": "Javelin",
+          "hint": "Flight"
+        },
+        {
+          "word": "Hammer Throw",
+          "hint": "Whirl"
+        },
+        {
+          "word": "Decathlon",
+          "hint": "Tenfold"
+        },
+        {
+          "word": "Heptathlon",
+          "hint": "Sevenfold"
+        },
+        {
+          "word": "Triathlon",
+          "hint": "Transition"
+        },
+        {
+          "word": "Ironman",
+          "hint": "Ultra"
+        },
+        {
+          "word": "Pentathlon",
+          "hint": "Multi"
+        },
+        {
+          "word": "Biathlon",
+          "hint": "Targets"
+        },
+        {
+          "word": "Cross Country",
+          "hint": "Terrain"
+        },
+        {
+          "word": "Track and Field",
+          "hint": "Athletics"
+        },
+        {
+          "word": "Gymnastics",
+          "hint": "Routine"
+        },
+        {
+          "word": "Rhythmic Gymnastics",
+          "hint": "Choreography"
+        },
+        {
+          "word": "Artistic Gymnastics",
+          "hint": "Apparatus"
+        },
+        {
+          "word": "Trampoline",
+          "hint": "Bounce"
+        },
+        {
+          "word": "Cheerleading",
+          "hint": "Stunts"
+        },
+        {
+          "word": "Dance",
+          "hint": "Movement"
+        },
+        {
+          "word": "Ballet",
+          "hint": "Barre"
+        },
+        {
+          "word": "Figure Skating",
+          "hint": "Edges"
+        },
+        {
+          "word": "Speed Skating",
+          "hint": "Oval"
+        },
+        {
+          "word": "Curling",
+          "hint": "Sweep"
+        },
+        {
+          "word": "Bobsled",
+          "hint": "Chute"
+        },
+        {
+          "word": "Luge",
+          "hint": "Sled"
+        },
+        {
+          "word": "Skeleton",
+          "hint": "Headfirst"
+        },
+        {
+          "word": "Snowboarding",
+          "hint": "Carve"
+        },
+        {
+          "word": "Freestyle Skiing",
+          "hint": "Tricks"
+        },
+        {
+          "word": "Alpine Skiing",
+          "hint": "Gates"
+        }
+      ]
+    },
+    "superpowers": {
+      "name": "Superpowers",
+      "count": 60,
+      "words": [
+        {
+          "word": "Invisibility",
+          "hint": "Hidden"
+        },
+        {
+          "word": "Flying",
+          "hint": "Aerial"
+        },
+        {
+          "word": "Time Travel",
+          "hint": "Paradox"
+        },
+        {
+          "word": "Teleportation",
+          "hint": "Blink"
+        },
+        {
+          "word": "Mind Reading",
+          "hint": "Insight"
+        },
+        {
+          "word": "Super Strength",
+          "hint": "Mighty"
+        },
+        {
+          "word": "X-Ray Vision",
+          "hint": "Through"
+        },
+        {
+          "word": "Shape-Shifting",
+          "hint": "Mimicry"
+        },
+        {
+          "word": "Telekinesis",
+          "hint": "Remote"
+        },
+        {
+          "word": "Super Speed",
+          "hint": "Blur"
+        },
+        {
+          "word": "Fire Control",
+          "hint": "Embers"
+        },
+        {
+          "word": "Ice Powers",
+          "hint": "Frost"
+        },
+        {
+          "word": "Healing",
+          "hint": "Mend"
+        },
+        {
+          "word": "Force Field",
+          "hint": "Barrier"
+        },
+        {
+          "word": "Animal Control",
+          "hint": "Taming"
+        },
+        {
+          "word": "Laser Eyes",
+          "hint": "Beams"
+        },
+        {
+          "word": "Water Bending",
+          "hint": "Tide"
+        },
+        {
+          "word": "Talking to Ghosts",
+          "hint": "Whispers"
+        },
+        {
+          "word": "Shrinking",
+          "hint": "Miniature"
+        },
+        {
+          "word": "Talking to Animals",
+          "hint": "Chatter"
+        },
+        {
+          "word": "Plant Control",
+          "hint": "Vines"
+        },
+        {
+          "word": "Earth Control",
+          "hint": "Stone"
+        },
+        {
+          "word": "Wind Control",
+          "hint": "Gust"
+        },
+        {
+          "word": "Lightning Control",
+          "hint": "Surge"
+        },
+        {
+          "word": "Metal Control",
+          "hint": "Alloy"
+        },
+        {
+          "word": "Gravity Control",
+          "hint": "Weightless"
+        },
+        {
+          "word": "Magnetism",
+          "hint": "Attraction"
+        },
+        {
+          "word": "Energy Manipulation",
+          "hint": "Flux"
+        },
+        {
+          "word": "Light Control",
+          "hint": "Radiance"
+        },
+        {
+          "word": "Shadow Control",
+          "hint": "Silhouette"
+        },
+        {
+          "word": "Darkness Control",
+          "hint": "Void"
+        },
+        {
+          "word": "Sound Control",
+          "hint": "Vibration"
+        },
+        {
+          "word": "Sonic Scream",
+          "hint": "Shriek"
+        },
+        {
+          "word": "Hypnosis",
+          "hint": "Spiral"
+        },
+        {
+          "word": "Mind Control",
+          "hint": "Override"
+        },
+        {
+          "word": "Memory Manipulation",
+          "hint": "Edit"
+        },
+        {
+          "word": "Emotion Control",
+          "hint": "Mood"
+        },
+        {
+          "word": "Dream Control",
+          "hint": "Lucid"
+        },
+        {
+          "word": "Psychic Powers",
+          "hint": "Aura"
+        },
+        {
+          "word": "Precognition",
+          "hint": "Omen"
+        },
+        {
+          "word": "Future Sight",
+          "hint": "Forecast"
+        },
+        {
+          "word": "Past Vision",
+          "hint": "Rewind"
+        },
+        {
+          "word": "Clairvoyance",
+          "hint": "Distant"
+        },
+        {
+          "word": "Astral Projection",
+          "hint": "Astral"
+        },
+        {
+          "word": "Spirit Communication",
+          "hint": "Seance"
+        },
+        {
+          "word": "Resurrection",
+          "hint": "Revival"
+        },
+        {
+          "word": "Immortality",
+          "hint": "Endless"
+        },
+        {
+          "word": "Invulnerability",
+          "hint": "Impervious"
+        },
+        {
+          "word": "Regeneration",
+          "hint": "Renewal"
+        },
+        {
+          "word": "Super Healing",
+          "hint": "Rapid"
+        },
+        {
+          "word": "Immunity",
+          "hint": "Resistant"
+        },
+        {
+          "word": "Disease Control",
+          "hint": "Containment"
+        },
+        {
+          "word": "Poison Control",
+          "hint": "Antidote"
+        },
+        {
+          "word": "Acid Generation",
+          "hint": "Corrosive"
+        },
+        {
+          "word": "Venom",
+          "hint": "Toxic"
+        },
+        {
+          "word": "Super Senses",
+          "hint": "Amplified"
+        },
+        {
+          "word": "Enhanced Hearing",
+          "hint": "Acute"
+        },
+        {
+          "word": "Enhanced Smell",
+          "hint": "Scent"
+        },
+        {
+          "word": "Enhanced Taste",
+          "hint": "Palate"
+        },
+        {
+          "word": "Enhanced Touch",
+          "hint": "Tactile"
+        }
+      ]
+    },
+    "tools": {
+      "name": "Tools",
+      "count": 60,
+      "words": [
+        {
+          "word": "Hammer",
+          "hint": "Impact"
+        },
+        {
+          "word": "Screwdriver",
+          "hint": "Fasteners"
+        },
+        {
+          "word": "Wrench",
+          "hint": "Torque"
+        },
+        {
+          "word": "Pliers",
+          "hint": "Pinch"
+        },
+        {
+          "word": "Saw",
+          "hint": "Cutting"
+        },
+        {
+          "word": "Drill",
+          "hint": "Bore"
+        },
+        {
+          "word": "Tape Measure",
+          "hint": "Length"
+        },
+        {
+          "word": "Level",
+          "hint": "Even"
+        },
+        {
+          "word": "Chisel",
+          "hint": "Carve"
+        },
+        {
+          "word": "Flashlight",
+          "hint": "Beam"
+        },
+        {
+          "word": "Ladder",
+          "hint": "Rungs"
+        },
+        {
+          "word": "Paintbrush",
+          "hint": "Strokes"
+        },
+        {
+          "word": "Shovel",
+          "hint": "Dig"
+        },
+        {
+          "word": "Rake",
+          "hint": "Tines"
+        },
+        {
+          "word": "Axe",
+          "hint": "Split"
+        },
+        {
+          "word": "Sander",
+          "hint": "Smooth"
+        },
+        {
+          "word": "Trowel",
+          "hint": "Spread"
+        },
+        {
+          "word": "Utility Knife",
+          "hint": "Retractable"
+        },
+        {
+          "word": "Clamp",
+          "hint": "Hold"
+        },
+        {
+          "word": "Wire Cutter",
+          "hint": "Snip"
+        },
+        {
+          "word": "Multitool",
+          "hint": "Compact"
+        },
+        {
+          "word": "Socket Wrench",
+          "hint": "Automotive"
+        },
+        {
+          "word": "Allen Wrench",
+          "hint": "Hex"
+        },
+        {
+          "word": "Torque Wrench",
+          "hint": "Calibrated"
+        },
+        {
+          "word": "Pipe Wrench",
+          "hint": "Plumbing"
+        },
+        {
+          "word": "Adjustable Wrench",
+          "hint": "Versatile"
+        },
+        {
+          "word": "Box Cutter",
+          "hint": "Cartons"
+        },
+        {
+          "word": "X-Acto Knife",
+          "hint": "Precision"
+        },
+        {
+          "word": "Machete",
+          "hint": "Clearing"
+        },
+        {
+          "word": "Hatchet",
+          "hint": "Kindling"
+        },
+        {
+          "word": "Sledgehammer",
+          "hint": "Demolition"
+        },
+        {
+          "word": "Mallet",
+          "hint": "Tap"
+        },
+        {
+          "word": "Ball Peen Hammer",
+          "hint": "Metalwork"
+        },
+        {
+          "word": "Claw Hammer",
+          "hint": "Pull"
+        },
+        {
+          "word": "File",
+          "hint": "Shape"
+        },
+        {
+          "word": "Rasp",
+          "hint": "Coarse"
+        },
+        {
+          "word": "Grinder",
+          "hint": "Sparks"
+        },
+        {
+          "word": "Router",
+          "hint": "Grooves"
+        },
+        {
+          "word": "Jigsaw",
+          "hint": "Curves"
+        },
+        {
+          "word": "Circular Saw",
+          "hint": "Panels"
+        },
+        {
+          "word": "Miter Saw",
+          "hint": "Angles"
+        },
+        {
+          "word": "Table Saw",
+          "hint": "Workshop"
+        },
+        {
+          "word": "Band Saw",
+          "hint": "Contour"
+        },
+        {
+          "word": "Chain Saw",
+          "hint": "Timber"
+        },
+        {
+          "word": "Hacksaw",
+          "hint": "Metal"
+        },
+        {
+          "word": "Reciprocating Saw",
+          "hint": "Stroke"
+        },
+        {
+          "word": "Handsaw",
+          "hint": "Manual"
+        },
+        {
+          "word": "Coping Saw",
+          "hint": "Intricate"
+        },
+        {
+          "word": "Plane",
+          "hint": "Flatten"
+        },
+        {
+          "word": "Spokeshave",
+          "hint": "Curvature"
+        },
+        {
+          "word": "Vise",
+          "hint": "Jaw"
+        },
+        {
+          "word": "Bench Vise",
+          "hint": "Workbench"
+        },
+        {
+          "word": "C-Clamp",
+          "hint": "Frame"
+        },
+        {
+          "word": "Bar Clamp",
+          "hint": "Panel"
+        },
+        {
+          "word": "Spring Clamp",
+          "hint": "Quick"
+        },
+        {
+          "word": "Pipe Clamp",
+          "hint": "Lengthy"
+        },
+        {
+          "word": "Cordless Drill",
+          "hint": "Battery"
+        },
+        {
+          "word": "Impact Driver",
+          "hint": "Bursts"
+        },
+        {
+          "word": "Drill Bit",
+          "hint": "Spiral"
+        },
+        {
+          "word": "Spade Bit",
+          "hint": "Flat"
+        }
+      ]
+    },
+    "vehicles": {
+      "name": "Vehicles",
+      "count": 50,
+      "words": [
+        {
+          "word": "Car",
+          "hint": "Commute"
+        },
+        {
+          "word": "Bike",
+          "hint": "Pedal"
+        },
+        {
+          "word": "Bus",
+          "hint": "Route"
+        },
+        {
+          "word": "Train",
+          "hint": "Rail"
+        },
+        {
+          "word": "Plane",
+          "hint": "Altitude"
+        },
+        {
+          "word": "Boat",
+          "hint": "Harbor"
+        },
+        {
+          "word": "Truck",
+          "hint": "Freight"
+        },
+        {
+          "word": "Scooter",
+          "hint": "Urban"
+        },
+        {
+          "word": "Tractor",
+          "hint": "Fields"
+        },
+        {
+          "word": "Helicopter",
+          "hint": "Hover"
+        },
+        {
+          "word": "Submarine",
+          "hint": "Submerged"
+        },
+        {
+          "word": "Ambulance",
+          "hint": "Emergency"
+        },
+        {
+          "word": "Taxi",
+          "hint": "Hail"
+        },
+        {
+          "word": "Limousine",
+          "hint": "Chauffeured"
+        },
+        {
+          "word": "Skateboard",
+          "hint": "Deck"
+        },
+        {
+          "word": "Motorcycle",
+          "hint": "Throttle"
+        },
+        {
+          "word": "Van",
+          "hint": "Cargo"
+        },
+        {
+          "word": "Jet",
+          "hint": "Runway"
+        },
+        {
+          "word": "Spaceship",
+          "hint": "Cosmos"
+        },
+        {
+          "word": "Yacht",
+          "hint": "Leisure"
+        },
+        {
+          "word": "Kayak",
+          "hint": "Paddle"
+        },
+        {
+          "word": "Canoe",
+          "hint": "Lake"
+        },
+        {
+          "word": "Sailboat",
+          "hint": "Wind"
+        },
+        {
+          "word": "Speedboat",
+          "hint": "Wake"
+        },
+        {
+          "word": "Cruise Ship",
+          "hint": "Voyage"
+        },
+        {
+          "word": "Ferry",
+          "hint": "Crossing"
+        },
+        {
+          "word": "Barge",
+          "hint": "Canal"
+        },
+        {
+          "word": "Tugboat",
+          "hint": "Tow"
+        },
+        {
+          "word": "Fishing Boat",
+          "hint": "Tackle"
+        },
+        {
+          "word": "Rowboat",
+          "hint": "Oars"
+        },
+        {
+          "word": "Pontoon",
+          "hint": "Floating"
+        },
+        {
+          "word": "Catamaran",
+          "hint": "Twin"
+        },
+        {
+          "word": "Hovercraft",
+          "hint": "Glide"
+        },
+        {
+          "word": "Jet Ski",
+          "hint": "Spray"
+        },
+        {
+          "word": "Surfboard",
+          "hint": "Break"
+        },
+        {
+          "word": "Paddleboard",
+          "hint": "Balance"
+        },
+        {
+          "word": "Raft",
+          "hint": "Current"
+        },
+        {
+          "word": "Inflatable Boat",
+          "hint": "Valve"
+        },
+        {
+          "word": "RV",
+          "hint": "Roadtrip"
+        },
+        {
+          "word": "Camper",
+          "hint": "Campground"
+        },
+        {
+          "word": "Trailer",
+          "hint": "Hitched"
+        },
+        {
+          "word": "Semi-Truck",
+          "hint": "Haul"
+        },
+        {
+          "word": "Pickup Truck",
+          "hint": "Bed"
+        },
+        {
+          "word": "Dump Truck",
+          "hint": "Gravel"
+        },
+        {
+          "word": "Fire Truck",
+          "hint": "Responder"
+        },
+        {
+          "word": "Garbage Truck",
+          "hint": "Collection"
+        },
+        {
+          "word": "Tow Truck",
+          "hint": "Winch"
+        },
+        {
+          "word": "Food Truck",
+          "hint": "Street"
+        },
+        {
+          "word": "Ice Cream Truck",
+          "hint": "Jingle"
+        },
+        {
+          "word": "Mail Truck",
+          "hint": "Postal"
+        }
+      ]
+    }
+  },
+  "family_categories": {
+    "family_animals": {
+      "name": "Family: Animals",
+      "count": 57,
+      "words": [
+        {
+          "word": "Bear",
+          "hint": "Forest"
+        },
+        {
+          "word": "Butterfly",
+          "hint": "Pretty"
+        },
+        {
+          "word": "Camel",
+          "hint": "Sand"
+        },
+        {
+          "word": "Cat",
+          "hint": "Tail"
+        },
+        {
+          "word": "Chicken",
+          "hint": "Farm"
+        },
+        {
+          "word": "Cow",
+          "hint": "Farm"
+        },
+        {
+          "word": "Crab",
+          "hint": "Red"
+        },
+        {
+          "word": "Crocodile",
+          "hint": "Danger"
+        },
+        {
+          "word": "Deer",
+          "hint": "Shy"
+        },
+        {
+          "word": "Dog",
+          "hint": "Paws"
+        },
+        {
+          "word": "Dolphin",
+          "hint": "Friendly"
+        },
+        {
+          "word": "Donkey",
+          "hint": "Strong"
+        },
+        {
+          "word": "Duck",
+          "hint": "Bread"
+        },
+        {
+          "word": "Eagle",
+          "hint": "Mountain"
+        },
+        {
+          "word": "Elephant",
+          "hint": "Ears"
+        },
+        {
+          "word": "Fish",
+          "hint": "Ocean"
+        },
+        {
+          "word": "Flamingo",
+          "hint": "Pink"
+        },
+        {
+          "word": "Fox",
+          "hint": "Wild"
+        },
+        {
+          "word": "Frog",
+          "hint": "Jump"
+        },
+        {
+          "word": "Giraffe",
+          "hint": "Tall"
+        },
+        {
+          "word": "Goat",
+          "hint": "Mountain"
+        },
+        {
+          "word": "Goose",
+          "hint": "Waddle"
+        },
+        {
+          "word": "Gorilla",
+          "hint": "Strong"
+        },
+        {
+          "word": "Hamster",
+          "hint": "Pet"
+        },
+        {
+          "word": "Hedgehog",
+          "hint": "Cute"
+        },
+        {
+          "word": "Hippo",
+          "hint": "Large"
+        },
+        {
+          "word": "Honeybee",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Horse",
+          "hint": "Fast"
+        },
+        {
+          "word": "Kangaroo",
+          "hint": "Baby"
+        },
+        {
+          "word": "Koala",
+          "hint": "Cute"
+        },
+        {
+          "word": "Lion",
+          "hint": "Wild"
+        },
+        {
+          "word": "Llama",
+          "hint": "Farm"
+        },
+        {
+          "word": "Monkey",
+          "hint": "Tree"
+        },
+        {
+          "word": "Mouse",
+          "hint": "Tiny"
+        },
+        {
+          "word": "Octopus",
+          "hint": "Ocean"
+        },
+        {
+          "word": "Otter",
+          "hint": "Swim"
+        },
+        {
+          "word": "Owl",
+          "hint": "Night"
+        },
+        {
+          "word": "Panda",
+          "hint": "Eat"
+        },
+        {
+          "word": "Parrot",
+          "hint": "Colorful"
+        },
+        {
+          "word": "Peacock",
+          "hint": "Colorful"
+        },
+        {
+          "word": "Penguin",
+          "hint": "Ice"
+        },
+        {
+          "word": "Pig",
+          "hint": "Mud"
+        },
+        {
+          "word": "Polar Bear",
+          "hint": "Cold"
+        },
+        {
+          "word": "Rabbit",
+          "hint": "Soft"
+        },
+        {
+          "word": "Rooster",
+          "hint": "Loud"
+        },
+        {
+          "word": "Seal",
+          "hint": "Ocean"
+        },
+        {
+          "word": "Shark",
+          "hint": "Scary"
+        },
+        {
+          "word": "Sloth",
+          "hint": "Tree"
+        },
+        {
+          "word": "Snail",
+          "hint": "Slow"
+        },
+        {
+          "word": "Swan",
+          "hint": "White"
+        },
+        {
+          "word": "T-Rex",
+          "hint": "Big"
+        },
+        {
+          "word": "Tiger",
+          "hint": "Claws"
+        },
+        {
+          "word": "Turkey",
+          "hint": "Dinner"
+        },
+        {
+          "word": "Turtle",
+          "hint": "Old"
+        },
+        {
+          "word": "Whale",
+          "hint": "Big"
+        },
+        {
+          "word": "Wolf",
+          "hint": "Night"
+        },
+        {
+          "word": "Zebra",
+          "hint": "Black white"
+        }
+      ]
+    },
+    "family_food": {
+      "name": "Family: Food",
+      "count": 53,
+      "words": [
+        {
+          "word": "Avocado",
+          "hint": "Green"
+        },
+        {
+          "word": "Bacon",
+          "hint": "Crispy"
+        },
+        {
+          "word": "Banana",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Juice Box",
+          "hint": "Straw"
+        },
+        {
+          "word": "Blueberries",
+          "hint": "Healthy"
+        },
+        {
+          "word": "Bread",
+          "hint": "Butter"
+        },
+        {
+          "word": "Broccoli",
+          "hint": "Healthy"
+        },
+        {
+          "word": "Candy",
+          "hint": "Halloween"
+        },
+        {
+          "word": "Carrot",
+          "hint": "Long"
+        },
+        {
+          "word": "Cheese",
+          "hint": "Pizza"
+        },
+        {
+          "word": "Cherries",
+          "hint": "Pair"
+        },
+        {
+          "word": "Chocolate",
+          "hint": "Milk"
+        },
+        {
+          "word": "Coconut",
+          "hint": "Milk"
+        },
+        {
+          "word": "Cookie",
+          "hint": "Milk"
+        },
+        {
+          "word": "Croissant",
+          "hint": "Butter"
+        },
+        {
+          "word": "Cucumber",
+          "hint": "Green"
+        },
+        {
+          "word": "Cupcake",
+          "hint": "Party"
+        },
+        {
+          "word": "Doughnut",
+          "hint": "Round"
+        },
+        {
+          "word": "Corn",
+          "hint": "Summer"
+        },
+        {
+          "word": "Egg",
+          "hint": "Morning"
+        },
+        {
+          "word": "French Fries",
+          "hint": "Ketchup"
+        },
+        {
+          "word": "Milk",
+          "hint": "White"
+        },
+        {
+          "word": "Grapes",
+          "hint": "Small"
+        },
+        {
+          "word": "Green Apple",
+          "hint": "Sour"
+        },
+        {
+          "word": "Hamburger",
+          "hint": "Ketchup"
+        },
+        {
+          "word": "Honey",
+          "hint": "Sweet"
+        },
+        {
+          "word": "Hot Drink",
+          "hint": "Winter"
+        },
+        {
+          "word": "Hot Dog",
+          "hint": "Ketchup"
+        },
+        {
+          "word": "Ice Cream",
+          "hint": "Cold"
+        },
+        {
+          "word": "Lemon",
+          "hint": "Sour"
+        },
+        {
+          "word": "Lollipop",
+          "hint": "Lick"
+        },
+        {
+          "word": "Mango",
+          "hint": "Tropical"
+        },
+        {
+          "word": "Melon",
+          "hint": "Heavy"
+        },
+        {
+          "word": "Pancakes",
+          "hint": "Breakfast"
+        },
+        {
+          "word": "Peach",
+          "hint": "Juicy"
+        },
+        {
+          "word": "Peanuts",
+          "hint": "Shell"
+        },
+        {
+          "word": "Pear",
+          "hint": "Fruit"
+        },
+        {
+          "word": "Pie",
+          "hint": "Fruit"
+        },
+        {
+          "word": "Pineapple",
+          "hint": "Juice"
+        },
+        {
+          "word": "Pizza",
+          "hint": "Slice"
+        },
+        {
+          "word": "Popcorn",
+          "hint": "Salty"
+        },
+        {
+          "word": "Potato",
+          "hint": "Brown"
+        },
+        {
+          "word": "Pretzel",
+          "hint": "Twist"
+        },
+        {
+          "word": "Red Apple",
+          "hint": "Fruit"
+        },
+        {
+          "word": "Sandwich",
+          "hint": "Bread"
+        },
+        {
+          "word": "Strawberry Cake",
+          "hint": "Birthday"
+        },
+        {
+          "word": "Spaghetti",
+          "hint": "Long"
+        },
+        {
+          "word": "Strawberry",
+          "hint": "Red"
+        },
+        {
+          "word": "Taco",
+          "hint": "Meat"
+        },
+        {
+          "word": "Orange",
+          "hint": "Juicy"
+        },
+        {
+          "word": "Tomato",
+          "hint": "Red"
+        },
+        {
+          "word": "Waffle",
+          "hint": "Breakfast"
+        },
+        {
+          "word": "Watermelon",
+          "hint": "Summer"
+        }
+      ]
+    },
+    "family_playtime": {
+      "name": "Family: Playtime",
+      "count": 51,
+      "words": [
+        {
+          "word": "Badminton",
+          "hint": "Net"
+        },
+        {
+          "word": "Balloon",
+          "hint": "Party"
+        },
+        {
+          "word": "Baseball",
+          "hint": "Bat"
+        },
+        {
+          "word": "Basketball",
+          "hint": "Shoot"
+        },
+        {
+          "word": "Birthday Cake",
+          "hint": "Party"
+        },
+        {
+          "word": "Bowling",
+          "hint": "Ball"
+        },
+        {
+          "word": "Carousel",
+          "hint": "Music"
+        },
+        {
+          "word": "Castle",
+          "hint": "King"
+        },
+        {
+          "word": "Circus Tent",
+          "hint": "Animals"
+        },
+        {
+          "word": "Confetti",
+          "hint": "Party"
+        },
+        {
+          "word": "Crown",
+          "hint": "Queen"
+        },
+        {
+          "word": "Crystal Ball",
+          "hint": "Glass"
+        },
+        {
+          "word": "Dice",
+          "hint": "Numbers"
+        },
+        {
+          "word": "Dragon",
+          "hint": "Fire"
+        },
+        {
+          "word": "Ferris Wheel",
+          "hint": "High"
+        },
+        {
+          "word": "Fireworks",
+          "hint": "Loud"
+        },
+        {
+          "word": "Fishing Pole",
+          "hint": "Water"
+        },
+        {
+          "word": "Football",
+          "hint": "Sport"
+        },
+        {
+          "word": "Frisbee",
+          "hint": "Outdoor"
+        },
+        {
+          "word": "Gift",
+          "hint": "Birthday"
+        },
+        {
+          "word": "Goal",
+          "hint": "Net"
+        },
+        {
+          "word": "Ice Skate",
+          "hint": "Cold"
+        },
+        {
+          "word": "Jack O Lantern",
+          "hint": "Halloween"
+        },
+        {
+          "word": "Joystick",
+          "hint": "Play"
+        },
+        {
+          "word": "Kite",
+          "hint": "Wind"
+        },
+        {
+          "word": "Magic Wand",
+          "hint": "Wish"
+        },
+        {
+          "word": "Ping Pong",
+          "hint": "Ball"
+        },
+        {
+          "word": "Pirate Flag",
+          "hint": "Bones"
+        },
+        {
+          "word": "Puzzle",
+          "hint": "Picture"
+        },
+        {
+          "word": "Robot",
+          "hint": "Arms"
+        },
+        {
+          "word": "Roller Coaster",
+          "hint": "Fast"
+        },
+        {
+          "word": "Skateboard",
+          "hint": "Wheels"
+        },
+        {
+          "word": "Sled",
+          "hint": "Snow"
+        },
+        {
+          "word": "Slide",
+          "hint": "Playground"
+        },
+        {
+          "word": "Soccer Ball",
+          "hint": "Black white"
+        },
+        {
+          "word": "Teddy Bear",
+          "hint": "Soft"
+        },
+        {
+          "word": "Tennis",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Unicorn",
+          "hint": "Horn"
+        },
+        {
+          "word": "Volleyball",
+          "hint": "Sand"
+        },
+        {
+          "word": "Yo-Yo",
+          "hint": "Trick"
+        },
+        {
+          "word": "Drum",
+          "hint": "Music"
+        },
+        {
+          "word": "Guitar",
+          "hint": "Band"
+        },
+        {
+          "word": "Maracas",
+          "hint": "Shake"
+        },
+        {
+          "word": "Microphone",
+          "hint": "Sing"
+        },
+        {
+          "word": "Piano",
+          "hint": "Black white"
+        },
+        {
+          "word": "Trumpet",
+          "hint": "Blow"
+        },
+        {
+          "word": "Violin",
+          "hint": "Play"
+        },
+        {
+          "word": "Crayon",
+          "hint": "Kids"
+        },
+        {
+          "word": "Paintbrush",
+          "hint": "Color"
+        },
+        {
+          "word": "Pen",
+          "hint": "Paper"
+        },
+        {
+          "word": "Pencil",
+          "hint": "School"
+        }
+      ]
+    },
+    "family_world": {
+      "name": "Family: World",
+      "count": 79,
+      "words": [
+        {
+          "word": "Alarm Clock",
+          "hint": "Morning"
+        },
+        {
+          "word": "Backpack",
+          "hint": "School"
+        },
+        {
+          "word": "Basket",
+          "hint": "Carry"
+        },
+        {
+          "word": "Bathtub",
+          "hint": "Toys"
+        },
+        {
+          "word": "Bed",
+          "hint": "Soft"
+        },
+        {
+          "word": "Bell",
+          "hint": "School"
+        },
+        {
+          "word": "Book",
+          "hint": "Story"
+        },
+        {
+          "word": "Broom",
+          "hint": "Dust"
+        },
+        {
+          "word": "Bucket",
+          "hint": "Water"
+        },
+        {
+          "word": "Candle",
+          "hint": "Birthday"
+        },
+        {
+          "word": "Chair",
+          "hint": "Wood"
+        },
+        {
+          "word": "Couch",
+          "hint": "TV"
+        },
+        {
+          "word": "Door",
+          "hint": "Wood"
+        },
+        {
+          "word": "Flashlight",
+          "hint": "Battery"
+        },
+        {
+          "word": "Glasses",
+          "hint": "Nose"
+        },
+        {
+          "word": "Hammer",
+          "hint": "Hit"
+        },
+        {
+          "word": "Key",
+          "hint": "Door"
+        },
+        {
+          "word": "Ladder",
+          "hint": "Tall"
+        },
+        {
+          "word": "Light Bulb",
+          "hint": "Bright"
+        },
+        {
+          "word": "Lock",
+          "hint": "Door"
+        },
+        {
+          "word": "Magnet",
+          "hint": "Metal"
+        },
+        {
+          "word": "Mirror",
+          "hint": "Wall"
+        },
+        {
+          "word": "Nesting Dolls",
+          "hint": "Smaller"
+        },
+        {
+          "word": "Package",
+          "hint": "Surprise"
+        },
+        {
+          "word": "Scissors",
+          "hint": "Paper"
+        },
+        {
+          "word": "Soap",
+          "hint": "Hands"
+        },
+        {
+          "word": "Spoon",
+          "hint": "Eat"
+        },
+        {
+          "word": "Telephone",
+          "hint": "Numbers"
+        },
+        {
+          "word": "Toothbrush",
+          "hint": "Mouth"
+        },
+        {
+          "word": "Umbrella",
+          "hint": "Rain"
+        },
+        {
+          "word": "Airplane",
+          "hint": "Fast"
+        },
+        {
+          "word": "Ambulance",
+          "hint": "Doctor"
+        },
+        {
+          "word": "Bicycle",
+          "hint": "Chain"
+        },
+        {
+          "word": "Bus",
+          "hint": "School"
+        },
+        {
+          "word": "Canoe",
+          "hint": "Water"
+        },
+        {
+          "word": "Car",
+          "hint": "Wheels"
+        },
+        {
+          "word": "Delivery Truck",
+          "hint": "Packages"
+        },
+        {
+          "word": "Fire Truck",
+          "hint": "Red"
+        },
+        {
+          "word": "Helicopter",
+          "hint": "Loud"
+        },
+        {
+          "word": "Scooter",
+          "hint": "Wheels"
+        },
+        {
+          "word": "Train Engine",
+          "hint": "Old"
+        },
+        {
+          "word": "Boat",
+          "hint": "Water"
+        },
+        {
+          "word": "Motorcycle",
+          "hint": "Loud"
+        },
+        {
+          "word": "Police Car",
+          "hint": "Fast"
+        },
+        {
+          "word": "Race Car",
+          "hint": "Speed"
+        },
+        {
+          "word": "Rocket",
+          "hint": "Sky"
+        },
+        {
+          "word": "Sailboat",
+          "hint": "Wind"
+        },
+        {
+          "word": "Ship",
+          "hint": "Big"
+        },
+        {
+          "word": "Taxi",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Tractor",
+          "hint": "Farm"
+        },
+        {
+          "word": "Train",
+          "hint": "Long"
+        },
+        {
+          "word": "Beach",
+          "hint": "Sun"
+        },
+        {
+          "word": "Cactus",
+          "hint": "Desert"
+        },
+        {
+          "word": "Christmas Tree",
+          "hint": "Holiday"
+        },
+        {
+          "word": "Cloud",
+          "hint": "White"
+        },
+        {
+          "word": "Water Drop",
+          "hint": "Small"
+        },
+        {
+          "word": "Pine Tree",
+          "hint": "Forest"
+        },
+        {
+          "word": "Leaf",
+          "hint": "Tree"
+        },
+        {
+          "word": "Fire",
+          "hint": "Hot"
+        },
+        {
+          "word": "Flower",
+          "hint": "Pretty"
+        },
+        {
+          "word": "Four Leaf Clover",
+          "hint": "Lucky"
+        },
+        {
+          "word": "Lightning",
+          "hint": "Loud"
+        },
+        {
+          "word": "Moon",
+          "hint": "Night"
+        },
+        {
+          "word": "Mountain",
+          "hint": "High"
+        },
+        {
+          "word": "Mushroom",
+          "hint": "Forest"
+        },
+        {
+          "word": "Palm Tree",
+          "hint": "Tall"
+        },
+        {
+          "word": "Rain",
+          "hint": "Umbrella"
+        },
+        {
+          "word": "Rainbow",
+          "hint": "Sun"
+        },
+        {
+          "word": "Rose",
+          "hint": "Pretty"
+        },
+        {
+          "word": "Seedling",
+          "hint": "Water"
+        },
+        {
+          "word": "Snow",
+          "hint": "Play"
+        },
+        {
+          "word": "Snowflake",
+          "hint": "Tiny"
+        },
+        {
+          "word": "Snowman",
+          "hint": "Scarf"
+        },
+        {
+          "word": "Star",
+          "hint": "Night"
+        },
+        {
+          "word": "Sun",
+          "hint": "Warm"
+        },
+        {
+          "word": "Sunflower",
+          "hint": "Yellow"
+        },
+        {
+          "word": "Tree",
+          "hint": "Leaves"
+        },
+        {
+          "word": "Tulip",
+          "hint": "Spring"
+        },
+        {
+          "word": "Wave",
+          "hint": "Ocean"
+        }
+      ]
+    }
+  }
+}
