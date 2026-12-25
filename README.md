@@ -1,10 +1,11 @@
-# Imposter — NumWorks Edition
+# <img src="assets/icon.png" alt="Imposter icon" width="32" align="center"> Imposter — NumWorks Edition
 
-A pass-and-play social deduction party game for the **NumWorks N0120** calculator (Verified works on N0120, Epsilon 23.2.6 and 26.4.2, should work on other versions as well).
+A pass-and-play social deduction party game for the **NumWorks N0120** calculator (verified on N0120 running Epsilon 23.2.6 and 26.4.2; should work on other versions as well).
 
 > **Note:** This project was created with some help from AI. This repository will probably not be receiving updates as this was a one-time project—if you need anything, feel free to reach out to me.
 
 ## How to Play
+
 1. **Setup**: Choose the number of players (**3–12**), number of imposters (**1–3**, bounded by player count), a category (or **All (Random)**), whether **Imposter Hints** are enabled, whether multiple imposters **Know Each Other**, and optionally customize player names.
 2. **Pass & Reveal**: Pass the calculator around. Each player presses **OK** to privately view their role:
    - **Crewmates** see the **Category** and the **Secret Word**.
@@ -12,39 +13,62 @@ A pass-and-play social deduction party game for the **NumWorks N0120** calculato
 3. **Discuss & Reveal**: Once everyone has seen their role, the calculator announces who speaks first (`<Player> starts!`). When your group is ready, press **OK** on **Reveal Imposter(s)** to see who the imposter(s) were and what the secret word was.
 
 ## Controls
+
 - **Arrow Keys**: Navigate menus and adjust settings
 - **OK / EXE**: Confirm / Advance / Select
-- **Alpha / Shift+Alpha** (Name Editor): Type custom player names (`Backspace` deletes, `Clear` wipes)
-- **Back**: Go back / Abort round (with confirmation)
-- **Home**: Exit to the NumWorks Home menu
+- **Alpha / Shift+Alpha** (Name Editor): Type custom player names (`Backspace` deletes, `Clear` wipes; `Backspace` on the Player Names list resets all names to default)
+- **Back**: Go back / Abort round (with confirmation) / Exit from Setup
+- **Home**: Opens an exit warning (press **Home** again to close, **OK**/**Back** to keep playing)
 
 ## Installing on Your Calculator
-**Option A — Browser (No setup required):**
-1. Download the `imposter.nwa` from releases
-2. Open [my.numworks.com/apps](https://my.numworks.com/apps) in Chrome or Edge.
-3. Connect your NumWorks N0120 via USB and upload `imposter.nwa`.
 
-**Option B — Command Line (`nwlink`):**
-1. Download the `imposter.nwa` from releases or the source code
-2. Connect your NumWorks N0120 via USB.
-3. Run:
-  (source code)
+**Option A — Command Line (`nwlink`, supports external JSON word packs):**
+
+1. Connect your NumWorks N0120 via USB.
+2. Install with a word pack (no recompiling needed to swap packs):
+
    ```bash
+   # Standard pack (23 categories, 1,606 words)
+   nwlink install-nwa -d assets/words_standard.json build/imposter.nwa
+
+   # Family pack (4 categories, 240 words)
+   nwlink install-nwa -d assets/words_family.json build/imposter.nwa
+
+   # Standalone (uses built-in 8 categories / 144 words)
    nwlink install-nwa build/imposter.nwa
-   ```
-   (release)
-   ```bash
-   nwlink install-nwa [path to release]/imposter.nwa
    ```
    *(Or `make run` if building from source.)*
 
 ## Customizing Words & Categories
-To add or edit categories, secret words, or hints:
-1. Edit [`src/game_data.h`](src/game_data.h) (comments inside the file show the exact format).
-2. Rebuild and install (requires `arm-none-eabi-g++` and `nwlink`):
-   ```bash
-   make run
+
+**Without recompiling (JSON pack — recommended):**
+
+1. Edit [`assets/words_standard.json`](assets/words_standard.json), [`assets/words_family.json`](assets/words_family.json), or create your own JSON file using this structure:
+
+   ```json
+   {
+     "categories": {
+       "my_category": {
+         "name": "My Category",
+         "words": [
+           { "word": "Pizza", "hint": "Friday" },
+           { "word": "Sushi", "hint": "Cold" }
+         ]
+       }
+     }
+   }
    ```
 
+2. Flash it directly onto your calculator with `nwlink install-nwa -d path/to/your_words.json build/imposter.nwa` (or upload `build/imposter-json.nwa` + your JSON at [my.numworks.com/apps](https://my.numworks.com/apps)).
+
+*(You can also edit the built-in fallback list in [`src/game_data.h`](src/game_data.h) and rebuild with `make`.)*
+
+## Preview
+
+<p align="center">
+  <img src="assets/photo.png" alt="Imposter running on a NumWorks N0120 calculator" width="420">
+</p>
+
 ## License
+
 Licensed under the [MIT License](LICENSE).

@@ -6,8 +6,8 @@ extern "C" {
 #include <eadk.h>
 }
 
-#include "game_data.h"
 #include "ui.h"
+#include "word_bank.h"
 
 // ============================================================================
 // NumWorks External App Metadata (Epsilon 23.x ABI)
@@ -41,6 +41,7 @@ struct GameSettings {
 struct RoundState {
   size_t categoryIdx = 0;
   size_t wordIdx = 0;
+  WordBank::ResolvedWord resolved;
   bool isImposter[kMaxPlayers];
   uint8_t startingPlayer = 0;
 };
@@ -143,36 +144,38 @@ uint32_t randRange(uint32_t bound) {
 // ============================================================================
 // Round Generation (Hardware TRNG via eadk_random)
 // ============================================================================
-void startNewRound(const GameSettings& s, RoundState& r, WordHistory& hist) {
+void startNewRound(const WordBank::Bank& bank, const GameSettings& s,
+                   RoundState& r, WordHistory& hist) {
+  const size_t catCount = bank.categoryCount();
+
   // 1. Pick category and word (avoiding recently played words)
   if (s.categoryIndex >= 0 &&
-      static_cast<size_t>(s.categoryIndex) < GameData::kCategoryCount) {
+      static_cast<size_t>(s.categoryIndex) < catCount) {
     r.categoryIdx = static_cast<size_t>(s.categoryIndex);
-    const auto& cat = GameData::kCategories[r.categoryIdx];
+    size_t wordCount = bank.categoryWordCount(r.categoryIdx);
     size_t chosen = 0;
     for (int attempt = 0; attempt < 24; attempt++) {
-      chosen = static_cast<size_t>(randRange(static_cast<uint32_t>(cat.count)));
+      chosen = static_cast<size_t>(randRange(static_cast<uint32_t>(wordCount)));
       uint32_t uid = static_cast<uint32_t>((r.categoryIdx << 16) | chosen);
       if (!hist.contains(uid)) break;
     }
     r.wordIdx = chosen;
   } else {
     // Uniform across all words across all categories
-    size_t totalWords = 0;
-    for (size_t c = 0; c < GameData::kCategoryCount; c++) {
-      totalWords += GameData::kCategories[c].count;
-    }
+    size_t totalWords = bank.totalWordCount();
     size_t chosenCat = 0;
     size_t chosenWord = 0;
     for (int attempt = 0; attempt < 24; attempt++) {
-      size_t flat = static_cast<size_t>(randRange(static_cast<uint32_t>(totalWords)));
-      for (size_t c = 0; c < GameData::kCategoryCount; c++) {
-        if (flat < GameData::kCategories[c].count) {
+      size_t flat =
+          static_cast<size_t>(randRange(static_cast<uint32_t>(totalWords)));
+      for (size_t c = 0; c < catCount; c++) {
+        size_t cw = bank.categoryWordCount(c);
+        if (flat < cw) {
           chosenCat = c;
           chosenWord = flat;
           break;
         }
-        flat -= GameData::kCategories[c].count;
+        flat -= cw;
       }
       uint32_t uid = static_cast<uint32_t>((chosenCat << 16) | chosenWord);
       if (!hist.contains(uid)) break;
@@ -180,6 +183,8 @@ void startNewRound(const GameSettings& s, RoundState& r, WordHistory& hist) {
     r.categoryIdx = chosenCat;
     r.wordIdx = chosenWord;
   }
+
+  bank.getWord(r.categoryIdx, r.wordIdx, r.resolved);
 
   uint32_t finalUid = static_cast<uint32_t>((r.categoryIdx << 16) | r.wordIdx);
   hist.push(finalUid);
@@ -438,7 +443,7 @@ bool runPlayerNamesScreen(GameSettings& s) {
 // Screen: Main Pre-Game Setup
 // Returns true to start a round, false to exit app cleanly to Home menu.
 // ============================================================================
-bool runSetupScreen(GameSettings& s) {
+bool runSetupScreen(const WordBank::Bank& bank, GameSettings& s) {
   static constexpr uint8_t kRowPlayers = 0;
   static constexpr uint8_t kRowImposters = 1;
   static constexpr uint8_t kRowCategory = 2;
@@ -447,6 +452,11 @@ bool runSetupScreen(GameSettings& s) {
   static constexpr uint8_t kRowNames = 5;
   static constexpr uint8_t kRowStart = 6;
   static constexpr uint8_t kNumRows = 7;
+
+  const size_t catCount = bank.categoryCount();
+  if (s.categoryIndex >= static_cast<int16_t>(catCount)) {
+    s.categoryIndex = -1;
+  }
 
   const uint16_t startY = 40;
   const uint16_t rowH = 23;
@@ -506,11 +516,14 @@ bool runSetupScreen(GameSettings& s) {
       }
       drawSettingRow("Imposters", impVal, UI::Color::kImposter, maxImp > 1);
     } else if (rowIdx == kRowCategory) {
-      const char* catName =
-          (s.categoryIndex < 0)
-              ? "All (Random)"
-              : GameData::kCategories[s.categoryIndex].name;
-      drawSettingRow("Category", catName, UI::Color::kAccentCyan, true);
+      char catBuf[32];
+      if (s.categoryIndex < 0) {
+        copyStr(catBuf, sizeof(catBuf), "All (Random)");
+      } else {
+        bank.getCategoryName(static_cast<size_t>(s.categoryIndex), catBuf,
+                             sizeof(catBuf));
+      }
+      drawSettingRow("Category", catBuf, UI::Color::kAccentCyan, true);
     } else if (rowIdx == kRowHints) {
       drawSettingRow("Imposter Hints", s.imposterHints ? "ON" : "OFF",
                      s.imposterHints ? UI::Color::kCrewmate
@@ -546,7 +559,16 @@ bool runSetupScreen(GameSettings& s) {
   auto drawFullScreen = [&]() {
     eadk_display_wait_for_vblank();
     UI::fillScreen();
-    UI::drawHeader("IMPOSTER", "Setup", UI::Color::kAccentBlue);
+    char badge[20];
+    badge[0] = '\0';
+    if (bank.isExternal()) {
+      appendStr(badge, sizeof(badge), "JSON (");
+      appendUInt(badge, sizeof(badge), static_cast<uint32_t>(catCount));
+      appendStr(badge, sizeof(badge), ")");
+    } else {
+      appendStr(badge, sizeof(badge), "Built-in");
+    }
+    UI::drawHeader("IMPOSTER", badge, UI::Color::kAccentBlue);
     for (uint8_t r = 0; r < kNumRows; r++) {
       drawRow(r);
     }
@@ -577,7 +599,7 @@ bool runSetupScreen(GameSettings& s) {
       drawRow(kRowKnowEachOther);
     } else if (selected == kRowCategory) {
       int next = static_cast<int>(s.categoryIndex) + delta;
-      int maxCat = static_cast<int>(GameData::kCategoryCount) - 1;
+      int maxCat = static_cast<int>(catCount) - 1;
       if (next < -1) next = maxCat;
       if (next > maxCat) next = -1;
       s.categoryIndex = static_cast<int16_t>(next);
@@ -642,8 +664,9 @@ enum class ScreenResult {
 };
 
 ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
-  const auto& cat = GameData::kCategories[r.categoryIdx];
-  const auto& entry = cat.words[r.wordIdx];
+  const char* catName = r.resolved.category;
+  const char* secretWord = r.resolved.word;
+  const char* secretHint = r.resolved.hint;
 
   for (uint8_t p = 0; p < s.playerCount; p++) {
     char progressBadge[16];
@@ -713,14 +736,14 @@ ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
 
         UI::drawCenteredText("CATEGORY", 56, false, UI::Color::kTextMuted,
                              UI::Color::kCrewmateBg);
-        UI::drawCenteredText(cat.name, 72, false, UI::Color::kAccentCyan,
+        UI::drawCenteredText(catName, 72, false, UI::Color::kAccentCyan,
                              UI::Color::kCrewmateBg);
 
         UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
 
         UI::drawCenteredText("SECRET WORD", 102, false, UI::Color::kCrewmate,
                              UI::Color::kCrewmateBg);
-        UI::drawWrappedCenteredText(entry.word, UI::kScreenW / 2, 124, 260, 20,
+        UI::drawWrappedCenteredText(secretWord, UI::kScreenW / 2, 124, 260, 20,
                                     true, UI::Color::kTextPrimary,
                                     UI::Color::kCrewmateBg, 2);
 
@@ -736,19 +759,19 @@ ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
         UI::drawCenteredText("YOU ARE THE IMPOSTER", 52, true,
                              UI::Color::kImposter, UI::Color::kImposterBg);
 
-        char catLine[44];
+        char catLine[48];
         catLine[0] = '\0';
         appendStr(catLine, sizeof(catLine), "Category: ");
-        appendStr(catLine, sizeof(catLine), cat.name);
+        appendStr(catLine, sizeof(catLine), catName);
         UI::drawCenteredText(catLine, 76, false, UI::Color::kTextSecondary,
                              UI::Color::kImposterBg);
 
         UI::fillRect(44, 94, 232, 1, UI::Color::kCardBorder);
 
-        if (s.imposterHints) {
+        if (s.imposterHints && secretHint[0] != '\0') {
           UI::drawCenteredText("HINT", 99, false, UI::Color::kAmber,
                                UI::Color::kImposterBg);
-          UI::drawWrappedCenteredText(entry.hint, UI::kScreenW / 2, 115, 264,
+          UI::drawWrappedCenteredText(secretHint, UI::kScreenW / 2, 115, 264,
                                       15, false, UI::Color::kTextPrimary,
                                       UI::Color::kImposterBg, 2);
         } else {
@@ -855,8 +878,6 @@ ScreenResult runRevealLoop(const GameSettings& s, const RoundState& r) {
 // Screen: Round Start ("Player X starts!" + Reveal Imposter(s) button)
 // ============================================================================
 ScreenResult runRoundStartScreen(const GameSettings& s, const RoundState& r) {
-  const auto& cat = GameData::kCategories[r.categoryIdx];
-
   char badge[20];
   badge[0] = '\0';
   appendUInt(badge, sizeof(badge), s.playerCount);
@@ -883,10 +904,10 @@ ScreenResult runRoundStartScreen(const GameSettings& s, const RoundState& r) {
 
     UI::fillRect(46, 130, 228, 1, UI::Color::kCardBorder);
 
-    char catLine[44];
+    char catLine[48];
     catLine[0] = '\0';
     appendStr(catLine, sizeof(catLine), "Category: ");
-    appendStr(catLine, sizeof(catLine), cat.name);
+    appendStr(catLine, sizeof(catLine), r.resolved.category);
     UI::drawCenteredText(catLine, 139, false, UI::Color::kAccentCyan,
                          UI::Color::kCardBg);
 
@@ -925,9 +946,6 @@ ScreenResult runRoundStartScreen(const GameSettings& s, const RoundState& r) {
 // Screen: End-of-Round Reveal (Imposter(s) + Secret Word + Play Again)
 // ============================================================================
 ScreenResult runEndRevealScreen(const GameSettings& s, const RoundState& r) {
-  const auto& cat = GameData::kCategories[r.categoryIdx];
-  const auto& entry = cat.words[r.wordIdx];
-
   char impList[96];
   impList[0] = '\0';
   uint8_t impFound = 0;
@@ -973,13 +991,19 @@ ScreenResult runEndRevealScreen(const GameSettings& s, const RoundState& r) {
                  UI::Color::kCrewmate);
     UI::drawCenteredText("SECRET WORD", 116, false, UI::Color::kCrewmate,
                          UI::Color::kCrewmateBg);
-    UI::drawCenteredText(entry.word, 132, true, UI::Color::kTextPrimary,
-                         UI::Color::kCrewmateBg);
 
-    char catLine[44];
+    if (UI::textWidth(r.resolved.word, true) <= 272) {
+      UI::drawCenteredText(r.resolved.word, 132, true, UI::Color::kTextPrimary,
+                           UI::Color::kCrewmateBg);
+    } else {
+      UI::drawCenteredText(r.resolved.word, 134, false, UI::Color::kTextPrimary,
+                           UI::Color::kCrewmateBg);
+    }
+
+    char catLine[48];
     catLine[0] = '\0';
     appendStr(catLine, sizeof(catLine), "Category: ");
-    appendStr(catLine, sizeof(catLine), cat.name);
+    appendStr(catLine, sizeof(catLine), r.resolved.category);
     UI::drawCenteredText(catLine, 154, false, UI::Color::kTextSecondary,
                          UI::Color::kCrewmateBg);
 
@@ -1017,20 +1041,23 @@ int main(int argc, char* argv[]) {
   (void)argc;
   (void)argv;
 
+  WordBank::Bank bank;
+  bank.init();
+
   GameSettings settings;
   initSettings(settings);
   WordHistory history;
   UI::syncKeyboardState();
 
   while (true) {
-    if (!runSetupScreen(settings)) {
+    if (!runSetupScreen(bank, settings)) {
       break;  // Clean exit back to NumWorks Home menu
     }
 
     bool running = true;
     while (running) {
       RoundState round;
-      startNewRound(settings, round, history);
+      startNewRound(bank, settings, round, history);
 
       ScreenResult res = runRevealLoop(settings, round);
       if (res == ScreenResult::ExitApp) return 0;
