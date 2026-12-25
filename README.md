@@ -37,16 +37,7 @@ A pass-and-play social deduction party game for the **NumWorks N0120** calculato
    # Standalone (uses built-in 8 categories / 144 words)
    nwlink install-nwa build/imposter.nwa
    ```
-
-   *(If building from source with `make`, you can also run `make run`, `make run-family`, `make run-builtin`, or `make run DATA_FILE=my_words.json`.)*
-
-**Option B — Browser (`my.numworks.com/apps`, no CLI needed):**
-
-1. Open [my.numworks.com/apps](https://my.numworks.com/apps) in Chrome or Edge and connect your NumWorks N0120 via USB.
-2. Choose which `.nwa` to upload:
-   - **`build/imposter-json.nwa`** — prompts you in the browser to attach `assets/words_standard.json`, `assets/words_family.json`, or your own custom JSON pack.
-   - **`build/imposter.nwa`** — installs standalone with the built-in 8 categories / 144 words (no extra file required).
-3. If using `build/imposter-json.nwa`, select your external JSON word pack when prompted.
+   *(Or `make run` if building from source.)*
 
 ## Customizing Words & Categories
 
