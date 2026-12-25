@@ -29,15 +29,23 @@ A pass-and-play social deduction party game for the **NumWorks N0120** calculato
 
    ```bash
    # Standard pack (23 categories, 1,606 words)
-   nwlink install-nwa -d assets/words_standard.json build/imposter.nwa
+   nwlink install-nwa -d assets/words_standard.json build/imposter-json.nwa
 
    # Family pack (4 categories, 240 words)
-   nwlink install-nwa -d assets/words_family.json build/imposter.nwa
+   nwlink install-nwa -d assets/words_family.json build/imposter-json.nwa
 
    # Standalone (uses built-in 8 categories / 144 words)
    nwlink install-nwa build/imposter.nwa
    ```
-   *(Or `make run` if building from source.)*
+   *(If building from source with `make`, you can also run `make run`, `make run-family`, `make run-builtin`, or `make run DATA_FILE=my_words.json`.)*
+
+**Option B — Browser (`my.numworks.com/apps`, no CLI needed):**
+
+1. Open [my.numworks.com/apps](https://my.numworks.com/apps) in Chrome or Edge and connect your NumWorks N0120 via USB.
+2. Choose which `.nwa` to upload:
+   - **`build/imposter-json.nwa`** — prompts you in the browser to attach `assets/words_standard.json`, `assets/words_family.json`, or your own custom JSON pack.
+   - **`build/imposter.nwa`** — installs standalone with the built-in 8 categories / 144 words (no extra file required).
+3. If using `build/imposter-json.nwa`, select your external JSON word pack when prompted.
 
 ## Customizing Words & Categories
 
@@ -59,14 +67,14 @@ A pass-and-play social deduction party game for the **NumWorks N0120** calculato
    }
    ```
 
-2. Flash it directly onto your calculator with `nwlink install-nwa -d path/to/your_words.json build/imposter.nwa` (or upload `build/imposter-json.nwa` + your JSON at [my.numworks.com/apps](https://my.numworks.com/apps)).
+2. Flash it directly onto your calculator with `nwlink install-nwa -d path/to/your_words.json build/imposter-json.nwa` (or upload `build/imposter-json.nwa` + your JSON at [my.numworks.com/apps](https://my.numworks.com/apps)).
 
 *(You can also edit the built-in fallback list in [`src/game_data.h`](src/game_data.h) and rebuild with `make`.)*
 
 ## Preview
 
 <p align="center">
-  <img src="assets/photo.png" alt="Imposter running on a NumWorks N0120 calculator" width="420">
+  <img src="assets/image.jpg" alt="Imposter running on a NumWorks N0120 calculator" width="420">
 </p>
 
 ## License
